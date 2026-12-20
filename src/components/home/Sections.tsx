@@ -4,6 +4,7 @@ import {
   Briefcase,
   CalendarCheck,
   CarFront,
+  Clock,
   ClipboardList,
   DoorOpen,
   Globe2,
@@ -20,6 +21,7 @@ import {
   Compass,
   Building2,
 } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import { Eyebrow, Reveal } from "./primitives";
 import { PHOTOS, type Photo } from "./photos";
 import paris from "@/assets/city-paris.jpg";
@@ -39,84 +41,125 @@ const CITIES = [
     note: "France",
     img: paris,
     alt: "Paris street at sunset with the Eiffel Tower",
+    slug: "paris-cdg-airport-transfer",
+    guide: "Paris Charles de Gaulle Airport guide",
   },
   {
     name: "Amsterdam",
     note: "Netherlands",
     img: amsterdam,
     alt: "Amsterdam canal houses with bicycles on a bridge",
+    slug: "amsterdam-schiphol-airport-transfer",
+    guide: "Amsterdam Schiphol Airport guide",
   },
   {
     name: "Barcelona",
     note: "Spain",
     img: barcelona,
     alt: "Sagrada Família in Barcelona framed by palm trees",
+    slug: "barcelona-airport-transfer",
+    guide: "Barcelona Airport guide",
   },
-  { name: "Rome", note: "Italy", img: rome, alt: "The Colosseum in Rome at golden hour" },
+  {
+    name: "Rome",
+    note: "Italy",
+    img: rome,
+    alt: "The Colosseum in Rome at golden hour",
+    slug: "rome-fiumicino-airport-transfer",
+    guide: "Rome Fiumicino Airport guide",
+  },
+];
+
+const INTRO_BENEFITS = [
+  { icon: Clock, label: "24/7 Transfer Service" },
+  { icon: DoorOpen, label: "Private Door-to-Door Travel" },
+  { icon: CarFront, label: "Standard to Luxury Vehicles" },
+  { icon: CalendarCheck, label: "Flexible Booking Options" },
 ];
 
 export function Intro() {
   return (
     <section id="about" aria-labelledby="intro-title" className="py-16 md:py-20">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+      <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-14">
         <Reveal>
-          <Eyebrow>About the service</Eyebrow>
+          <Eyebrow>Your trusted travel connection</Eyebrow>
           <h2
             id="intro-title"
             className="mt-4 text-[2rem] font-extrabold leading-[1.12] text-navy sm:text-4xl md:text-5xl"
           >
-            Your Journey Across Europe <span className="text-primary">Starts Here</span>
+            Private Transfers Across Europe, <span className="text-primary">Made Simple</span>
           </h2>
           <p className="mt-5 text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
-            Europe Airport Taxi is for travellers who want a private vehicle waiting for their own
-            group rather than a taxi queue or a train change with luggage. You can plan airport
-            pickups and drop-offs, airport to hotel journeys, transfers within a city and longer
-            trips between cities.
+            Europe Airport Taxi connects you to airports, cities, hotels and business destinations
+            across Europe. Whether you're travelling for work, enjoying a family holiday or planning
+            a city-to-city journey, we make private transportation simple and comfortable.
           </p>
           <p className="mt-4 leading-relaxed text-muted-foreground">
-            To start, enter your pickup and drop-off points, travel date, time and passenger numbers
-            in the form above. Online booking is still being connected, so the form currently shows
-            a summary of your journey request.
+            Choose from standard, executive and luxury vehicles, with flexible transfer options
+            tailored to your journey.
           </p>
+          <ul className="mt-7 grid gap-x-6 gap-y-4 sm:grid-cols-2">
+            {INTRO_BENEFITS.map(({ icon: Icon, label }) => (
+              <li key={label} className="flex items-center gap-3">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-pale text-primary">
+                  <Icon className="h-5 w-5" aria-hidden />
+                </span>
+                <span className="min-w-0 text-[15px] font-semibold leading-snug text-navy">
+                  {label}
+                </span>
+              </li>
+            ))}
+          </ul>
           <a
             href="#book"
-            className="mt-8 inline-flex items-center gap-2 font-semibold text-primary hover:gap-3 transition-all"
+            className="group mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-7 py-3 text-[15px] font-semibold text-primary-foreground shadow-soft transition-colors duration-200 hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
           >
-            Plan a transfer <ArrowRight className="h-4 w-4" />
+            Plan Your Transfer
+            <ArrowRight
+              className="h-4 w-4 transition-transform duration-200 motion-safe:group-hover:translate-x-1"
+              aria-hidden
+            />
           </a>
         </Reveal>
-        <div className="grid grid-cols-2 gap-3 sm:gap-5">
+        <div className="grid grid-cols-2 gap-3 pb-8 sm:gap-5 sm:pb-12">
           {CITIES.map((c, i) => (
             <Reveal
               key={c.name}
               delay={i * 90}
               className={i % 2 === 1 ? "translate-y-8 sm:translate-y-12" : ""}
             >
-              <figure className="group relative aspect-[3/4] overflow-hidden rounded-3xl shadow-soft">
-                <img
-                  src={c.img}
-                  alt={c.alt}
-                  width={768}
-                  height={1024}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-overlay/85 via-overlay/15 to-transparent" />
-                <figcaption className="absolute inset-x-0 bottom-0 flex items-end justify-between p-4 sm:p-5">
-                  <span>
-                    <span className="block text-xs font-medium uppercase tracking-widest text-navy-foreground/85">
-                      {c.note}
+              <Link
+                to="/airports/$slug/"
+                params={{ slug: c.slug }}
+                aria-label={`${c.name}, ${c.note}: ${c.guide}`}
+                className="group block rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy"
+              >
+                <figure className="relative aspect-[3/4] overflow-hidden rounded-3xl shadow-soft">
+                  <img
+                    src={c.img}
+                    alt={c.alt}
+                    width={768}
+                    height={1024}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-overlay/85 via-overlay/15 to-transparent" />
+                  <figcaption className="absolute inset-x-0 bottom-0 p-4 sm:p-5 sm:pr-16">
+                    <span className="block min-w-0">
+                      <span className="block text-xs font-medium uppercase tracking-widest text-navy-foreground/85">
+                        {c.note}
+                      </span>
+                      <span className="font-display text-xl font-bold text-navy-foreground sm:text-2xl">
+                        {c.name}
+                      </span>
                     </span>
-                    <span className="font-display text-xl font-bold text-navy-foreground sm:text-2xl">
-                      {c.name}
-                    </span>
+                  </figcaption>
+                  <span className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-card/90 text-primary transition-transform motion-safe:group-hover:rotate-45 sm:top-auto sm:right-5 sm:bottom-5">
+                    <ArrowUpRight className="h-4 w-4" aria-hidden />
                   </span>
-                  <span className="grid h-9 w-9 place-items-center rounded-full bg-card/90 text-primary transition-transform group-hover:rotate-45">
-                    <ArrowUpRight className="h-4 w-4" />
-                  </span>
-                </figcaption>
-              </figure>
+                </figure>
+              </Link>
             </Reveal>
           ))}
         </div>

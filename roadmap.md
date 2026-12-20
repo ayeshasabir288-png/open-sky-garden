@@ -25,4 +25,8 @@
 
 ## Phase 1: homepage hero
 - [x] Five service slides, 15-second rotation, permanent 24/7 Service badge, single fixed H1; coastal-road photo kept in project but not shown (approved).
-- [ ] Awaiting owner review of the hero before the next section.
+- [x] Hero reviewed; autoplay now 5 seconds at owner request.
+
+## Phase 2: About the service
+- [x] New label, heading, copy, four benefits, teal "Plan Your Transfer" button; city cards link to existing airport guides.
+- [ ] Awaiting owner approval before the next section.
