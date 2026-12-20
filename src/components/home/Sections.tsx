@@ -7,20 +7,19 @@ import {
   Clock,
   ClipboardList,
   DoorOpen,
-  Globe2,
+  Globe,
+  MapPin,
   MapPinned,
-  MousePointerClick,
   Plane,
-  Repeat,
   Route,
   ShieldCheck,
-  Sofa,
   Users,
   Headset,
   Luggage,
   Compass,
   Building2,
 } from "lucide-react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { Link } from "@tanstack/react-router";
 import { Eyebrow, Reveal } from "./primitives";
 import { PHOTOS, type Photo } from "./photos";
@@ -171,57 +170,115 @@ export function Intro() {
 /* ---------- Benefits ---------- */
 const BENEFITS = [
   {
-    icon: Plane,
-    title: "Airport Pickup",
-    text: "Your onward journey is planned before you land, so there is no need to find transport at the terminal.",
+    icon: Clock,
+    title: "24/7 Transfer Service",
+    text: "Travel day or night with round-the-clock airport transfers and private transportation, subject to local vehicle availability.",
   },
   {
-    icon: DoorOpen,
+    icon: MapPin,
     title: "Door-to-Door Transfers",
-    text: "Travel directly from the terminal to your hotel, home or meeting address.",
+    text: "Travel directly between airports, hotels, homes and business destinations with private transportation arranged around your journey.",
   },
   {
-    icon: Sofa,
-    title: "Comfortable Vehicles",
-    text: "Choose from sedans, vans and minibuses to suit your group and luggage.",
+    icon: CarFront,
+    title: "Premium Vehicle Selection",
+    text: "Choose from standard, executive and luxury vehicles, MPVs and minibuses to suit your passengers and luggage.",
   },
   {
-    icon: MousePointerClick,
-    title: "Simple Booking",
-    text: "Route, date, time and passengers are entered in one short form.",
+    icon: Plane,
+    title: "Airport Meet & Greet",
+    text: "Arrange an airport pickup with a designated meeting point or Meet & Greet service where available.",
   },
   {
-    icon: Repeat,
-    title: "Flexible Journey Options",
-    text: "Plan a one-way trip or add a return journey in the same search.",
+    icon: CalendarCheck,
+    title: "Flexible Booking Options",
+    text: "Plan one-way transfers, return journeys, hourly chauffeur hire or personalised multi-stop journeys.",
   },
   {
-    icon: Globe2,
-    title: "European Destinations",
-    text: "Enter airports and cities in several European countries; each route is checked individually.",
+    icon: Globe,
+    title: "European Coverage",
+    text: "Explore private airport transfers and city-to-city transportation across European destinations, with availability checked for your chosen route.",
   },
 ];
+
+/**
+ * One-time entrance for the section. Everything is visible in the server HTML and
+ * without scripts; parts still below the fold after hydration are hidden, then
+ * revealed once when scrolled to. Wide screens reveal the whole composition
+ * together; narrow screens reveal each stacked part as it arrives.
+ */
+function useAdvantageEntrance() {
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const section = ref.current;
+    if (!section || typeof IntersectionObserver === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const find = (name: string) =>
+      Array.from(section.querySelectorAll<HTMLElement>(`[data-adv="${name}"]`));
+    const wide = window.matchMedia("(min-width: 1024px)").matches;
+    const plan: [trigger: string, parts: string[]][] = wide
+      ? [
+          ["head", ["head"]],
+          ["row", ["left", "car", "right", "ring"]],
+        ]
+      : [
+          ["head", ["head"]],
+          ["left", ["left"]],
+          ["car", ["car", "ring"]],
+          ["right", ["right"]],
+        ];
+    const pending = new Map<Element, HTMLElement[]>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          pending.get(entry.target)?.forEach((el) => el.classList.remove("adv-pending"));
+          pending.delete(entry.target);
+          io.unobserve(entry.target);
+        }
+      },
+      { threshold: 0, rootMargin: "0px 0px -15% 0px" },
+    );
+    for (const [triggerName, partNames] of plan) {
+      const trigger = find(triggerName)[0];
+      if (!trigger || trigger.getBoundingClientRect().top < window.innerHeight * 0.85) continue;
+      const parts = partNames.flatMap(find);
+      parts.forEach((el) => el.classList.add("adv-pending"));
+      pending.set(trigger, parts);
+      io.observe(trigger);
+    }
+    return () => {
+      io.disconnect();
+      pending.forEach((parts) => parts.forEach((el) => el.classList.remove("adv-pending")));
+    };
+  }, []);
+  return ref;
+}
 
 export function Benefits() {
   const left = BENEFITS.slice(0, 3);
   const right = BENEFITS.slice(3);
+  const sectionRef = useAdvantageEntrance();
   return (
     <section
+      ref={sectionRef}
       id="services"
       aria-labelledby="benefits-title"
       className="relative overflow-hidden bg-pale py-16 md:py-20"
     >
       <div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[32rem] w-[32rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-primary/10 sm:h-[42rem] sm:w-[42rem]"
+        data-adv="ring"
+        className="adv-ring pointer-events-none absolute left-1/2 top-1/2 h-[32rem] w-[32rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-primary/10 sm:h-[42rem] sm:w-[42rem]"
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[24rem] w-[24rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-primary/15 sm:h-[30rem] sm:w-[30rem]"
+        data-adv="ring"
+        className="adv-ring pointer-events-none absolute left-1/2 top-1/2 h-[24rem] w-[24rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-primary/15 sm:h-[30rem] sm:w-[30rem]"
       />
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <Eyebrow className="justify-center">Our services</Eyebrow>
+        <div data-adv="head" className="adv-head mx-auto max-w-2xl text-center">
+          <Eyebrow className="justify-center">The Europe Airport Taxi Advantage</Eyebrow>
           <h2
             id="benefits-title"
             className="mt-4 text-[2rem] font-extrabold leading-[1.12] text-navy sm:text-4xl md:text-5xl"
@@ -229,16 +286,22 @@ export function Benefits() {
             Why Choose <span className="text-primary">Europe Airport Taxi</span>
           </h2>
           <p className="mt-4 leading-7 text-muted-foreground">
-            What a pre-arranged private transfer changes about your arrival.
+            Private transportation designed around your comfort, convenience and travel needs.
           </p>
-        </Reveal>
-        <div className="mt-10 grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(15rem,0.8fr)_minmax(0,1fr)] lg:gap-8">
-          <ul className="grid gap-6 sm:grid-cols-3 lg:grid-cols-1 lg:grid-rows-3">
+        </div>
+        <div
+          data-adv="row"
+          className="mt-10 grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(15rem,0.8fr)_minmax(0,1fr)] lg:gap-8"
+        >
+          <ul
+            data-adv="left"
+            className="grid gap-6 sm:grid-cols-3 lg:grid-cols-1 lg:grid-rows-3 lg:gap-8"
+          >
             {left.map((b, i) => (
-              <BenefitItem key={b.title} {...b} side="left" delay={i * 100} />
+              <BenefitItem key={b.title} {...b} side="left" index={i} />
             ))}
           </ul>
-          <Reveal className="mx-auto flex h-full items-center justify-center">
+          <div data-adv="car" className="adv-car mx-auto flex h-full items-center justify-center">
             <div className="relative">
               <div
                 aria-hidden
@@ -254,10 +317,13 @@ export function Benefits() {
                 className="relative h-[25rem] w-auto drop-shadow-2xl sm:h-[30rem] lg:h-[34rem]"
               />
             </div>
-          </Reveal>
-          <ul className="grid gap-6 sm:grid-cols-3 lg:grid-cols-1 lg:grid-rows-3">
+          </div>
+          <ul
+            data-adv="right"
+            className="grid gap-6 sm:grid-cols-3 lg:grid-cols-1 lg:grid-rows-3 lg:gap-8"
+          >
             {right.map((b, i) => (
-              <BenefitItem key={b.title} {...b} side="right" delay={i * 100} />
+              <BenefitItem key={b.title} {...b} side="right" index={i} />
             ))}
           </ul>
         </div>
@@ -271,33 +337,33 @@ function BenefitItem({
   title,
   text,
   side,
-  delay,
+  index,
 }: {
   icon: typeof Plane;
   title: string;
   text: string;
   side: "left" | "right";
-  delay: number;
+  index: number;
 }) {
   return (
-    <li className="h-full">
-      <Reveal delay={delay} className="h-full">
-        <div
-          className={`group flex h-full items-start gap-3.5 ${side === "left" ? "lg:flex-row-reverse lg:text-right" : ""}`}
-        >
-          <span
-            aria-hidden
-            className={`mt-6 hidden h-px w-8 shrink-0 from-primary/60 to-transparent lg:block ${side === "left" ? "bg-gradient-to-r" : "bg-gradient-to-l"}`}
-          />
-          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-card text-primary shadow-soft ring-1 ring-primary/20 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:bg-accent group-hover:ring-primary/35">
+    <li className="adv-item h-full" style={{ "--adv-i": index } as CSSProperties}>
+      <div
+        className={`group flex h-full items-start gap-3.5 sm:max-lg:flex-col sm:max-lg:gap-3 ${side === "left" ? "lg:flex-row-reverse lg:text-right" : ""}`}
+      >
+        <span
+          aria-hidden
+          className={`adv-line mt-6 hidden h-px w-8 shrink-0 from-primary/60 to-transparent lg:block ${side === "left" ? "origin-left bg-gradient-to-r" : "origin-right bg-gradient-to-l"}`}
+        />
+        <span className="adv-icon shrink-0">
+          <span className="grid h-12 w-12 place-items-center rounded-2xl bg-card text-primary shadow-soft ring-1 ring-primary/20 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:bg-accent group-hover:ring-primary/35 motion-safe:group-hover:scale-105">
             <Icon className="h-5 w-5" strokeWidth={2} />
           </span>
-          <div className="min-w-0 flex-1">
-            <h3 className="text-[17px] font-bold leading-snug text-navy">{title}</h3>
-            <p className="mt-1.5 text-[15px] leading-6 text-muted-foreground">{text}</p>
-          </div>
+        </span>
+        <div className="min-w-0 flex-1">
+          <h3 className="text-[17px] font-bold leading-snug text-navy">{title}</h3>
+          <p className="mt-1.5 text-[15px] leading-6 text-muted-foreground">{text}</p>
         </div>
-      </Reveal>
+      </div>
     </li>
   );
 }

@@ -35,3 +35,5 @@
 - [x] Five service cards (3 + 2 on desktop), new label, heading and intro; only Airport Transfers has an "Explore Service" link (to the airports list).
 - [ ] Missing pages: city-to-city, hourly chauffeur, business & VIP, group & family — no links until they exist.
 - [ ] Awaiting owner approval before the next section.
+
+- Phase 4 "Why Choose Europe Airport Taxi" section: six owner-worded benefits, new label and intro, one-time scroll entrance animation — done, awaiting owner approval before the next section.
