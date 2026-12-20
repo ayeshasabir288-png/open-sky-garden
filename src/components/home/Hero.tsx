@@ -77,8 +77,7 @@ export function Hero() {
   const [auto, setAuto] = useState(false); // enabled after mount unless reduced motion
   const [userPaused, setUserPaused] = useState(false);
   const [tabHidden, setTabHidden] = useState(false);
-  const [pointerPaused, setPointerPaused] = useState(false);
-  const [focusPaused, setFocusPaused] = useState(false);
+  const [countdown, setCountdown] = useState(0);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -86,6 +85,7 @@ export function Hero() {
     set();
     mq.addEventListener("change", set);
     const vis = () => setTabHidden(document.hidden);
+    vis();
     document.addEventListener("visibilitychange", vis);
     return () => {
       mq.removeEventListener("change", set);
@@ -93,26 +93,22 @@ export function Hero() {
     };
   }, []);
 
-  const playing = auto && !userPaused && !tabHidden && !pointerPaused && !focusPaused;
+  const playing = auto && !userPaused && !tabHidden;
 
   useEffect(() => {
     if (!playing) return;
     const t = setTimeout(() => setActive((a) => (a + 1) % SLIDES.length), INTERVAL);
     return () => clearTimeout(t);
-  }, [active, playing]);
+  }, [active, playing, countdown]);
 
   const go = useCallback((i: number) => {
     setActive((i + SLIDES.length) % SLIDES.length);
+    // Restart even when the visitor selects the already-active indicator.
+    setCountdown((c) => c + 1);
   }, []);
 
   const togglePlayback = () => {
-    const next = !userPaused;
-    setUserPaused(next);
-    if (!next) {
-      // An explicit play command overrides hover/focus pausing until the pointer or focus leaves.
-      setPointerPaused(false);
-      setFocusPaused(false);
-    }
+    setUserPaused((paused) => !paused);
   };
 
   return (
@@ -185,17 +181,7 @@ export function Hero() {
             Slide {active + 1} of {SLIDES.length}: {SLIDES[active]?.label}
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
-            {/* Hovering or focusing the controls pauses autoplay; the rest of the hero does not. */}
-            <div
-              className="flex items-center gap-3"
-              onPointerEnter={() => setPointerPaused(true)}
-              onPointerLeave={() => setPointerPaused(false)}
-              onFocusCapture={() => setFocusPaused(true)}
-              onBlurCapture={(e) => {
-                if (!e.currentTarget.contains(e.relatedTarget as Node | null))
-                  setFocusPaused(false);
-              }}
-            >
+            <div className="flex items-center gap-3">
               <button
                 type="button"
                 onClick={() => go(active - 1)}
