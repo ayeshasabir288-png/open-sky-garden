@@ -22,3 +22,7 @@
 ## Premium airport guide redesign
 - [x] Redesign Frankfurt guide (hero, compact facts, alternating sections, transport cards, destination cards) for review.
 - [ ] Apply approved design to the other five guides and the directory — waiting on your review of Frankfurt.
+
+## Phase 1: homepage hero
+- [x] Five service slides, 15-second rotation, permanent 24/7 Service badge, single fixed H1; coastal-road photo kept in project but not shown (approved).
+- [ ] Awaiting owner review of the hero before the next section.

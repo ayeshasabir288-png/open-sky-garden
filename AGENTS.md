@@ -145,7 +145,7 @@ local assets. Do not rely on external preview-hosted assets for production.
 
 - Never remove or replace approved images without explicit permission.
 - Preserve the favourite aerial European river, bridge and road image.
-- Preserve all six automatic homepage hero slides.
+- Preserve the approved homepage hero slides (five service slides) and keep all six approved hero image files in the project.
 - Keep all 30 recovered WebP files permanently in the local project.
 - All new images must be included in the source project and production build.
 - Never depend on Lovable preview-hosted image assets.
