@@ -70,7 +70,7 @@ const SLIDES = [
     text: "Arrange private transfers for families, friends and groups, with spacious vehicle options suited to your passengers, luggage and travel requirements.",
   },
 ];
-const INTERVAL = 15000;
+const INTERVAL = 5000;
 
 export function Hero() {
   const [active, setActive] = useState(0);

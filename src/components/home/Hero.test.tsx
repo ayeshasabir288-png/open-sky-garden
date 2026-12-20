@@ -38,7 +38,7 @@ const current = () =>
   screen.getByRole("button", { name: /^Show slide/, current: true }).getAttribute("aria-label");
 
 describe("Homepage hero autoplay", () => {
-  it("starts automatically, advances every 15 seconds and loops with a stationary form", () => {
+  it("starts automatically, advances every 5 seconds and loops with a stationary form", () => {
     render(
       <StrictMode>
         <Hero />
@@ -48,7 +48,7 @@ describe("Homepage hero autoplay", () => {
     fireEvent.change(pickup, { target: { value: "Paris CDG" } });
     for (const slide of [2, 3, 4, 5, 1]) {
       const before = current();
-      advance(14999);
+      advance(4999);
       expect(current()).toBe(before);
       advance(1);
       expect(current()).toContain(`Show slide ${slide}:`);
@@ -59,23 +59,23 @@ describe("Homepage hero autoplay", () => {
 
   it("restarts the full countdown after arrows and the already-active indicator, despite focus or hover", () => {
     render(<Hero />);
-    advance(10000);
+    advance(3000);
     const next = screen.getByRole("button", { name: "Next slide" });
     fireEvent.pointerEnter(next.parentElement!);
     fireEvent.focus(next);
     fireEvent.click(next);
-    advance(14999);
+    advance(4999);
     expect(current()).toContain("Show slide 2:");
     advance(1);
     expect(current()).toContain("Show slide 3:");
-    advance(10000);
+    advance(3000);
     fireEvent.click(screen.getByRole("button", { name: /^Show slide 3:/ }));
-    advance(14999);
+    advance(4999);
     expect(current()).toContain("Show slide 3:");
     advance(1);
     expect(current()).toContain("Show slide 4:");
     fireEvent.click(screen.getByRole("button", { name: "Previous slide" }));
-    advance(15000);
+    advance(5000);
     expect(current()).toContain("Show slide 4:");
   });
 
@@ -86,7 +86,7 @@ describe("Homepage hero autoplay", () => {
     advance(80000);
     expect(current()).toContain("Show slide 2:");
     fireEvent.click(screen.getByRole("button", { name: "Play slideshow" }));
-    advance(14999);
+    advance(4999);
     expect(current()).toContain("Show slide 2:");
     advance(1);
     expect(current()).toContain("Show slide 3:");
@@ -104,7 +104,7 @@ describe("Homepage hero autoplay", () => {
       reduced = false;
       motionChange?.();
     });
-    advance(15000);
+    advance(5000);
     expect(current()).toContain("Show slide 3:");
     act(() => {
       reduced = true;
@@ -123,7 +123,7 @@ describe("Homepage hero autoplay", () => {
       hidden = false;
       document.dispatchEvent(new Event("visibilitychange"));
     });
-    advance(15000);
+    advance(5000);
     expect(current()).toContain("Show slide 2:");
     fireEvent.click(screen.getByRole("button", { name: "Pause slideshow" }));
     act(() => {
