@@ -37,3 +37,4 @@
 - [ ] Awaiting owner approval before the next section.
 
 - Phase 4 "Why Choose Europe Airport Taxi" section: six owner-worded benefits, new label and intro, one-time scroll entrance animation — done, awaiting owner approval before the next section.
+- [x] Vehicle animation enhancement: stronger one-time 110px drive-up entrance with slight scale-up, then static; verified at desktop, tablet and phone sizes, with no replay and reduced-motion support.
