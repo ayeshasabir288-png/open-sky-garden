@@ -29,4 +29,9 @@
 
 ## Phase 2: About the service
 - [x] New label, heading, copy, four benefits, teal "Plan Your Transfer" button; city cards link to existing airport guides.
+- [x] Approved by moving on to Phase 3.
+
+## Phase 3: Services
+- [x] Five service cards (3 + 2 on desktop), new label, heading and intro; only Airport Transfers has an "Explore Service" link (to the airports list).
+- [ ] Missing pages: city-to-city, hourly chauffeur, business & VIP, group & family — no links until they exist.
 - [ ] Awaiting owner approval before the next section.

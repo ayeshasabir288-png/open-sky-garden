@@ -746,49 +746,86 @@ export function Trust() {
 const SERVICES = [
   {
     icon: Plane,
-    title: "Airport Pickup and Drop-off",
-    text: "Travel to or from the terminal at a time you choose, with luggage loaded at the kerb.",
-  },
-  {
-    icon: Building2,
-    title: "Airport to Hotel Transfers",
-    text: "Go straight from arrivals to your hotel entrance, using the hotel name or address as your drop-off.",
-  },
-  {
-    icon: MapPinned,
-    title: "Private City Transfers",
-    text: "Move between stations, offices, venues and hotels within a city in a vehicle for your group only.",
+    title: "Airport Transfers",
+    text: "Private airport pickups and drop-offs connecting airports, hotels, homes and business destinations.",
+    link: true,
   },
   {
     icon: Route,
-    title: "Long-Distance Transfers",
-    text: "Request a journey between cities or across borders; each long route is reviewed before it is confirmed.",
+    title: "City-to-City Transfers",
+    text: "Comfortable door-to-door journeys between European cities, without unnecessary stops.",
+    link: false,
   },
+  {
+    icon: Clock,
+    title: "Hourly Chauffeur Service",
+    text: "Flexible private chauffeur hire for meetings, sightseeing and personalised itineraries.",
+    link: false,
+  },
+  {
+    icon: Briefcase,
+    title: "Business & VIP Transfers",
+    text: "Professional executive and luxury transportation for corporate travellers and special occasions.",
+    link: false,
+  },
+  {
+    icon: Users,
+    title: "Group & Family Transfers",
+    text: "Spacious private vehicles for families, friends and groups travelling together.",
+    link: false,
+  },
+];
+
+/* Desktop: three cards, then two wider cards. Tablet: two columns, last card full width. */
+const SERVICE_SPANS = [
+  "lg:col-span-2",
+  "lg:col-span-2",
+  "lg:col-span-2",
+  "lg:col-span-3",
+  "sm:col-span-2 lg:col-span-3",
 ];
 
 export function Services() {
   return (
     <section id="transfer-services" aria-labelledby="services-title" className="pb-16 md:pb-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <Reveal className="max-w-2xl">
-          <Eyebrow>Transfer types</Eyebrow>
+        <Reveal className="max-w-3xl">
+          <Eyebrow>Our transfer services</Eyebrow>
           <h2
             id="services-title"
             className="mt-4 text-[2rem] font-extrabold leading-[1.12] text-navy sm:text-4xl md:text-5xl"
           >
-            Airport Taxi Services <span className="text-primary">Across Europe</span>
+            Private Taxi &amp; Chauffeur Services{" "}
+            <span className="text-primary">Across Europe</span>
           </h2>
+          <p className="mt-5 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
+            From airport pickups to business journeys and family holidays, Europe Airport Taxi
+            offers private transportation tailored to your travel needs, 24 hours a day.
+          </p>
         </Reveal>
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-10 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-6">
           {SERVICES.map((sv, i) => (
-            <li key={sv.title} className="h-full">
+            <li key={sv.title} className={`h-full ${SERVICE_SPANS[i] ?? ""}`}>
               <Reveal delay={i * 80} className="h-full">
-                <article className="h-full rounded-3xl border border-border bg-card p-6 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-soft">
+                <article className="flex h-full flex-col rounded-3xl border border-border bg-card p-6 transition-[border-color,box-shadow,transform] duration-200 hover:border-primary/40 hover:shadow-soft motion-safe:hover:-translate-y-1 sm:p-7">
                   <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-teal text-primary-foreground shadow-soft">
-                    <sv.icon className="h-5 w-5" />
+                    <sv.icon className="h-5 w-5" aria-hidden />
                   </span>
                   <h3 className="mt-5 text-lg font-bold leading-snug text-navy">{sv.title}</h3>
                   <p className="mt-2 text-[15px] leading-6 text-muted-foreground">{sv.text}</p>
+                  {sv.link && (
+                    <Link
+                      to="/airports/"
+                      aria-label={`Explore Service: ${sv.title} — airport guides`}
+                      className="group/link mt-auto inline-flex min-h-11 items-center gap-1.5 self-start pt-4 text-sm font-semibold text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                    >
+                      Explore Service
+                      <ArrowRight
+                        className="h-4 w-4 transition-transform duration-200 motion-safe:group-hover/link:translate-x-1"
+                        aria-hidden
+                      />
+                    </Link>
+                  )}
                 </article>
               </Reveal>
             </li>
