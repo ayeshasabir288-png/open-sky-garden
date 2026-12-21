@@ -68,3 +68,9 @@
 ## Phase 9: Airport Arrival Experience
 - [x] Replaced the five "Airport Pickup Information" cards with "Your Airport Pickup, Made Easy": Meet & Greet and Standard Airport Pickup cards (generated illustrative images, labelled), navy planned Flight Monitoring panel, one-time entrances.
 - [ ] Awaiting owner approval before the next section.
+
+## Phase 10: European Destinations
+- [x] "Airport Taxi Services Across Europe": new label, heading, intro, supporting text and H3 per country, availability note, "Explore All European Countries" button → Countries page, left-to-right reveal and hover effects. Photos and credits unchanged.
+- [x] Germany, France, Spain, Italy and Netherlands link to the Countries page list (owner can still choose no card links).
+- [ ] Missing dedicated country pages: all eight. Switzerland, Austria and Portugal are not on the Countries page either, so their cards stay plain.
+- [ ] Awaiting owner approval before the next section.

@@ -782,16 +782,63 @@ export function Fleet() {
 }
 
 /* ---------- Destinations ---------- */
-const COUNTRIES = [
-  { name: "Germany", photo: PHOTOS["dest-germany"] },
-  { name: "France", photo: PHOTOS["dest-france"] },
-  { name: "Spain", photo: PHOTOS["dest-spain"] },
-  { name: "Italy", photo: PHOTOS["dest-italy"] },
-  { name: "Netherlands", photo: PHOTOS["dest-netherlands"] },
-  { name: "Switzerland", photo: PHOTOS["dest-switzerland"] },
-  { name: "Austria", photo: PHOTOS["dest-austria"] },
-  { name: "Portugal", photo: PHOTOS["dest-portugal"] },
+/**
+ * `directory` marks countries that have an entry in the Countries directory (/countries/).
+ * Only those cards link; the rest stay plain until their country pages exist.
+ */
+export const DESTINATION_COUNTRIES = [
+  {
+    name: "Germany",
+    text: "Airport & City Transfers",
+    photo: PHOTOS["dest-germany"],
+    directory: true,
+  },
+  {
+    name: "France",
+    text: "Airport & City Transfers",
+    photo: PHOTOS["dest-france"],
+    directory: true,
+  },
+  {
+    name: "Spain",
+    text: "Airport & Resort Transfers",
+    photo: PHOTOS["dest-spain"],
+    directory: true,
+  },
+  {
+    name: "Italy",
+    text: "Airport & City Transfers",
+    photo: PHOTOS["dest-italy"],
+    directory: true,
+  },
+  {
+    name: "Netherlands",
+    text: "Airport & City Transfers",
+    photo: PHOTOS["dest-netherlands"],
+    directory: true,
+  },
+  {
+    name: "Switzerland",
+    text: "Airport & Alpine Transfers",
+    photo: PHOTOS["dest-switzerland"],
+    directory: false,
+  },
+  {
+    name: "Austria",
+    text: "City & Mountain Transfers",
+    photo: PHOTOS["dest-austria"],
+    directory: false,
+  },
+  {
+    name: "Portugal",
+    text: "Airport & Coastal Transfers",
+    photo: PHOTOS["dest-portugal"],
+    directory: false,
+  },
 ];
+
+const DEST_CARD =
+  "group relative block aspect-[4/5] overflow-hidden rounded-3xl shadow-soft ring-1 ring-overlay/5";
 
 export function Destinations() {
   return (
@@ -799,43 +846,94 @@ export function Destinations() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <Eyebrow>Destinations</Eyebrow>
+            <Eyebrow>Explore Europe</Eyebrow>
             <h2
               id="dest-title"
               className="mt-4 text-[2rem] font-extrabold leading-[1.12] text-navy sm:text-4xl md:text-5xl"
             >
-              Popular Destinations <span className="text-primary">Across Europe</span>
+              Airport Taxi Services <span className="text-primary">Across Europe</span>
             </h2>
           </div>
-          <p className="max-w-sm leading-7 text-muted-foreground">
-            Countries travellers often plan trips to. Coverage is checked route by route, so
-            availability for a specific airport or address is confirmed when you make a request.
+          <p className="max-w-md leading-7 text-muted-foreground">
+            Explore European destinations with Europe Airport Taxi. From major international
+            airports to historic cities, coastal resorts and mountain destinations, discover private
+            transfer options for your next journey.
           </p>
         </Reveal>
-        <ul className="mt-10 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
-          {COUNTRIES.map((c, i) => (
-            <li key={c.name}>
-              <Reveal delay={(i % 4) * 70} className="h-full">
-                <figure className="group relative aspect-[4/5] overflow-hidden rounded-3xl shadow-soft ring-1 ring-overlay/5">
-                  <img
-                    src={c.photo.src}
-                    alt={c.photo.alt}
-                    width={640}
-                    height={800}
-                    loading="lazy"
-                    decoding="async"
-                    className="absolute inset-0 h-full w-full object-cover contrast-[1.04] saturate-[1.03] transition-transform duration-500 ease-out group-hover:scale-[1.05]"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-overlay/90 via-overlay/20 to-transparent transition-opacity duration-500 group-hover:opacity-90" />
-                  <figcaption className="absolute inset-x-3 bottom-3 rounded-2xl bg-overlay/25 px-3 py-2.5 font-display text-base font-bold text-navy-foreground backdrop-blur-sm sm:inset-x-4 sm:bottom-4 sm:text-xl">
-                    {c.name}
-                  </figcaption>
-                </figure>
-                <PhotoCredit photo={c.photo} className="mt-1.5 px-1" />
-              </Reveal>
-            </li>
-          ))}
+        <ul className="dest-grid mt-10 grid grid-cols-1 gap-3 min-[340px]:grid-cols-2 sm:gap-4 md:grid-cols-4">
+          {DESTINATION_COUNTRIES.map((c) => {
+            const card = (
+              <figure className="absolute inset-0">
+                <img
+                  src={c.photo.src}
+                  alt={c.photo.alt}
+                  width={640}
+                  height={800}
+                  loading="lazy"
+                  decoding="async"
+                  className="absolute inset-0 h-full w-full object-cover contrast-[1.04] saturate-[1.03] transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.05]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-overlay/90 via-overlay/20 to-transparent" />
+                <div
+                  className="absolute inset-0 bg-gradient-to-t from-overlay/45 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                  aria-hidden
+                />
+                <figcaption className="absolute inset-x-3 bottom-3 rounded-2xl bg-overlay/25 px-3 py-2.5 text-navy-foreground backdrop-blur-sm transition-transform duration-300 ease-out motion-safe:group-hover:-translate-y-1 sm:inset-x-4 sm:bottom-4 sm:px-4 sm:py-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-display text-base font-bold leading-tight sm:text-xl">
+                      {c.name}
+                    </h3>
+                    {c.directory && (
+                      <ArrowRight
+                        className="h-4 w-4 shrink-0 transition-transform duration-300 motion-safe:group-hover:translate-x-1"
+                        aria-hidden
+                      />
+                    )}
+                  </div>
+                  <p className="mt-1 text-xs font-medium leading-4 text-navy-foreground/90 sm:text-[13px]">
+                    {c.text}
+                  </p>
+                </figcaption>
+              </figure>
+            );
+            return (
+              <li key={c.name}>
+                <Reveal className="h-full">
+                  {c.directory ? (
+                    <Link
+                      to="/countries/"
+                      hash="explore-countries"
+                      aria-label={`${c.name}: ${c.text} — view ${c.name} in the Countries directory`}
+                      className={`${DEST_CARD} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy`}
+                    >
+                      {card}
+                    </Link>
+                  ) : (
+                    <div className={DEST_CARD}>{card}</div>
+                  )}
+                  <PhotoCredit photo={c.photo} className="mt-1.5 px-1" />
+                </Reveal>
+              </li>
+            );
+          })}
         </ul>
+        <Reveal className="mt-8 text-center">
+          <p className="text-sm leading-6 text-muted-foreground">
+            Transfer availability is confirmed for your selected location and journey.
+          </p>
+        </Reveal>
+        <Reveal className="mt-6 flex justify-center">
+          <Link
+            to="/countries/"
+            className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-7 py-3 text-[15px] font-semibold text-primary-foreground shadow-soft transition-colors duration-200 hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+          >
+            Explore All European Countries
+            <ArrowRight
+              className="h-4 w-4 transition-transform duration-200 motion-safe:group-hover:translate-x-1"
+              aria-hidden
+            />
+          </Link>
+        </Reveal>
       </div>
     </section>
   );

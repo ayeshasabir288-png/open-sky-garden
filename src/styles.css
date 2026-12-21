@@ -131,6 +131,16 @@
   .route-grid > li:nth-child(3n) > .reveal:not(.reveal-pending) { transition-delay: 240ms !important; }
 }
 
+/* Destination cards: reveal left to right within each row (110ms steps); hiding stays instant. */
+@media (max-width: 767.98px) {
+  .dest-grid > li:nth-child(even) > .reveal:not(.reveal-pending) { transition-delay: 110ms !important; }
+}
+@media (min-width: 768px) {
+  .dest-grid > li:nth-child(4n + 2) > .reveal:not(.reveal-pending) { transition-delay: 110ms !important; }
+  .dest-grid > li:nth-child(4n + 3) > .reveal:not(.reveal-pending) { transition-delay: 220ms !important; }
+  .dest-grid > li:nth-child(4n) > .reveal:not(.reveal-pending) { transition-delay: 330ms !important; }
+}
+
 /* Homepage fleet carousel: native snap scrolling, hidden scrollbar, one-time staggered entrance. */
 .fleet-scroller { scroll-snap-type: x mandatory; scroll-padding-inline: 0.25rem; scrollbar-width: none; }
 .fleet-scroller::-webkit-scrollbar { display: none; }
