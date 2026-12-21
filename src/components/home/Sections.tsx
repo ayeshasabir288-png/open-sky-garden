@@ -609,15 +609,19 @@ const ROUTES = [
 
 function PopularRoutes() {
   return (
-    <section id="routes" aria-labelledby="routes-title" className="bg-pale/60 py-16 md:py-20">
+    <section
+      id="routes"
+      aria-labelledby="routes-title"
+      className="bg-pale/60 pt-10 pb-16 md:pt-12 md:pb-20"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <Reveal className="max-w-2xl">
+        <Reveal className="mx-auto flex max-w-[47rem] flex-col items-center text-center">
           <Eyebrow>Popular transfer routes</Eyebrow>
           <h2
             id="routes-title"
             className="mt-4 text-[2rem] font-extrabold leading-[1.12] text-navy sm:text-4xl md:text-5xl"
           >
-            From the Airport to <span className="text-primary">Your Destination</span>
+            From the Airport to <span className="block text-primary">Your Destination</span>
           </h2>
           <p className="mt-5 leading-7 text-muted-foreground">
             Explore popular airport-to-city journeys with Europe Airport Taxi. Plan your private
