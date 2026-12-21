@@ -1,4 +1,4 @@
-import { CarFront, Route, type LucideIcon } from "lucide-react";
+import { CarFront, ClipboardCheck, Route, type LucideIcon } from "lucide-react";
 import { useEffect, useRef, type CSSProperties } from "react";
 import { Eyebrow } from "./primitives";
 
@@ -6,22 +6,27 @@ const STEPS: { icon?: LucideIcon; title: string; text: string }[] = [
   {
     icon: Route,
     title: "Enter Your Journey",
-    text: "Add your pickup, drop-off, date, time and number of passengers.",
+    text: "Choose your pickup location, destination, travel date, time and number of passengers.",
   },
   {
     icon: CarFront,
-    title: "Compare Transfer Options",
-    text: "Review the vehicle guidance for your group and luggage before checking the demo summary.",
+    title: "Choose Your Vehicle",
+    text: "Select a vehicle suited to your passengers, luggage and travel requirements.",
   },
   {
-    // Final step uses the calendar-check icon below so its checkmark can be drawn.
-    title: "Review Your Request",
-    text: "Check the journey summary. Online confirmation and payment are not available yet.",
+    icon: ClipboardCheck,
+    title: "Confirm Your Booking",
+    text: "Review your journey details and choose an available payment method.",
+  },
+  {
+    // Final step uses the circled check below so its checkmark can be drawn.
+    title: "Enjoy Your Ride",
+    text: "Meet your driver at the agreed pickup location and travel comfortably to your destination.",
   },
 ];
 
-/** Calendar-check icon (same shape as the previous icon) with a drawable checkmark. */
-function CalendarCheckDraw() {
+/** Circled check with a drawable checkmark for the final step. */
+function CheckDraw() {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -33,11 +38,8 @@ function CalendarCheckDraw() {
       strokeLinejoin="round"
       aria-hidden
     >
-      <path d="M8 2v4" />
-      <path d="M16 2v4" />
-      <rect width="18" height="18" x="3" y="4" rx="2" />
-      <path d="M3 10h18" />
-      <path className="how-check" pathLength={1} d="m9 16 2 2 4-4" />
+      <circle cx="12" cy="12" r="10" />
+      <path className="how-check" pathLength={1} d="m8 12.5 3 3 5-6" />
     </svg>
   );
 }
@@ -107,10 +109,14 @@ export function HowItWorks() {
             id="how-title"
             className="mt-4 text-[2rem] font-extrabold leading-[1.12] text-navy sm:text-4xl md:text-5xl"
           >
-            How Airport Taxi <span className="text-primary">Booking Works</span>
+            Book Your Private Transfer in <span className="text-primary">4 Simple Steps</span>
           </h2>
+          <p className="mt-4 text-[15px] leading-6 text-muted-foreground">
+            These steps show the planned booking experience. Online booking confirmation and
+            payments are not yet available.
+          </p>
         </div>
-        <ol className="relative mt-10 grid gap-14 md:grid-cols-3 md:gap-6">
+        <ol className="relative mt-10 grid gap-14 md:grid-cols-4 md:gap-6">
           {/* Route between the step icons (wide screens): dotted line, teal progress and the car. */}
           <li aria-hidden role="presentation" className="how-track absolute top-8 hidden md:block">
             <span className="absolute inset-x-0 top-0 border-t-2 border-dashed border-primary/30" />
@@ -142,7 +148,7 @@ export function HowItWorks() {
               <span className="relative mx-auto block h-16 w-16">
                 <span className="how-pulse absolute inset-0 rounded-full border-2 border-primary-bright" />
                 <span className="how-icon relative grid h-16 w-16 place-items-center rounded-full bg-gradient-teal text-primary-foreground shadow-float">
-                  {s.icon ? <s.icon className="h-6 w-6" /> : <CalendarCheckDraw />}
+                  {s.icon ? <s.icon className="h-6 w-6" /> : <CheckDraw />}
                 </span>
                 <span className="how-num absolute -right-1 -top-1 grid h-6 w-6 place-items-center rounded-full bg-coral text-xs font-bold text-coral-foreground">
                   {i + 1}

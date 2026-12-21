@@ -61,5 +61,6 @@
 
 ## Phase 8: Animated booking journey
 - [x] "How it works": one-time journey — side-view sedan drives along the route (about 3.4s), teal line follows, steps activate on arrival, final checkmark draws; phone uses stacked steps with short connectors and no car; reduced motion static.
-- [ ] Brief mentions four steps and a closing button; section has three steps and no button — waiting on owner's answers.
+- [x] Owner supplied four steps and new H2 "Book Your Private Transfer in 4 Simple Steps"; labelled as planned experience with the not-yet-available notice.
+- [ ] Closing button: waiting on owner's answer (none added).
 - [ ] Awaiting owner approval before the next section.
