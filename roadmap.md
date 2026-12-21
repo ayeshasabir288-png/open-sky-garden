@@ -58,3 +58,8 @@
 - [x] Phase 7 refinement approved: preserve compact cards, vehicle sizes, lighter navy panels, descriptions, capacities and booking buttons.
 - [x] Verification: automatic 10-second looping passed at desktop, tablet and phone sizes.
 - [x] Remaining verification passed: next/previous with wrap, every indicator and keyboard navigation at desktop/tablet/phone; touch swipes both ways; desktop/mobile reduced motion; all five booking buttons reach the form. All 21 tests pass. No website changes or deployment.
+
+## Phase 8: Animated booking journey
+- [x] "How it works": one-time journey — side-view sedan drives along the route (about 3.4s), teal line follows, steps activate on arrival, final checkmark draws; phone uses stacked steps with short connectors and no car; reduced motion static.
+- [ ] Brief mentions four steps and a closing button; section has three steps and no button — waiting on owner's answers.
+- [ ] Awaiting owner approval before the next section.

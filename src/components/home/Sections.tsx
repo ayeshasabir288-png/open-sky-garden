@@ -781,65 +781,6 @@ export function Fleet() {
   );
 }
 
-/* ---------- How it works ---------- */
-const STEPS = [
-  {
-    icon: Route,
-    title: "Enter Your Journey",
-    text: "Add your pickup, drop-off, date, time and number of passengers.",
-  },
-  {
-    icon: CarFront,
-    title: "Compare Transfer Options",
-    text: "Review the vehicle guidance for your group and luggage before checking the demo summary.",
-  },
-  {
-    icon: CalendarCheck,
-    title: "Review Your Request",
-    text: "Check the journey summary. Online confirmation and payment are not available yet.",
-  },
-];
-
-export function HowItWorks() {
-  return (
-    <section aria-labelledby="how-title" className="py-16 md:py-20">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <Reveal className="mx-auto max-w-2xl text-center">
-          <Eyebrow className="justify-center">How it works</Eyebrow>
-          <h2
-            id="how-title"
-            className="mt-4 text-[2rem] font-extrabold leading-[1.12] text-navy sm:text-4xl md:text-5xl"
-          >
-            How Airport Taxi <span className="text-primary">Booking Works</span>
-          </h2>
-        </Reveal>
-        <ol className="relative mt-10 grid gap-8 md:grid-cols-3 md:gap-6">
-          <span
-            aria-hidden
-            className="absolute left-[16%] right-[16%] top-8 hidden border-t-2 border-dashed border-primary/30 md:block"
-          />
-          {STEPS.map((s, i) => (
-            <li key={s.title} className="relative text-center">
-              <Reveal delay={i * 120}>
-                <span className="relative mx-auto grid h-16 w-16 place-items-center rounded-full bg-gradient-teal text-primary-foreground shadow-float">
-                  <s.icon className="h-6 w-6" />
-                  <span className="absolute -right-1 -top-1 grid h-6 w-6 place-items-center rounded-full bg-coral text-xs font-bold text-coral-foreground">
-                    {i + 1}
-                  </span>
-                </span>
-                <h3 className="mt-6 text-xl font-bold text-navy">{s.title}</h3>
-                <p className="mx-auto mt-2 max-w-xs text-[15px] leading-6 text-muted-foreground">
-                  {s.text}
-                </p>
-              </Reveal>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
-
 /* ---------- Destinations ---------- */
 const COUNTRIES = [
   { name: "Germany", photo: PHOTOS["dest-germany"] },
