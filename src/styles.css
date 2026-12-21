@@ -113,8 +113,27 @@
   .airport-grid > li:nth-child(3n) > .reveal:not(.reveal-pending) { transition-delay: 240ms !important; }
 }
 
+/* Route cards: same row stagger; the route line then draws from pickup to destination, once. */
+.route-line {
+  background-image: repeating-linear-gradient(to bottom, var(--primary-bright) 0 5px, transparent 5px 10px);
+  clip-path: inset(0);
+  transition: clip-path 0.6s ease-out calc(var(--route-delay, 0ms) + 300ms);
+}
+.reveal-pending .route-line { clip-path: inset(0 0 100% 0); transition: none; }
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .route-grid > li:nth-child(even) { --route-delay: 120ms; }
+  .route-grid > li:nth-child(even) > .reveal:not(.reveal-pending) { transition-delay: 120ms !important; }
+}
+@media (min-width: 1024px) {
+  .route-grid > li:nth-child(3n + 2) { --route-delay: 120ms; }
+  .route-grid > li:nth-child(3n) { --route-delay: 240ms; }
+  .route-grid > li:nth-child(3n + 2) > .reveal:not(.reveal-pending) { transition-delay: 120ms !important; }
+  .route-grid > li:nth-child(3n) > .reveal:not(.reveal-pending) { transition-delay: 240ms !important; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .route-line, .reveal-pending .route-line { clip-path: inset(0); }
   .reveal, .reveal.reveal-pending { opacity: 1; transform: none; transition: none; }
   .animate-rise { animation: none; }
   * { transition-duration: 0.01ms !important; }

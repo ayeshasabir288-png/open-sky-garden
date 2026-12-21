@@ -44,3 +44,8 @@
 ## Phase 5: Major European Airports
 - [x] New label, heading and intro; six cards renamed per brief and linked to their existing guides ("Explore Airport Transfers"); "View All European Airports" button to the Airports page; row-staggered reveal. Photos, "Welcome to" overlays and credits unchanged.
 - [ ] Awaiting owner approval before the next section.
+
+## Phase 6: Popular Airport Transfer Routes
+- [x] Own section "From the Airport to Your Destination": six route cards (code, country, pickup, destination, route line, Private Transfer, Plan Transfer → booking form), row-staggered reveal and one-time line draw.
+- [ ] Route prefill of the booking form needs a small change inside the booking form — waiting on owner permission.
+- [ ] Awaiting owner approval before the next section.

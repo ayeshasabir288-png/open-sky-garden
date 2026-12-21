@@ -478,118 +478,223 @@ const AIRPORTS = [
 
 export function Airports() {
   return (
-    <section id="airports" aria-labelledby="airports-title" className="py-16 md:py-20">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <Reveal className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
-          <div className="max-w-2xl">
-            <Eyebrow>Explore our airport destinations</Eyebrow>
-            <h2
-              id="airports-title"
-              className="mt-4 text-[2rem] font-extrabold leading-[1.12] text-navy sm:text-4xl md:text-5xl"
+    <>
+      <section id="airports" aria-labelledby="airports-title" className="py-16 md:py-20">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <Reveal className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <Eyebrow>Explore our airport destinations</Eyebrow>
+              <h2
+                id="airports-title"
+                className="mt-4 text-[2rem] font-extrabold leading-[1.12] text-navy sm:text-4xl md:text-5xl"
+              >
+                Private Transfers from <span className="text-primary">Major European Airports</span>
+              </h2>
+            </div>
+            <p className="max-w-md leading-7 text-muted-foreground">
+              Arriving in Europe or heading to the airport? Explore private airport taxi services at
+              major international airports and plan your onward journey with Europe Airport Taxi.
+            </p>
+          </Reveal>
+          <ul className="airport-grid mt-10 grid gap-5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+            {AIRPORTS.map((a) => (
+              <li key={a.code} className="h-full">
+                <Reveal className="h-full">
+                  <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card transition-all duration-300 hover:border-primary/40 hover:shadow-float focus-within:border-primary/40 motion-safe:hover:-translate-y-1">
+                    <figure className="relative aspect-[16/10] overflow-hidden bg-muted">
+                      <img
+                        src={a.photo.src}
+                        alt={a.photo.alt}
+                        width={800}
+                        height={500}
+                        loading="lazy"
+                        decoding="async"
+                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.03]"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-overlay/80 via-overlay/10 to-transparent" />
+                      <p className="absolute inset-x-4 bottom-3 font-display text-lg font-bold leading-tight text-navy-foreground sm:text-xl">
+                        <span className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-navy-foreground/85">
+                          Welcome to
+                        </span>
+                        {a.welcome}
+                      </p>
+                    </figure>
+                    <PhotoCredit photo={a.photo} className="relative z-10 px-6 pt-2 sm:px-7" />
+                    <div className="flex flex-1 flex-col p-6 pt-4 sm:p-7 sm:pt-4">
+                      <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-pale px-3 py-1.5 text-[11px] font-bold tracking-widest text-primary ring-1 ring-primary/10">
+                        <Plane className="h-3.5 w-3.5" aria-hidden /> {a.code}
+                      </span>
+                      <h3 className="mt-4 text-xl font-bold leading-snug text-navy [overflow-wrap:anywhere]">
+                        {a.name}
+                      </h3>
+                      <p className="mt-2 text-[15px] leading-6 text-muted-foreground">
+                        {a.city} · {a.country}
+                      </p>
+                      {/* One link per card; its ::after stretches over the card so the whole card is clickable. */}
+                      <Link
+                        to="/airports/$slug/"
+                        params={{ slug: a.slug }}
+                        aria-label={`Explore Airport Transfers: ${a.name} (${a.code}) guide`}
+                        className="mt-auto inline-flex w-fit items-center gap-1.5 pt-6 text-sm font-semibold text-primary after:absolute after:inset-0 after:rounded-3xl focus-visible:outline-hidden focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-navy"
+                      >
+                        Explore Airport Transfers
+                        <ArrowRight
+                          className="h-4 w-4 transition-transform duration-300 motion-safe:group-hover:translate-x-1"
+                          aria-hidden
+                        />
+                      </Link>
+                    </div>
+                  </article>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+          <Reveal className="mt-10 flex justify-center">
+            <Link
+              to="/airports/"
+              className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-7 py-3 text-[15px] font-semibold text-primary-foreground shadow-soft transition-colors duration-200 hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
             >
-              Private Transfers from <span className="text-primary">Major European Airports</span>
-            </h2>
-          </div>
-          <p className="max-w-md leading-7 text-muted-foreground">
-            Arriving in Europe or heading to the airport? Explore private airport taxi services at
-            major international airports and plan your onward journey with Europe Airport Taxi.
+              View All European Airports
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-200 motion-safe:group-hover:translate-x-1"
+                aria-hidden
+              />
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+      <PopularRoutes />
+    </>
+  );
+}
+
+/* ---------- Popular routes ---------- */
+const ROUTES = [
+  {
+    code: "FRA",
+    country: "Germany",
+    pickup: "Frankfurt Airport",
+    destination: "Frankfurt City Centre",
+  },
+  {
+    code: "AMS",
+    country: "Netherlands",
+    pickup: "Amsterdam Schiphol Airport",
+    destination: "Amsterdam City Centre",
+  },
+  {
+    code: "CDG",
+    country: "France",
+    pickup: "Paris Charles de Gaulle Airport",
+    destination: "Paris City Centre",
+  },
+  {
+    code: "BCN",
+    country: "Spain",
+    pickup: "Barcelona El Prat Airport",
+    destination: "Barcelona City Centre",
+  },
+  {
+    code: "FCO",
+    country: "Italy",
+    pickup: "Rome Fiumicino Airport",
+    destination: "Rome City Centre",
+  },
+  {
+    code: "LHR",
+    country: "United Kingdom",
+    pickup: "London Heathrow Airport",
+    destination: "Central London",
+  },
+];
+
+function PopularRoutes() {
+  return (
+    <section id="routes" aria-labelledby="routes-title" className="bg-pale/60 py-16 md:py-20">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <Reveal className="max-w-2xl">
+          <Eyebrow>Popular transfer routes</Eyebrow>
+          <h2
+            id="routes-title"
+            className="mt-4 text-[2rem] font-extrabold leading-[1.12] text-navy sm:text-4xl md:text-5xl"
+          >
+            From the Airport to <span className="text-primary">Your Destination</span>
+          </h2>
+          <p className="mt-5 leading-7 text-muted-foreground">
+            Explore popular airport-to-city journeys with Europe Airport Taxi. Plan your private
+            transfer directly to your hotel, home or business destination.
           </p>
         </Reveal>
-        <ul className="airport-grid mt-10 grid gap-5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
-          {AIRPORTS.map((a) => (
-            <li key={a.code} className="h-full">
+        <ul className="route-grid mt-10 grid gap-5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+          {ROUTES.map((r) => (
+            <li key={r.code} className="h-full">
               <Reveal className="h-full">
-                <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card transition-all duration-300 hover:border-primary/40 hover:shadow-float focus-within:border-primary/40 motion-safe:hover:-translate-y-1">
-                  <figure className="relative aspect-[16/10] overflow-hidden bg-muted">
-                    <img
-                      src={a.photo.src}
-                      alt={a.photo.alt}
-                      width={800}
-                      height={500}
-                      loading="lazy"
-                      decoding="async"
-                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.03]"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-overlay/80 via-overlay/10 to-transparent" />
-                    <p className="absolute inset-x-4 bottom-3 font-display text-lg font-bold leading-tight text-navy-foreground sm:text-xl">
-                      <span className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-navy-foreground/85">
-                        Welcome to
-                      </span>
-                      {a.welcome}
-                    </p>
-                  </figure>
-                  <PhotoCredit photo={a.photo} className="relative z-10 px-6 pt-2 sm:px-7" />
-                  <div className="flex flex-1 flex-col p-6 pt-4 sm:p-7 sm:pt-4">
-                    <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-pale px-3 py-1.5 text-[11px] font-bold tracking-widest text-primary ring-1 ring-primary/10">
-                      <Plane className="h-3.5 w-3.5" aria-hidden /> {a.code}
+                <article className="group relative flex h-full flex-col rounded-3xl border border-border bg-card p-6 transition-all duration-300 hover:border-primary/40 hover:shadow-float focus-within:border-primary/40 motion-safe:hover:-translate-y-1 sm:p-7">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-pale px-3 py-1.5 text-[11px] font-bold tracking-widest text-primary ring-1 ring-primary/10">
+                      <Plane className="h-3.5 w-3.5" aria-hidden /> {r.code}
                     </span>
-                    <h3 className="mt-4 text-xl font-bold leading-snug text-navy [overflow-wrap:anywhere]">
-                      {a.name}
-                    </h3>
-                    <p className="mt-2 text-[15px] leading-6 text-muted-foreground">
-                      {a.city} · {a.country}
-                    </p>
-                    {/* One link per card; its ::after stretches over the card so the whole card is clickable. */}
-                    <Link
-                      to="/airports/$slug/"
-                      params={{ slug: a.slug }}
-                      aria-label={`Explore Airport Transfers: ${a.name} (${a.code}) guide`}
-                      className="mt-auto inline-flex w-fit items-center gap-1.5 pt-6 text-sm font-semibold text-primary after:absolute after:inset-0 after:rounded-3xl focus-visible:outline-hidden focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-navy"
-                    >
-                      Explore Airport Transfers
-                      <ArrowRight
-                        className="h-4 w-4 transition-transform duration-300 motion-safe:group-hover:translate-x-1"
+                    <span className="text-right text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                      {r.country}
+                    </span>
+                  </div>
+                  <h3 className="mt-6 flex flex-col gap-9 font-display">
+                    <span className="relative block min-h-11 pl-15">
+                      <span className="absolute left-0 top-0 grid h-11 w-11 place-items-center rounded-full bg-gradient-teal text-primary-foreground shadow-soft">
+                        <Plane className="h-5 w-5" aria-hidden />
+                      </span>
+                      <span
+                        className="route-line absolute left-[21px] top-13 -bottom-7 w-0.5 rounded-full"
                         aria-hidden
                       />
-                    </Link>
+                      <span className="block font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                        Pickup<span className="sr-only">: </span>
+                      </span>
+                      <span className="mt-1 block text-lg font-bold leading-snug text-navy [overflow-wrap:anywhere]">
+                        {r.pickup}
+                      </span>
+                    </span>
+                    <span className="sr-only"> to </span>
+                    <span className="relative block min-h-11 pl-15">
+                      <span className="absolute left-0 top-0 grid h-11 w-11 place-items-center rounded-full bg-pale text-primary ring-1 ring-primary/20">
+                        <MapPin className="h-5 w-5" aria-hidden />
+                      </span>
+                      <span className="block font-sans text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+                        Destination<span className="sr-only">: </span>
+                      </span>
+                      <span className="mt-1 block text-lg font-bold leading-snug text-navy [overflow-wrap:anywhere]">
+                        {r.destination}
+                      </span>
+                    </span>
+                  </h3>
+                  <div className="mt-auto pt-6">
+                    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-border pt-4">
+                      <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-navy">
+                        <CarFront className="h-4 w-4 text-primary" aria-hidden /> Private Transfer
+                      </span>
+                      {/* One link per card; its ::after stretches over the card so the whole card is clickable. */}
+                      <a
+                        href="#book"
+                        aria-label={`Plan Transfer: ${r.pickup} (${r.code}) to ${r.destination}`}
+                        className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary after:absolute after:inset-0 after:rounded-3xl focus-visible:outline-hidden focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-navy"
+                      >
+                        Plan Transfer
+                        <ArrowRight
+                          className="h-4 w-4 transition-transform duration-300 motion-safe:group-hover:translate-x-1"
+                          aria-hidden
+                        />
+                      </a>
+                    </div>
                   </div>
                 </article>
               </Reveal>
             </li>
           ))}
         </ul>
-        <Reveal className="mt-10 flex justify-center">
-          <Link
-            to="/airports/"
-            className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-7 py-3 text-[15px] font-semibold text-primary-foreground shadow-soft transition-colors duration-200 hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
-          >
-            View All European Airports
-            <ArrowRight
-              className="h-4 w-4 transition-transform duration-200 motion-safe:group-hover:translate-x-1"
-              aria-hidden
-            />
-          </Link>
-        </Reveal>
-        <Reveal className="mt-10 rounded-3xl border border-border bg-pale p-6 sm:p-8">
-          <h3 className="text-xl font-bold text-navy">Popular Airport Transfer Routes</h3>
-          <p className="mt-2 text-[15px] leading-6 text-muted-foreground">
-            Example journeys travellers plan. Prices and journey times depend on the route, date and
-            vehicle and are not shown until confirmed.
-          </p>
-          <ul className="mt-5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-            {ROUTES.map((r) => (
-              <li
-                key={r}
-                className="flex items-center gap-2 rounded-2xl bg-card px-4 py-3 text-[15px] font-semibold text-navy shadow-soft"
-              >
-                <Route className="h-4 w-4 shrink-0 text-primary" /> {r}
-              </li>
-            ))}
-          </ul>
-        </Reveal>
       </div>
     </section>
   );
 }
-
-const ROUTES = [
-  "Paris CDG to central Paris",
-  "Amsterdam Schiphol to Amsterdam city centre",
-  "Frankfurt Airport to Frankfurt city centre",
-  "Barcelona–El Prat to Barcelona hotels",
-  "Rome Fiumicino to central Rome",
-  "London Heathrow to central London",
-];
 
 /* ---------- Fleet ---------- */
 const FLEET = [
