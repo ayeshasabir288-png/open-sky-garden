@@ -478,19 +478,22 @@ const AIRPORTS = [
 export function Airports() {
   return (
     <>
-      <section id="airports" aria-labelledby="airports-title" className="py-16 md:py-20">
+      <section
+        id="airports"
+        aria-labelledby="airports-title"
+        className="pt-10 pb-16 md:pt-12 md:pb-20"
+      >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <Reveal className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
-            <div className="max-w-2xl">
-              <Eyebrow>Explore our airport destinations</Eyebrow>
-              <h2
-                id="airports-title"
-                className="mt-4 text-[2rem] font-extrabold leading-[1.12] text-navy sm:text-4xl md:text-5xl"
-              >
-                Private Transfers from <span className="text-primary">Major European Airports</span>
-              </h2>
-            </div>
-            <p className="max-w-md leading-7 text-muted-foreground">
+          <Reveal className="mx-auto flex max-w-[50rem] flex-col items-center text-center">
+            <Eyebrow>Explore our airport destinations</Eyebrow>
+            <h2
+              id="airports-title"
+              className="mt-4 text-[1.75rem] font-extrabold leading-[1.12] text-navy sm:text-4xl md:text-5xl"
+            >
+              Private Transfers from
+              <span className="block text-primary">Major European Airports</span>
+            </h2>
+            <p className="mt-5 leading-7 text-muted-foreground">
               Arriving in Europe or heading to the airport? Explore private airport taxi services at
               major international airports and plan your onward journey with Europe Airport Taxi.
             </p>

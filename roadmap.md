@@ -87,3 +87,4 @@
 - [x] Destinations heading centred (label, two-line heading, intro max ~750px) with less space above the section; cards, credits and button unchanged.
 - [x] Fleet heading centred (label, one-line heading on desktop/tablet, intro max ~800px); carousel untouched.
 - [x] Popular routes heading centred (label, two-line heading, intro max ~750px) with less space above; six route cards untouched.
+- [x] Major airports heading centred (label, two-line heading, intro max ~800px) with less space above; six cards, photos, credits and links untouched.
