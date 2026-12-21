@@ -6,11 +6,11 @@ import {
   Benefits,
   Destinations,
   Intro,
-  PickupInfo,
   Services,
   Trust,
 } from "@/components/home/Sections";
 import { Fleet } from "@/components/home/FleetCarousel";
+import { ArrivalExperience } from "@/components/home/ArrivalExperience";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { Faq, FAQS, FinalCta, SiteFooter } from "@/components/home/Closing";
 
@@ -74,7 +74,7 @@ function Index() {
         <Airports />
         <Fleet />
         <HowItWorks />
-        <PickupInfo />
+        <ArrivalExperience />
         <Destinations />
         <Trust />
         <Faq />

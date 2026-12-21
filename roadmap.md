@@ -64,3 +64,7 @@
 - [x] Owner supplied four steps and new H2 "Book Your Private Transfer in 4 Simple Steps"; labelled as planned experience with the not-yet-available notice.
 - [x] Closing teal "Plan Your Transfer" button → booking form, appears after the final step (owner's choice).
 - [ ] Awaiting owner approval before the next section.
+
+## Phase 9: Airport Arrival Experience
+- [x] Replaced the five "Airport Pickup Information" cards with "Your Airport Pickup, Made Easy": Meet & Greet and Standard Airport Pickup cards (generated illustrative images, labelled), navy planned Flight Monitoring panel, one-time entrances.
+- [ ] Awaiting owner approval before the next section.
