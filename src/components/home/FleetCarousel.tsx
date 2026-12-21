@@ -204,7 +204,7 @@ export function Fleet() {
       className="bg-navy py-16 text-navy-foreground md:py-20"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <Reveal className="max-w-2xl">
+        <Reveal className="mx-auto flex max-w-[50rem] flex-col items-center text-center">
           <Eyebrow className="text-primary-bright">Our premium fleet</Eyebrow>
           <h2
             id="fleet-title"
@@ -212,7 +212,7 @@ export function Fleet() {
           >
             A Vehicle for <span className="text-primary-bright">Every Journey</span>
           </h2>
-          <p className="mt-4 leading-7 text-navy-foreground/75">
+          <p className="mt-5 leading-7 text-navy-foreground/75">
             From everyday airport transfers to executive travel and group journeys, choose the right
             vehicle for your next trip with Europe Airport Taxi. Our fleet includes standard,
             executive and luxury vehicles, spacious MPVs and minibuses.
@@ -223,7 +223,7 @@ export function Fleet() {
           role="group"
           aria-roledescription="carousel"
           aria-label="Vehicle categories"
-          className="mt-8"
+          className="mt-10"
           onPointerEnter={(e) => e.pointerType !== "touch" && setHover(true)}
           onPointerLeave={() => setHover(false)}
           onFocus={(e) => {
