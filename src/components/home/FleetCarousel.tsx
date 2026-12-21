@@ -14,7 +14,7 @@ export const FLEET_VEHICLES = [
     model: "Mercedes E-Class or similar",
     img: eClass,
     alt: "Illustration of a black Mercedes E-Class, an example of the Standard Sedan category",
-    text: "Comfortable private transportation for individuals, couples and everyday airport or city transfers.",
+    text: "Comfortable private transfers for everyday travel.",
     passengers: "Up to 3 passengers",
     luggage: "Up to 2 suitcases",
   },
@@ -23,7 +23,7 @@ export const FLEET_VEHICLES = [
     model: "BMW 5 Series or similar",
     img: fiveSeries,
     alt: "Illustration of a black BMW 5 Series, an example of the Executive Sedan category",
-    text: "Refined comfort and professional transportation for business travellers, corporate appointments and executive airport transfers.",
+    text: "Refined comfort for business and executive travel.",
     passengers: "Up to 3 passengers",
     luggage: "Up to 2 suitcases",
   },
@@ -32,7 +32,7 @@ export const FLEET_VEHICLES = [
     model: "Mercedes S-Class or similar",
     img: sClass,
     alt: "Illustration of a black Mercedes S-Class, an example of the Luxury VIP category",
-    text: "Premium private transportation for VIP passengers, special occasions and journeys requiring exceptional comfort.",
+    text: "Premium transportation for VIP journeys.",
     passengers: "Up to 3 passengers",
     luggage: "Up to 2 suitcases",
   },
@@ -41,7 +41,7 @@ export const FLEET_VEHICLES = [
     model: "Mercedes V-Class or similar",
     img: vClass,
     alt: "Illustration of a black Mercedes V-Class, an example of the MPV category",
-    text: "Spacious and comfortable transportation for families, small groups and passengers travelling with additional luggage.",
+    text: "Spacious travel for families and small groups.",
     passengers: "Up to 7 passengers",
     luggage: "Up to 6 suitcases",
   },
@@ -50,7 +50,7 @@ export const FLEET_VEHICLES = [
     model: "Mercedes Sprinter or similar",
     img: sprinter,
     alt: "Illustration of a black Mercedes Sprinter passenger minibus, an example of the Minibus category",
-    text: "Private group transportation for larger families, corporate groups, events and organised journeys.",
+    text: "Comfortable transportation for larger groups.",
     passengers: "8–16 passengers",
     luggage: "Suitcases depend on vehicle configuration",
   },
@@ -255,7 +255,7 @@ export function Fleet() {
                   className="fleet-card flex shrink-0 basis-full snap-start sm:basis-[calc((100%-1.25rem)/2)] lg:basis-[calc((100%-2.5rem)/3)]"
                 >
                   <article className="group flex w-full flex-col overflow-hidden rounded-3xl bg-navy-foreground/[0.06] ring-1 ring-navy-foreground/12 transition-[translate,box-shadow] duration-300 hover:ring-primary-bright/60 motion-safe:hover:-translate-y-1">
-                    <div className="fleet-stage aspect-[3/2] overflow-hidden px-5 pt-5">
+                    <div className="fleet-stage relative aspect-[960/560] overflow-hidden">
                       <img
                         src={v.img}
                         alt={v.alt}
@@ -263,25 +263,25 @@ export function Fleet() {
                         height={640}
                         loading="lazy"
                         decoding="async"
-                        className="fleet-img h-full w-full object-contain transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.04]"
+                        className="fleet-img absolute inset-x-0 bottom-[-2.7%] h-auto w-full origin-bottom motion-safe:group-hover:scale-[1.04]"
                       />
                     </div>
-                    <div className="flex flex-1 flex-col p-6 pt-4">
+                    <div className="flex flex-1 flex-col p-5 pt-4">
                       <h3 className="text-xl font-bold">{v.name}</h3>
-                      <p className="mt-1 text-sm font-semibold text-primary-bright">{v.model}</p>
-                      <p className="mt-3 text-[15px] leading-6 text-navy-foreground/75">{v.text}</p>
-                      <div className="mt-auto pt-5">
-                        <ul className="grid gap-2.5 border-t border-navy-foreground/10 pt-5 text-sm font-medium text-navy-foreground/90">
-                          <li className="flex items-center gap-2.5">
+                      <p className="mt-0.5 text-sm font-semibold text-primary-bright">{v.model}</p>
+                      <p className="mt-2 text-[15px] leading-6 text-navy-foreground/75">{v.text}</p>
+                      <div className="mt-auto pt-4">
+                        <ul className="grid min-h-14 grid-cols-[auto_minmax(0,1fr)] items-center gap-x-5 border-t border-navy-foreground/15 pt-4 text-[13px] font-medium leading-5 text-navy-foreground/90">
+                          <li className="flex min-w-0 items-center gap-2">
                             <Users className="h-4 w-4 shrink-0 text-primary-bright" aria-hidden />
                             {v.passengers}
                           </li>
-                          <li className="flex items-center gap-2.5">
+                          <li className="flex min-w-0 items-center gap-2">
                             <Luggage className="h-4 w-4 shrink-0 text-primary-bright" aria-hidden />
                             {v.luggage}
                           </li>
                         </ul>
-                        <div className="pt-6">
+                        <div className="pt-4">
                           <a
                             href="#book"
                             aria-label={`Book This Vehicle: ${v.name}`}

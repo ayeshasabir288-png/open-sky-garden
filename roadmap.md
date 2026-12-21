@@ -56,3 +56,4 @@
 - [ ] Vehicle choice is not carried into the booking form (form has no vehicle field) — needs owner permission to change the form.
 - [ ] Airport guides still show the earlier four-vehicle fleet block (guides were out of scope).
 - [ ] Awaiting owner approval before the next section.
+- [x] Phase 7 refinement: compact fleet cards (larger vehicles on a lighter navy panel, short descriptions, capacities side by side) — awaiting owner approval
