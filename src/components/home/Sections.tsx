@@ -1070,18 +1070,22 @@ const SERVICE_SPANS = [
 
 export function Services() {
   return (
-    <section id="transfer-services" aria-labelledby="services-title" className="pb-16 md:pb-20">
+    <section
+      id="transfer-services"
+      aria-labelledby="services-title"
+      className="-mt-6 pb-16 md:-mt-8 md:pb-20"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <Reveal className="max-w-3xl">
+        <Reveal className="mx-auto flex max-w-[50rem] flex-col items-center text-center">
           <Eyebrow>Our transfer services</Eyebrow>
           <h2
             id="services-title"
             className="mt-4 text-[2rem] font-extrabold leading-[1.12] text-navy sm:text-4xl md:text-5xl"
           >
             Private Taxi &amp; Chauffeur Services{" "}
-            <span className="text-primary">Across Europe</span>
+            <span className="text-primary lg:block">Across Europe</span>
           </h2>
-          <p className="mt-5 max-w-2xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
+          <p className="mt-5 text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
             From airport pickups to business journeys and family holidays, Europe Airport Taxi
             offers private transportation tailored to your travel needs, 24 hours a day.
           </p>
