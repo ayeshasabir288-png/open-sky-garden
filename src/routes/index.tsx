@@ -5,13 +5,13 @@ import {
   Airports,
   Benefits,
   Destinations,
-  Fleet,
   HowItWorks,
   Intro,
   PickupInfo,
   Services,
   Trust,
 } from "@/components/home/Sections";
+import { Fleet } from "@/components/home/FleetCarousel";
 import { Faq, FAQS, FinalCta, SiteFooter } from "@/components/home/Closing";
 
 const SITE = "https://europeairporttaxi.com/";

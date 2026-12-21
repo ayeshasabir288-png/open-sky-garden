@@ -131,8 +131,25 @@
   .route-grid > li:nth-child(3n) > .reveal:not(.reveal-pending) { transition-delay: 240ms !important; }
 }
 
+/* Homepage fleet carousel: native snap scrolling, hidden scrollbar, one-time staggered entrance. */
+.fleet-scroller { scroll-snap-type: x mandatory; scroll-padding-inline: 0.25rem; scrollbar-width: none; }
+.fleet-scroller::-webkit-scrollbar { display: none; }
+.fleet-stage {
+  background-image: radial-gradient(ellipse 60% 45% at 50% 68%, color-mix(in oklab, var(--navy-foreground) 15%, transparent), transparent);
+}
+.fleet-card { transition: opacity 0.55s ease, translate 0.55s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.fleet-card .fleet-img { transition: opacity 0.6s ease, translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), scale 0.5s ease-out; }
+.fleet-card:nth-child(2) { transition-delay: 120ms; }
+.fleet-card:nth-child(3) { transition-delay: 240ms; }
+.fleet-card:nth-child(1) .fleet-img { transition-delay: 150ms, 150ms, 0ms; }
+.fleet-card:nth-child(2) .fleet-img { transition-delay: 270ms, 270ms, 0ms; }
+.fleet-card:nth-child(3) .fleet-img { transition-delay: 390ms, 390ms, 0ms; }
+.fleet-pending .fleet-card { opacity: 0; translate: 0 18px; transition: none; }
+.fleet-pending .fleet-card .fleet-img { opacity: 0; translate: 0 14px; transition: none; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .fleet-pending .fleet-card, .fleet-pending .fleet-card .fleet-img { opacity: 1; translate: none; }
   .route-line, .reveal-pending .route-line { clip-path: inset(0); }
   .reveal, .reveal.reveal-pending { opacity: 1; transform: none; transition: none; }
   .animate-rise { animation: none; }

@@ -49,3 +49,10 @@
 - [x] Own section "From the Airport to Your Destination": six route cards (code, country, pickup, destination, route line, Private Transfer, Plan Transfer → booking form), row-staggered reveal and one-time line draw.
 - [ ] Route prefill of the booking form needs a small change inside the booking form — waiting on owner permission.
 - [ ] Awaiting owner approval before the next section.
+
+## Phase 7: Premium fleet carousel
+- [x] Homepage fleet: five approved categories with approved capacities, transparent illustrative vehicle images, 10-second carousel (3/2/1 cards), arrows, indicators, pause/play, swipe, keyboard, "Book This Vehicle" → booking form.
+- [ ] "Explore Our Fleet" button left out: there is no separate Fleet page yet.
+- [ ] Vehicle choice is not carried into the booking form (form has no vehicle field) — needs owner permission to change the form.
+- [ ] Airport guides still show the earlier four-vehicle fleet block (guides were out of scope).
+- [ ] Awaiting owner approval before the next section.
