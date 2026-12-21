@@ -55,5 +55,6 @@
 - [ ] "Explore Our Fleet" button left out: there is no separate Fleet page yet.
 - [ ] Vehicle choice is not carried into the booking form (form has no vehicle field) — needs owner permission to change the form.
 - [ ] Airport guides still show the earlier four-vehicle fleet block (guides were out of scope).
-- [ ] Awaiting owner approval before the next section.
-- [x] Phase 7 refinement: compact fleet cards (larger vehicles on a lighter navy panel, short descriptions, capacities side by side) — awaiting owner approval
+- [x] Phase 7 refinement approved: preserve compact cards, vehicle sizes, lighter navy panels, descriptions, capacities and booking buttons.
+- [x] Verification: automatic 10-second looping passed at desktop, tablet and phone sizes.
+- [x] Remaining verification passed: next/previous with wrap, every indicator and keyboard navigation at desktop/tablet/phone; touch swipes both ways; desktop/mobile reduced motion; all five booking buttons reach the form. All 21 tests pass. No website changes or deployment.
