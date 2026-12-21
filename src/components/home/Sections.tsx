@@ -782,58 +782,47 @@ export function Fleet() {
 }
 
 /* ---------- Destinations ---------- */
-/**
- * `directory` marks countries that have an entry in the Countries directory (/countries/).
- * Only those cards link; the rest stay plain until their country pages exist.
- */
-export const DESTINATION_COUNTRIES = [
+/** Cards stay plain (owner's choice) until dedicated country pages exist; only the section button links. */
+const DESTINATION_COUNTRIES = [
   {
     name: "Germany",
     text: "Airport & City Transfers",
     photo: PHOTOS["dest-germany"],
-    directory: true,
   },
   {
     name: "France",
     text: "Airport & City Transfers",
     photo: PHOTOS["dest-france"],
-    directory: true,
   },
   {
     name: "Spain",
     text: "Airport & Resort Transfers",
     photo: PHOTOS["dest-spain"],
-    directory: true,
   },
   {
     name: "Italy",
     text: "Airport & City Transfers",
     photo: PHOTOS["dest-italy"],
-    directory: true,
   },
   {
     name: "Netherlands",
     text: "Airport & City Transfers",
     photo: PHOTOS["dest-netherlands"],
-    directory: true,
   },
   {
     name: "Switzerland",
     text: "Airport & Alpine Transfers",
     photo: PHOTOS["dest-switzerland"],
-    directory: false,
   },
   {
     name: "Austria",
     text: "City & Mountain Transfers",
     photo: PHOTOS["dest-austria"],
-    directory: false,
   },
   {
     name: "Portugal",
     text: "Airport & Coastal Transfers",
     photo: PHOTOS["dest-portugal"],
-    directory: false,
   },
 ];
 
@@ -879,17 +868,9 @@ export function Destinations() {
                   aria-hidden
                 />
                 <figcaption className="absolute inset-x-3 bottom-3 rounded-2xl bg-overlay/25 px-3 py-2.5 text-navy-foreground backdrop-blur-sm transition-transform duration-300 ease-out motion-safe:group-hover:-translate-y-1 sm:inset-x-4 sm:bottom-4 sm:px-4 sm:py-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-display text-base font-bold leading-tight sm:text-xl">
-                      {c.name}
-                    </h3>
-                    {c.directory && (
-                      <ArrowRight
-                        className="h-4 w-4 shrink-0 transition-transform duration-300 motion-safe:group-hover:translate-x-1"
-                        aria-hidden
-                      />
-                    )}
-                  </div>
+                  <h3 className="font-display text-base font-bold leading-tight sm:text-xl">
+                    {c.name}
+                  </h3>
                   <p className="mt-1 text-xs font-medium leading-4 text-navy-foreground/90 sm:text-[13px]">
                     {c.text}
                   </p>
@@ -899,18 +880,7 @@ export function Destinations() {
             return (
               <li key={c.name}>
                 <Reveal className="h-full">
-                  {c.directory ? (
-                    <Link
-                      to="/countries/"
-                      hash="explore-countries"
-                      aria-label={`${c.name}: ${c.text} — view ${c.name} in the Countries directory`}
-                      className={`${DEST_CARD} focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy`}
-                    >
-                      {card}
-                    </Link>
-                  ) : (
-                    <div className={DEST_CARD}>{card}</div>
-                  )}
+                  <div className={DEST_CARD}>{card}</div>
                   <PhotoCredit photo={c.photo} className="mt-1.5 px-1" />
                 </Reveal>
               </li>
