@@ -104,6 +104,14 @@
 
 .reveal { transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .reveal.reveal-pending { opacity: 0; transform: translateY(16px); transition-delay: 0ms !important; }
+/* Airport cards: reveal left to right within each row (120ms steps); hiding stays instant. */
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  .airport-grid > li:nth-child(even) > .reveal:not(.reveal-pending) { transition-delay: 120ms !important; }
+}
+@media (min-width: 1024px) {
+  .airport-grid > li:nth-child(3n + 2) > .reveal:not(.reveal-pending) { transition-delay: 120ms !important; }
+  .airport-grid > li:nth-child(3n) > .reveal:not(.reveal-pending) { transition-delay: 240ms !important; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

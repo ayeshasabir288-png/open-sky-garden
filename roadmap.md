@@ -40,3 +40,7 @@
 - [x] Vehicle animation enhancement: stronger one-time 110px drive-up entrance with slight scale-up, then static; verified at desktop, tablet and phone sizes, with no replay and reduced-motion support.
 
 - [x] Approved vehicle arrival preserved; added aligned white headlight pulses and red rear glow, once after arrival, with 300ms delay and reduced-motion suppression. Desktop and mobile visual checks passed; no deployment.
+
+## Phase 5: Major European Airports
+- [x] New label, heading and intro; six cards renamed per brief and linked to their existing guides ("Explore Airport Transfers"); "View All European Airports" button to the Airports page; row-staggered reveal. Photos, "Welcome to" overlays and credits unchanged.
+- [ ] Awaiting owner approval before the next section.
