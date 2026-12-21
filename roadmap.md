@@ -74,3 +74,8 @@
 - [x] Owner's choice: no country card links until dedicated country pages exist; only the button links.
 - [ ] Missing dedicated country pages: all eight (Switzerland, Austria and Portugal are not on the Countries page either).
 - [ ] Awaiting owner approval before the next section.
+
+## Phase 11: Business & Corporate Travel
+- [x] Replaced "A Calmer Way to Arrive" with "Professional Travel for Your Business": two paragraphs, teal panel, four business cards, outlined "Discuss Your Business Travel" button → contact area in the footer, staggered card reveal with icon scale-in.
+- [ ] No Contact page exists and the footer contact details are still placeholders — waiting on the owner's email, phone and address.
+- [ ] Awaiting owner approval before the next section.

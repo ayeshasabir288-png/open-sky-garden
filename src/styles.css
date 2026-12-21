@@ -141,6 +141,16 @@
   .dest-grid > li:nth-child(4n) > .reveal:not(.reveal-pending) { transition-delay: 330ms !important; }
 }
 
+/* Business cards: reveal one after another (130ms steps); each icon scales in with its card. */
+.biz-icon { transition: scale 0.5s cubic-bezier(0.2, 0.8, 0.3, 1.15) calc(var(--biz-delay, 0ms) + 120ms); }
+.reveal-pending .biz-icon { scale: 0.7; transition: none; }
+@media (min-width: 640px) {
+  .biz-grid > li:nth-child(2) { --biz-delay: 130ms; }
+  .biz-grid > li:nth-child(3) { --biz-delay: 260ms; }
+  .biz-grid > li:nth-child(4) { --biz-delay: 390ms; }
+  .biz-grid > li > .reveal:not(.reveal-pending) { transition-delay: var(--biz-delay, 0ms) !important; }
+}
+
 /* Homepage fleet carousel: native snap scrolling, hidden scrollbar, one-time staggered entrance. */
 .fleet-scroller { scroll-snap-type: x mandatory; scroll-padding-inline: 0.25rem; scrollbar-width: none; }
 .fleet-scroller::-webkit-scrollbar { display: none; }
@@ -162,6 +172,7 @@
   html { scroll-behavior: auto; }
   .fleet-pending .fleet-card, .fleet-pending .fleet-card .fleet-img { opacity: 1; translate: none; }
   .route-line, .reveal-pending .route-line { clip-path: inset(0); }
+  .reveal-pending .biz-icon { scale: none; }
   .reveal, .reveal.reveal-pending { opacity: 1; transform: none; transition: none; }
   .animate-rise { animation: none; }
   * { transition-duration: 0.01ms !important; }

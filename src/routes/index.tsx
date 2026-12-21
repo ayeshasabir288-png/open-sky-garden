@@ -7,7 +7,7 @@ import {
   Destinations,
   Intro,
   Services,
-  Trust,
+  BusinessTravel,
 } from "@/components/home/Sections";
 import { Fleet } from "@/components/home/FleetCarousel";
 import { ArrivalExperience } from "@/components/home/ArrivalExperience";
@@ -76,7 +76,7 @@ function Index() {
         <HowItWorks />
         <ArrivalExperience />
         <Destinations />
-        <Trust />
+        <BusinessTravel />
         <Faq />
         <FinalCta />
       </main>

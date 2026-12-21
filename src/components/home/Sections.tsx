@@ -2,21 +2,20 @@ import {
   ArrowRight,
   ArrowUpRight,
   Briefcase,
+  BriefcaseBusiness,
+  CalendarClock,
+  Hotel,
+  Receipt,
   CalendarCheck,
   CarFront,
   Clock,
-  ClipboardList,
   DoorOpen,
   Globe,
   MapPin,
-  MapPinned,
   Plane,
   Route,
-  ShieldCheck,
   Users,
-  Headset,
   Luggage,
-  Compass,
   Building2,
 } from "lucide-react";
 import { useEffect, useRef, type CSSProperties } from "react";
@@ -928,64 +927,85 @@ function PhotoCredit({ photo, className }: { photo: Photo; className?: string })
   );
 }
 
-/* ---------- Trust ---------- */
-const JOURNEY = [
+/* ---------- Business & corporate travel ---------- */
+const BUSINESS = [
   {
-    icon: ClipboardList,
-    title: "Clear details up front",
-    text: "Your route, date, time and passenger count are captured in one place before you travel.",
+    icon: BriefcaseBusiness,
+    title: "Corporate Transfers",
+    text: "Private transportation for employees, executives and visiting clients.",
   },
   {
-    icon: MapPinned,
-    title: "Direct to your address",
-    text: "A private transfer takes your group straight to where you need to be, without changes.",
+    icon: Hotel,
+    title: "Hotels & Travel Agencies",
+    text: "Arrange airport and city transfers for your guests and travellers.",
   },
   {
-    icon: ShieldCheck,
-    title: "Plan before you fly",
-    text: "Arranging your ride in advance means one less thing to organise after landing.",
+    icon: CalendarClock,
+    title: "Meetings & Events",
+    text: "Plan transportation around conferences, exhibitions and business appointments.",
   },
   {
-    icon: Headset,
-    title: "Support before you travel",
-    text: "Contact details are listed at the bottom of this page for questions or special requests.",
+    icon: Receipt,
+    title: "Business Invoicing",
+    text: "Discuss corporate billing arrangements and recurring travel requirements.",
   },
 ];
 
-export function Trust() {
+export function BusinessTravel() {
   return (
-    <section aria-labelledby="trust-title" className="py-16 md:py-20">
+    <section id="business" aria-labelledby="business-title" className="py-16 md:py-20">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr]">
-        <Reveal>
-          <Eyebrow>Your journey</Eyebrow>
-          <h2
-            id="trust-title"
-            className="mt-4 text-[2rem] font-extrabold leading-[1.12] text-navy sm:text-4xl md:text-5xl"
-          >
-            A Calmer Way to <span className="text-primary">Arrive</span>
-          </h2>
-          <p className="mt-5 leading-relaxed text-muted-foreground">
-            You send the journey details; the route, vehicle and price are then confirmed with you
-            before travel. Details of how each transfer is carried out will be published here once
-            finalised.
-          </p>
-          <div className="mt-8 flex items-center gap-4 rounded-3xl bg-gradient-teal p-6 text-primary-foreground shadow-float">
-            <Compass className="h-10 w-10 shrink-0" />
-            <p className="font-display text-lg font-bold leading-snug">
-              Land, meet your ride, and continue your journey.
+        <div>
+          <Reveal>
+            <Eyebrow>Business &amp; corporate travel</Eyebrow>
+            <h2
+              id="business-title"
+              className="mt-4 text-[2rem] font-extrabold leading-[1.12] text-navy sm:text-4xl md:text-5xl"
+            >
+              Professional Travel for <span className="text-primary">Your Business</span>
+            </h2>
+            <p className="mt-5 leading-relaxed text-muted-foreground">
+              Keep your business moving with Europe Airport Taxi. Arrange private airport transfers,
+              executive transportation and chauffeur services for employees, clients and business
+              guests.
             </p>
-          </div>
-        </Reveal>
-        <ul className="grid gap-4 sm:grid-cols-2">
-          {JOURNEY.map((j, i) => (
-            <li key={j.title}>
-              <Reveal delay={i * 80}>
-                <article className="h-full rounded-3xl border border-border bg-card p-6 transition-shadow hover:shadow-soft">
-                  <span className="grid h-11 w-11 place-items-center rounded-2xl bg-pale text-primary">
-                    <j.icon className="h-5 w-5" />
+            <p className="mt-4 leading-relaxed text-muted-foreground">
+              From individual meetings to corporate events, we help you plan transportation around
+              your business schedule.
+            </p>
+          </Reveal>
+          <Reveal
+            delay={120}
+            className="mt-8 flex items-center gap-4 rounded-3xl bg-gradient-teal p-6 text-primary-foreground shadow-float"
+          >
+            <BriefcaseBusiness className="h-10 w-10 shrink-0" aria-hidden />
+            <p className="font-display text-lg font-bold leading-snug">
+              Your Business. Your Schedule. Your Journey.
+            </p>
+          </Reveal>
+          <Reveal delay={150} className="mt-6">
+            <a
+              href="#contact"
+              className="group inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-primary px-7 py-3 text-[15px] font-semibold text-primary transition-colors duration-200 hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+            >
+              Discuss Your Business Travel
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-200 motion-safe:group-hover:translate-x-1"
+                aria-hidden
+              />
+            </a>
+          </Reveal>
+        </div>
+        <ul className="biz-grid grid gap-4 sm:grid-cols-2">
+          {BUSINESS.map((b) => (
+            <li key={b.title}>
+              <Reveal className="h-full">
+                <article className="h-full rounded-3xl border border-border bg-card p-6 transition-[translate,box-shadow,border-color] duration-300 hover:border-primary/50 hover:shadow-soft motion-safe:hover:-translate-y-1">
+                  <span className="biz-icon grid h-11 w-11 place-items-center rounded-full bg-pale text-primary">
+                    <b.icon className="h-5 w-5" aria-hidden />
                   </span>
-                  <h3 className="mt-5 text-lg font-bold text-navy">{j.title}</h3>
-                  <p className="mt-2 text-[15px] leading-6 text-muted-foreground">{j.text}</p>
+                  <h3 className="mt-5 text-lg font-bold text-navy">{b.title}</h3>
+                  <p className="mt-2 text-[15px] leading-6 text-muted-foreground">{b.text}</p>
                 </article>
               </Reveal>
             </li>
