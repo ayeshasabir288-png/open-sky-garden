@@ -1,5 +1,5 @@
-import { useId, useState } from "react";
-import { ArrowRight, ChevronDown, Mail, MapPin, Phone } from "lucide-react";
+import { useId, useState, type KeyboardEvent, type ReactNode } from "react";
+import { ArrowRight, Mail, MapPin, Phone } from "lucide-react";
 import cta from "@/assets/cta-panorama.jpg";
 import { Eyebrow, Logo, Reveal } from "./primitives";
 import { NAV } from "./SiteHeader";
@@ -7,85 +7,220 @@ import { cn } from "@/lib/utils";
 import { Link } from "@tanstack/react-router";
 import { AIRPORTS } from "@/lib/airports";
 
-export const FAQS = [
+type FaqLink = { text: string; label: string } & (
+  { to: "/countries/" | "/airports/" } | { hash: string }
+);
+
+/**
+ * `a` is the full plain-text answer (also used for the page's FAQ structured data).
+ * `links` turn exact phrases inside that answer into links to existing pages or sections.
+ */
+export const FAQS: { q: string; a: string; links?: FaqLink[] }[] = [
   {
-    q: "How do I arrange an airport taxi transfer?",
-    a: "Enter your pickup and drop-off locations, date, time and number of passengers in the form at the top of this page. Online booking is still being connected, so the form currently shows a summary of your request rather than a confirmed booking.",
+    q: "How do I arrange a private airport transfer?",
+    a: "Enter your pickup location, destination, travel date, time and passenger count in our journey planner. Online booking confirmation is not yet available.",
+    links: [{ text: "journey planner", hash: "book", label: "Go to the journey planner form" }],
   },
   {
-    q: "Can I request an airport to hotel transfer?",
-    a: "Yes. Enter the airport as your pickup location and the hotel name or address as your drop-off.",
+    q: "Does Europe Airport Taxi operate 24/7?",
+    a: "Our transfer service is designed for day and night travel, subject to local vehicle availability and advance booking requirements.",
   },
   {
-    q: "Can I book a return journey?",
-    a: "The form has a return journey option where you add a return date and time alongside your outward trip.",
+    q: "Which European countries do you cover?",
+    a: "Explore our Countries and Airports directories. Service availability is confirmed for your specific location and journey.",
+    links: [
+      { text: "Countries", to: "/countries/", label: "Open the Countries directory" },
+      { text: "Airports", to: "/airports/", label: "Open the Airports directory" },
+    ],
   },
   {
-    q: "Which vehicle should I choose for my luggage?",
-    a: "As a guide, sedans suit one to three passengers with standard suitcases, the Business Van suits families and small groups, and the Minibus suits larger groups or bulky items. Exact capacity is confirmed for each journey.",
+    q: "How is my airport transfer price calculated?",
+    a: "Our planned pricing system will calculate fares based on distance, travel time, vehicle category and applicable local charges.",
   },
   {
-    q: "Can I request a transfer between European cities?",
-    a: "Yes, you can enter any destination. Longer and cross-border routes are checked individually, and availability is confirmed before travel.",
+    q: "What is the difference between Standard Pickup and Meet & Greet?",
+    a: "Standard Pickup uses an agreed airport meeting point. Meet & Greet allows you to meet your chauffeur inside the terminal with a name sign, where available.",
+    links: [
+      {
+        text: "Meet & Greet",
+        hash: "airport-pickup",
+        label: "See the airport pickup options: Meet & Greet and Standard Pickup",
+      },
+    ],
   },
   {
-    q: "How will my transfer price be confirmed?",
-    a: "Prices are not shown on the site yet. The price depends on the route, date and vehicle and will be confirmed with you before the journey.",
+    q: "What happens if my flight is delayed?",
+    a: "Contact our team if your arrival time changes. Automatic flight monitoring is planned for our future booking system.",
   },
   {
     q: "What information is needed for airport pickup?",
-    a: "The airport, your arrival date and time, number of passengers and drop-off address.",
+    a: "Provide your arrival airport, flight number, arrival date and time, destination, passenger count and luggage requirements.",
+  },
+  {
+    q: "Which vehicle should I choose for my passengers and luggage?",
+    a: "Our sedans accommodate up to 3 passengers and 2 suitcases. MPVs accommodate up to 7 passengers and 6 suitcases. Minibuses accommodate 8–16 passengers, depending on configuration.",
+    links: [
+      {
+        text: "sedans",
+        hash: "fleet",
+        label: "See sedans and other vehicles in the fleet section",
+      },
+    ],
+  },
+  {
+    q: "Can I arrange a return or city-to-city transfer?",
+    a: "Yes. We offer private city-to-city and return journey options, subject to route and vehicle availability.",
+  },
+  {
+    q: "Which payment methods will be available?",
+    a: "Our planned booking platform will support online card payments, payments to drivers, payment links and corporate invoicing.",
+  },
+  {
+    q: "Can I arrange business or group transportation?",
+    a: "Yes. Our service options include executive transfers, corporate travel, family transportation and larger group journeys.",
+    links: [
+      {
+        text: "corporate travel",
+        hash: "business",
+        label: "See the Business & Corporate Travel section",
+      },
+    ],
+  },
+  {
+    q: "Can I cancel or change my transfer?",
+    a: "Cancellation and amendment conditions will depend on the country, vehicle category and service selected. Applicable terms will be provided before booking confirmation.",
   },
 ];
+
+const FAQ_LINK =
+  "font-semibold text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+
+/** Renders the answer text, turning the first occurrence of each link phrase into a link. */
+function FaqAnswer({ a, links = [] }: { a: string; links?: FaqLink[] }) {
+  const parts: ReactNode[] = [];
+  let rest = a;
+  for (const l of links) {
+    const at = rest.indexOf(l.text);
+    if (at < 0) continue;
+    parts.push(rest.slice(0, at));
+    parts.push(
+      "to" in l ? (
+        <Link key={l.text} to={l.to} aria-label={l.label} className={FAQ_LINK}>
+          {l.text}
+        </Link>
+      ) : (
+        <a key={l.text} href={`#${l.hash}`} aria-label={l.label} className={FAQ_LINK}>
+          {l.text}
+        </a>
+      ),
+    );
+    rest = rest.slice(at + l.text.length);
+  }
+  parts.push(rest);
+  return <p>{parts}</p>;
+}
 
 export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   const base = useId();
+  const onKey = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
+    const last = FAQS.length - 1;
+    const next =
+      e.key === "ArrowDown"
+        ? (i + 1) % FAQS.length
+        : e.key === "ArrowUp"
+          ? (i + last) % FAQS.length
+          : e.key === "Home"
+            ? 0
+            : e.key === "End"
+              ? last
+              : null;
+    if (next === null) return;
+    e.preventDefault();
+    document.getElementById(`${base}-b${next}`)?.focus();
+  };
   return (
-    <section aria-labelledby="faq-title" className="bg-pale py-16 md:py-20">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr]">
-        <Reveal>
-          <Eyebrow>FAQ</Eyebrow>
+    <section id="faq" aria-labelledby="faq-title" className="bg-pale py-16 md:py-20">
+      {/* Without scripts every answer stays readable. */}
+      <noscript>
+        <style>{`.faq-panel{grid-template-rows:1fr!important;visibility:visible!important}`}</style>
+      </noscript>
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <Reveal className="mx-auto flex max-w-2xl flex-col items-center text-center">
+          <Eyebrow>Your questions, answered</Eyebrow>
           <h2
             id="faq-title"
             className="mt-4 text-[2rem] font-extrabold leading-[1.12] text-navy sm:text-4xl md:text-5xl"
           >
             Frequently Asked <span className="text-primary">Questions</span>
           </h2>
+          <p className="mt-5 leading-7 text-muted-foreground">
+            Everything you need to know about planning your private transfer with Europe Airport
+            Taxi.
+          </p>
         </Reveal>
-        <div className="divide-y divide-border rounded-3xl bg-card px-2 shadow-soft">
+        <div className="faq-list mx-auto mt-10 max-w-[60rem] divide-y divide-border overflow-hidden rounded-3xl border border-border bg-card">
           {FAQS.map((f, i) => {
             const isOpen = open === i;
             return (
-              <div key={f.q} className="px-4">
-                <h3>
-                  <button
-                    type="button"
-                    id={`${base}-b${i}`}
-                    aria-expanded={isOpen}
-                    aria-controls={`${base}-p${i}`}
-                    onClick={() => setOpen(isOpen ? null : i)}
-                    className="flex w-full items-center justify-between gap-4 py-5 text-left font-display text-base font-bold text-navy hover:text-primary focus-visible:outline-2 focus-visible:outline-ring sm:text-lg"
-                  >
-                    {f.q}
-                    <ChevronDown
-                      className={cn(
-                        "h-5 w-5 shrink-0 text-primary transition-transform",
-                        isOpen && "rotate-180",
-                      )}
-                    />
-                  </button>
-                </h3>
+              <Reveal key={f.q} className="faq-row">
                 <div
-                  id={`${base}-p${i}`}
-                  role="region"
-                  aria-labelledby={`${base}-b${i}`}
-                  hidden={!isOpen}
-                  className="pb-5 pr-8 leading-relaxed text-muted-foreground"
+                  className={cn(
+                    "px-5 transition-colors duration-200 hover:bg-pale/60 sm:px-7",
+                    isOpen && "bg-pale/40",
+                  )}
                 >
-                  {f.a}
+                  <h3>
+                    <button
+                      type="button"
+                      id={`${base}-b${i}`}
+                      aria-expanded={isOpen}
+                      aria-controls={`${base}-p${i}`}
+                      onClick={() => setOpen(isOpen ? null : i)}
+                      onKeyDown={(e) => onKey(e, i)}
+                      className={cn(
+                        "flex min-h-14 w-full items-center justify-between gap-4 py-5 text-left font-display text-base font-bold transition-colors duration-200 hover:text-primary focus-visible:outline-2 focus-visible:outline-ring sm:text-lg",
+                        isOpen ? "text-primary" : "text-navy",
+                      )}
+                    >
+                      <span className="min-w-0 [overflow-wrap:anywhere]">{f.q}</span>
+                      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-pale text-primary ring-1 ring-primary/15">
+                        <svg
+                          viewBox="0 0 24 24"
+                          className="h-4 w-4"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.4"
+                          strokeLinecap="round"
+                          aria-hidden
+                        >
+                          <path d="M5 12h14" />
+                          <path
+                            d="M12 5v14"
+                            className={cn(
+                              "origin-center transition-[rotate,opacity] duration-300 ease-out",
+                              isOpen && "rotate-90 opacity-0",
+                            )}
+                          />
+                        </svg>
+                      </span>
+                    </button>
+                  </h3>
+                  <div
+                    id={`${base}-p${i}`}
+                    role="region"
+                    aria-labelledby={`${base}-b${i}`}
+                    data-open={isOpen}
+                    className="faq-panel"
+                  >
+                    <div className="min-h-0 overflow-hidden">
+                      <div className="pb-6 pr-10 leading-relaxed text-muted-foreground sm:pr-12">
+                        <FaqAnswer a={f.a} {...(f.links ? { links: f.links } : {})} />
+                      </div>
+                    </div>
+                  </div>
                 </div>
-              </div>
+              </Reveal>
             );
           })}
         </div>

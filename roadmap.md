@@ -79,3 +79,8 @@
 - [x] Replaced "A Calmer Way to Arrive" with "Professional Travel for Your Business": two paragraphs, teal panel, four business cards, outlined "Discuss Your Business Travel" button → contact area in the footer, staggered card reveal with icon scale-in.
 - [ ] No Contact page exists and the footer contact details are still placeholders — waiting on the owner's email, phone and address.
 - [ ] Awaiting owner approval before the next section.
+
+## Phase 12: FAQ
+- [x] Centred heading above one centred accordion (max 960px) with the owner's twelve questions and answers, teal plus/minus, one open at a time, smooth open/close, arrow-key navigation, staggered row reveal, links to the booking form, Countries, Airports, fleet, airport pickup and business sections. Answers readable without scripts. Two new tests.
+- [ ] FAQ 6 says "Contact our team" but contact details are still placeholders; FAQ 7 asks for a flight number the form does not collect.
+- [ ] Awaiting owner approval before the next section.

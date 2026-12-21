@@ -151,6 +151,13 @@
   .biz-grid > li > .reveal:not(.reveal-pending) { transition-delay: var(--biz-delay, 0ms) !important; }
 }
 
+/* FAQ accordion: answers open and close by animating the row height; rows reveal in 80ms steps. */
+.faq-panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.3s ease, visibility 0s linear 0.3s; }
+.faq-panel[data-open="true"] { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 0.3s ease, visibility 0s; }
+.faq-list > .reveal:not(.reveal-pending):nth-child(4n + 2) { transition-delay: 80ms !important; }
+.faq-list > .reveal:not(.reveal-pending):nth-child(4n + 3) { transition-delay: 160ms !important; }
+.faq-list > .reveal:not(.reveal-pending):nth-child(4n) { transition-delay: 240ms !important; }
+
 /* Homepage fleet carousel: native snap scrolling, hidden scrollbar, one-time staggered entrance. */
 .fleet-scroller { scroll-snap-type: x mandatory; scroll-padding-inline: 0.25rem; scrollbar-width: none; }
 .fleet-scroller::-webkit-scrollbar { display: none; }
@@ -173,6 +180,7 @@
   .fleet-pending .fleet-card, .fleet-pending .fleet-card .fleet-img { opacity: 1; translate: none; }
   .route-line, .reveal-pending .route-line { clip-path: inset(0); }
   .reveal-pending .biz-icon { scale: none; }
+  .faq-panel, .faq-panel[data-open="true"] { transition: none; }
   .reveal, .reveal.reveal-pending { opacity: 1; transform: none; transition: none; }
   .animate-rise { animation: none; }
   * { transition-duration: 0.01ms !important; }
