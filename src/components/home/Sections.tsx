@@ -215,6 +215,16 @@ function useAdvantageEntrance() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const find = (name: string) =>
       Array.from(section.querySelectorAll<HTMLElement>(`[data-adv="${name}"]`));
+    const car = find("car")[0];
+    const startLights = () => {
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        car?.classList.add("adv-lights-ready");
+      }
+    };
+    const onArrival = (event: TransitionEvent) => {
+      if (event.target === car && event.propertyName === "translate") startLights();
+    };
+    car?.addEventListener("transitionend", onArrival);
     const wide = window.matchMedia("(min-width: 1024px)").matches;
     const plan: [trigger: string, parts: string[]][] = wide
       ? [
@@ -247,8 +257,18 @@ function useAdvantageEntrance() {
       pending.set(trigger, parts);
       io.observe(trigger);
     }
+    // Also handle a restored scroll position where the car is already visible.
+    const lightObserver = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        if (car && !car.classList.contains("adv-pending")) startLights();
+        lightObserver.disconnect();
+      }
+    });
+    if (car && !car.classList.contains("adv-pending")) lightObserver.observe(car);
     return () => {
       io.disconnect();
+      lightObserver.disconnect();
+      car?.removeEventListener("transitionend", onArrival);
       pending.forEach((parts) => parts.forEach((el) => el.classList.remove("adv-pending")));
     };
   }, []);
@@ -316,6 +336,36 @@ export function Benefits() {
                 decoding="async"
                 className="relative h-[25rem] w-auto drop-shadow-2xl sm:h-[30rem] lg:h-[34rem]"
               />
+              <svg
+                aria-hidden="true"
+                data-testid="vehicle-lights"
+                className="adv-lights pointer-events-none absolute inset-0 h-full w-full"
+                viewBox="0 0 768 1344"
+                fill="none"
+              >
+                <g
+                  className="adv-headlights"
+                  stroke="white"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path
+                    d="M188 157 Q199 120 239 94 L221 119 Z M580 157 Q569 120 529 94 L547 119 Z"
+                    strokeWidth="7"
+                  />
+                </g>
+                <g
+                  className="adv-taillights"
+                  stroke="#ff3535"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path
+                    d="M177 1151 Q175 1195 204 1212 L238 1230 M591 1151 Q593 1195 564 1212 L530 1230"
+                    strokeWidth="8"
+                  />
+                </g>
+              </svg>
             </div>
           </div>
           <ul

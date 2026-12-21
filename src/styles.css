@@ -127,6 +127,20 @@
 .adv-line { transition: scale 0.5s ease; transition-delay: calc(450ms + var(--adv-i, 0) * 175ms); }
 .adv-head.adv-pending { opacity: 0; translate: 0 18px; transition: none; }
 .adv-car.adv-pending { opacity: 0; translate: 0 110px; scale: 0.9; transition: none; }
+/* Lamp paths share the original image coordinates and scale with the car. */
+.adv-headlights, .adv-taillights { opacity: 0; }
+.adv-headlights { filter: drop-shadow(0 0 5px #fff) drop-shadow(0 0 14px #fff) drop-shadow(0 0 24px #ffffffb3); }
+.adv-taillights { filter: drop-shadow(0 0 6px #ff3535) drop-shadow(0 0 16px #ff353580); }
+.adv-lights-ready .adv-headlights { animation: adv-headlight-flashes 2.6s ease-in-out 0.3s 1 both; }
+.adv-lights-ready .adv-taillights { animation: adv-rear-glow 1.4s ease-in-out 2.9s 1 both; }
+@keyframes adv-headlight-flashes {
+  0%, 42%, 58%, 100% { opacity: 0; }
+  18%, 26%, 76%, 84% { opacity: 1; }
+}
+@keyframes adv-rear-glow {
+  0%, 100% { opacity: 0; }
+  35%, 60% { opacity: 0.8; }
+}
 .adv-ring.adv-pending { opacity: 0; scale: 0.82; transition: none; }
 .adv-pending .adv-item { opacity: 0; translate: 0 14px; transition: none; }
 .adv-pending .adv-icon { scale: 0.7; transition: none; }
@@ -136,6 +150,8 @@
   [data-adv="right"].adv-pending .adv-item { translate: 28px 0; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .adv-lights { display: none; }
+  .adv-lights-ready .adv-headlights, .adv-lights-ready .adv-taillights { animation: none; }
   .adv-pending, .adv-pending .adv-item { opacity: 1 !important; translate: none !important; scale: none !important; }
   .adv-pending .adv-icon, .adv-pending .adv-line { scale: none !important; }
 }
