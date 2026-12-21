@@ -830,19 +830,21 @@ const DEST_CARD =
 
 export function Destinations() {
   return (
-    <section id="countries" aria-labelledby="dest-title" className="bg-pale py-16 md:py-20">
+    <section
+      id="countries"
+      aria-labelledby="dest-title"
+      className="bg-pale pt-4 pb-16 md:pt-6 md:pb-20"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <Reveal className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-          <div>
-            <Eyebrow>Explore Europe</Eyebrow>
-            <h2
-              id="dest-title"
-              className="mt-4 text-[2rem] font-extrabold leading-[1.12] text-navy sm:text-4xl md:text-5xl"
-            >
-              Airport Taxi Services <span className="text-primary">Across Europe</span>
-            </h2>
-          </div>
-          <p className="max-w-md leading-7 text-muted-foreground">
+        <Reveal className="mx-auto flex max-w-[47rem] flex-col items-center text-center">
+          <Eyebrow>Explore Europe</Eyebrow>
+          <h2
+            id="dest-title"
+            className="mt-4 text-[2rem] font-extrabold leading-[1.12] text-navy sm:text-4xl md:text-5xl"
+          >
+            Airport Taxi Services <span className="block text-primary">Across Europe</span>
+          </h2>
+          <p className="mt-5 leading-7 text-muted-foreground">
             Explore European destinations with Europe Airport Taxi. From major international
             airports to historic cities, coastal resorts and mountain destinations, discover private
             transfer options for your next journey.

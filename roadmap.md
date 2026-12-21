@@ -84,3 +84,4 @@
 - [x] Centred heading above one centred accordion (max 960px) with the owner's twelve questions and answers, teal plus/minus, one open at a time, smooth open/close, arrow-key navigation, staggered row reveal, links to the booking form, Countries, Airports, fleet, airport pickup and business sections. Answers readable without scripts. Two new tests.
 - [ ] FAQ 6 says "Contact our team" but contact details are still placeholders; FAQ 7 asks for a flight number the form does not collect.
 - [ ] Awaiting owner approval before the next section.
+- [x] Destinations heading centred (label, two-line heading, intro max ~750px) with less space above the section; cards, credits and button unchanged.
