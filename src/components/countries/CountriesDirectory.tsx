@@ -268,16 +268,8 @@ export function CountriesDirectory() {
                               {airport.code}
                             </span>
                           </div>
-                          <p className="mt-1 text-[10px] leading-4 text-navy-foreground/85">
-                            Photo:{" "}
-                            <a
-                              className="underline underline-offset-2 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-                              href={photo.source}
-                              target="_blank"
-                              rel="noreferrer"
-                            >
-                              {photo.credit} · {photo.license} · Wikimedia Commons
-                            </a>
+                          <p className="sr-only" data-photo-credit>
+                            Photo: {photo.credit} · {photo.license} · Wikimedia Commons
                           </p>
                         </figcaption>
                       </figure>

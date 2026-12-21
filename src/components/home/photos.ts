@@ -1,4 +1,4 @@
-/* Freely licensed photos from Wikimedia Commons. Credits must stay visible (licence requirement). */
+/* Freely licensed Wikimedia Commons photos; full attribution is kept on the Photo credits page. */
 import airport_fra from "@/assets/photos/airport-fra.webp.asset.json";
 import airport_ams from "@/assets/photos/airport-ams.webp.asset.json";
 import airport_cdg from "@/assets/photos/airport-cdg.webp.asset.json";

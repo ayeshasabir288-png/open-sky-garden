@@ -161,7 +161,7 @@ export function AirportsDirectory() {
               },
               {
                 q: "Are the airport photos authentic?",
-                a: "The terminal photographs come from Wikimedia Commons. Photographer credits and licence links are shown with each image.",
+                a: "The terminal photographs come from Wikimedia Commons. Photographer credits and licence links are available on the Photo credits page.",
               },
               {
                 q: "Can I book or pay for a transfer here?",

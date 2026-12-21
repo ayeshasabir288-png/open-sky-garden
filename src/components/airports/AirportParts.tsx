@@ -29,16 +29,8 @@ export function Section({
 }
 export function PhotoCredit({ photo }: { photo: Photo }) {
   return (
-    <p className="mt-2 text-xs leading-5 text-muted-foreground">
-      Photo:{" "}
-      <a
-        className="underline underline-offset-2 hover:text-primary"
-        href={photo.source}
-        target="_blank"
-        rel="noreferrer"
-      >
-        {photo.credit} · {photo.license} · Wikimedia Commons
-      </a>
+    <p className="sr-only" data-photo-credit>
+      Photo: {photo.credit} · {photo.license} · Wikimedia Commons
     </p>
   );
 }

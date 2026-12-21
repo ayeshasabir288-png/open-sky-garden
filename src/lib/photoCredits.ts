@@ -1,0 +1,103 @@
+import { PHOTOS, type Photo } from "@/components/home/photos";
+import { DESTINATION_PHOTOS } from "@/lib/airports/destinations";
+import { FRANKFURT_CREDIT_PHOTOS } from "@/lib/airports/frankfurtPhotos";
+import { GALLERY } from "@/lib/airports/gallery";
+import type { LicensedPhoto } from "@/lib/airports/premium";
+import { getPremiumContent } from "@/lib/airports/premiumContent";
+
+export type PhotoCreditEntry = {
+  id: string;
+  title: string;
+  credit: string;
+  license: string;
+  source: string;
+  licenseUrl?: string;
+  changes: string;
+  creditLine?: string;
+  homepageUrl?: string;
+};
+
+export type PhotoCreditGroup = {
+  id: string;
+  title: string;
+  entries: PhotoCreditEntry[];
+};
+
+const LICENSE_URLS: Record<string, string> = {
+  CC0: "https://creativecommons.org/publicdomain/zero/1.0/",
+  "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/",
+  "CC BY 2.5": "https://creativecommons.org/licenses/by/2.5/",
+  "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/",
+  "CC BY 4.0": "https://creativecommons.org/licenses/by/4.0/",
+  "CC BY-SA 2.0": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "CC BY-SA 3.0 DE": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+  "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/",
+};
+
+function attribution(photo: Photo | LicensedPhoto, id: string): PhotoCreditEntry {
+  const licenseUrl = "licenseUrl" in photo ? photo.licenseUrl : LICENSE_URLS[photo.license];
+  const changes =
+    "changes" in photo
+      ? photo.changes
+      : "Converted to WebP for web display from the Wikimedia Commons original";
+  const creditLine = "creditLine" in photo ? photo.creditLine : undefined;
+  const homepageUrl = "homepageUrl" in photo ? photo.homepageUrl : undefined;
+
+  return {
+    id,
+    title: photo.alt,
+    credit: photo.credit,
+    license: photo.license,
+    source: photo.source,
+    changes,
+    ...(licenseUrl ? { licenseUrl } : {}),
+    ...(creditLine ? { creditLine } : {}),
+    ...(homepageUrl ? { homepageUrl } : {}),
+  };
+}
+
+function group(id: string, title: string, photos: (Photo | LicensedPhoto)[]): PhotoCreditGroup {
+  const unique = new Map<string, Photo | LicensedPhoto>();
+  for (const photo of photos) {
+    const key = `${photo.source}|${photo.credit}|${photo.license}`;
+    if (!unique.has(key)) unique.set(key, photo);
+  }
+  return {
+    id,
+    title,
+    entries: [...unique.values()].map((photo, index) => attribution(photo, `${id}-${index + 1}`)),
+  };
+}
+
+function premiumPhotos(code: string): LicensedPhoto[] {
+  const content = getPremiumContent(code);
+  return [
+    content.heroPhoto,
+    content.insetPhoto,
+    content.terminalPhoto,
+    content.railPhoto,
+    ...(content.pickupPhoto.photo ? [content.pickupPhoto.photo] : []),
+    ...content.transportCards.flatMap((card) => (card.photo ? [card.photo] : [])),
+    ...Object.values(content.destinationPhotos),
+    ...content.galleryPhotos.map((item) => item.photo),
+  ];
+}
+
+const premiumGroups = [
+  ["amsterdam", "Amsterdam Schiphol Airport guide", "AMS"],
+  ["paris", "Paris Charles de Gaulle Airport guide", "CDG"],
+  ["barcelona", "Barcelona–El Prat Airport guide", "BCN"],
+  ["rome", "Rome Fiumicino Airport guide", "FCO"],
+  ["heathrow", "London Heathrow Airport guide", "LHR"],
+] as const;
+
+export const PHOTO_CREDIT_GROUPS: PhotoCreditGroup[] = [
+  group("homepage-and-directories", "Homepage and directory photographs", Object.values(PHOTOS)),
+  group("frankfurt", "Frankfurt Airport guide", [
+    ...FRANKFURT_CREDIT_PHOTOS,
+    ...Object.values(DESTINATION_PHOTOS["FRA"] ?? {}),
+  ]),
+  group("airport-galleries", "Airport guide gallery photographs", Object.values(GALLERY).flat()),
+  ...premiumGroups.map(([id, title, code]) => group(id, title, premiumPhotos(code))),
+];

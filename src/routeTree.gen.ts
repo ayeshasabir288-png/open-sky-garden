@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PhotoCreditsRouteImport } from './routes/photo-credits'
 import { Route as AirportsIndexRouteImport } from './routes/airports.index'
 import { Route as AirportsSlugRouteImport } from './routes/airports.$slug'
 import { Route as CountriesIndexRouteImport } from './routes/countries.index'
@@ -17,6 +18,11 @@ import { Route as CountriesIndexRouteImport } from './routes/countries.index'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PhotoCreditsRoute = PhotoCreditsRouteImport.update({
+  id: '/photo-credits',
+  path: '/photo-credits',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AirportsIndexRoute = AirportsIndexRouteImport.update({
@@ -37,12 +43,14 @@ const CountriesIndexRoute = CountriesIndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/photo-credits': typeof PhotoCreditsRoute
   '/airports/$slug': typeof AirportsSlugRoute
   '/airports/': typeof AirportsIndexRoute
   '/countries/': typeof CountriesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/photo-credits': typeof PhotoCreditsRoute
   '/airports/$slug': typeof AirportsSlugRoute
   '/airports': typeof AirportsIndexRoute
   '/countries': typeof CountriesIndexRoute
@@ -50,20 +58,29 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/photo-credits': typeof PhotoCreditsRoute
   '/airports/$slug': typeof AirportsSlugRoute
   '/airports/': typeof AirportsIndexRoute
   '/countries/': typeof CountriesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/airports/$slug' | '/airports/' | '/countries/'
+  fullPaths:
+    '/' | '/photo-credits' | '/airports/$slug' | '/airports/' | '/countries/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/airports/$slug' | '/airports' | '/countries'
-  id: '__root__' | '/' | '/airports/$slug' | '/airports/' | '/countries/'
+  to: '/' | '/photo-credits' | '/airports/$slug' | '/airports' | '/countries'
+  id:
+    | '__root__'
+    | '/'
+    | '/photo-credits'
+    | '/airports/$slug'
+    | '/airports/'
+    | '/countries/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  PhotoCreditsRoute: typeof PhotoCreditsRoute
   AirportsSlugRoute: typeof AirportsSlugRoute
   AirportsIndexRoute: typeof AirportsIndexRoute
   CountriesIndexRoute: typeof CountriesIndexRoute
@@ -76,6 +93,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/photo-credits': {
+      id: '/photo-credits'
+      path: '/photo-credits'
+      fullPath: '/photo-credits'
+      preLoaderRoute: typeof PhotoCreditsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/airports/': {
@@ -104,6 +128,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  PhotoCreditsRoute: PhotoCreditsRoute,
   AirportsSlugRoute: AirportsSlugRoute,
   AirportsIndexRoute: AirportsIndexRoute,
   CountriesIndexRoute: CountriesIndexRoute,

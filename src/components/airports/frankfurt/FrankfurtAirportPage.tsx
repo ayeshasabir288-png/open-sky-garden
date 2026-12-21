@@ -21,9 +21,6 @@ import {
 } from "lucide-react";
 
 import heroAirport from "@/assets/hero-slide-sedan-airport.jpg";
-import fraHeroPanorama from "@/assets/frankfurt/fra-hero-terminal.jpg";
-import fraTaxiMunich from "@/assets/frankfurt/fra-taxi-munich.jpg";
-import fraBusAirliner from "@/assets/frankfurt/fra-bus-airliner.jpg";
 import privateCar from "@/assets/fleet-business-sedan.jpg";
 import { BookingForm } from "@/components/home/BookingForm";
 import { SiteHeader } from "@/components/home/SiteHeader";
@@ -34,6 +31,11 @@ import { galleryFor } from "@/components/airports/GuideBlocks";
 import { Button } from "@/components/ui/button";
 import { AIRPORTS, type Airport } from "@/lib/airports";
 import { DESTINATION_PHOTOS } from "@/lib/airports/destinations";
+import {
+  busIllustrationPhoto,
+  heroPanoramaPhoto,
+  taxiIllustrationPhoto,
+} from "@/lib/airports/frankfurtPhotos";
 import { previewNotice, type Transport } from "@/lib/airports/types";
 import { cn } from "@/lib/utils";
 
@@ -54,38 +56,6 @@ type LicensedPhoto = Photo & {
   changes: string;
   creditLine?: string;
   homepageUrl?: string;
-};
-
-const heroPanoramaPhoto: LicensedPhoto = {
-  src: fraHeroPanorama,
-  alt: "Elevated view of Frankfurt Airport Terminal 1, runways and aircraft aprons",
-  credit: "Arne Müseler / arne-mueseler.com",
-  license: "CC BY-SA 3.0",
-  source: "https://commons.wikimedia.org/wiki/File:Germany_frankfurt_airport_terminal-1.JPG",
-  licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/de/deed.de",
-  changes: "Resized from the original",
-  creditLine: "Photo/Map: Arne Müseler / arne-mueseler.com / CC-BY-SA-3.0",
-  homepageUrl: "https://arne-mueseler.com",
-};
-
-const taxiIllustrationPhoto: LicensedPhoto = {
-  src: fraTaxiMunich,
-  alt: "Mercedes taxis waiting at a rank outside Munich Airport Terminal 1",
-  credit: "Bene16",
-  license: "CC BY-SA 3.0",
-  source: "https://commons.wikimedia.org/wiki/File:Almost_Mercedes-Taxis_at_Raetia-Secunda12.jpg",
-  licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
-  changes: "Resized from the original",
-};
-
-const busIllustrationPhoto: LicensedPhoto = {
-  src: fraBusAirliner,
-  alt: "Airliner coach used for the Darmstadt to Frankfurt Airport service",
-  credit: "Erkaha",
-  license: "CC BY-SA 4.0",
-  source: "https://commons.wikimedia.org/wiki/File:Airliner-Bus-Darmstadt.jpg",
-  licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
-  changes: "Resized from the original",
 };
 
 const destinationLabels: Record<string, string> = {
@@ -125,65 +95,17 @@ function isLicensedPhoto(photo: Photo): photo is LicensedPhoto {
 
 function HeroPhotoCredit({ photo }: { photo: LicensedPhoto }) {
   return (
-    <p className="w-fit max-w-full rounded-lg bg-navy/70 px-3 py-1.5 text-[11px] leading-5 text-navy-foreground/90 backdrop-blur">
-      <a
-        className="underline underline-offset-2 hover:text-primary-bright"
-        href={photo.licenseUrl}
-        target="_blank"
-        rel="noreferrer"
-      >
-        {photo.creditLine ?? `${photo.credit} · ${photo.license}`}
-      </a>{" "}
-      ·{" "}
-      <a
-        className="underline underline-offset-2 hover:text-primary-bright"
-        href={photo.source}
-        target="_blank"
-        rel="noreferrer"
-      >
-        Original on Wikimedia Commons
-      </a>{" "}
-      · {photo.changes}
-      {photo.homepageUrl && (
-        <>
-          {" "}
-          ·{" "}
-          <a
-            className="underline underline-offset-2 hover:text-primary-bright"
-            href={photo.homepageUrl}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Photographer's website
-          </a>
-        </>
-      )}
+    <p className="sr-only" data-photo-credit>
+      {photo.creditLine ?? `${photo.credit} · ${photo.license}`} · Wikimedia Commons ·{" "}
+      {photo.changes}
     </p>
   );
 }
 
 function LicensedPhotoCredit({ photo }: { photo: LicensedPhoto }) {
   return (
-    <p className="mt-1 text-[11px] leading-4 text-muted-foreground">
-      Photo:{" "}
-      <a
-        className="underline underline-offset-2 hover:text-primary"
-        href={photo.source}
-        target="_blank"
-        rel="noreferrer"
-      >
-        {photo.credit}
-      </a>{" "}
-      ·{" "}
-      <a
-        className="underline underline-offset-2 hover:text-primary"
-        href={photo.licenseUrl}
-        target="_blank"
-        rel="noreferrer"
-      >
-        {photo.license}
-      </a>{" "}
-      · Wikimedia Commons · {photo.changes}
+    <p className="sr-only" data-photo-credit>
+      Photo: {photo.credit} · {photo.license} · Wikimedia Commons · {photo.changes}
     </p>
   );
 }
@@ -240,13 +162,11 @@ function PhotoFrame({
   caption,
   ratio = "aspect-[4/3]",
   eager = false,
-  onDark = false,
 }: {
   photo: Photo;
   caption?: string | undefined;
   ratio?: string | undefined;
   eager?: boolean | undefined;
-  onDark?: boolean | undefined;
 }) {
   return (
     <figure>
@@ -268,7 +188,7 @@ function PhotoFrame({
           </p>
         )}
       </div>
-      <div className={cn("mt-3", onDark && "inline-block rounded-lg bg-card/90 px-2 py-1")}>
+      <div className="sr-only">
         <PhotoCredit photo={photo} />
       </div>
     </figure>
@@ -358,7 +278,7 @@ function TransportCard({ item }: { item: TransportCardItem }) {
         <p className="text-[15px] leading-6 text-muted-foreground">{item.text}</p>
         <p className="mt-1.5 text-xs leading-5 font-medium text-navy/75">{item.note}</p>
         {item.photo && (
-          <div className="mt-1.5">
+          <div className="sr-only">
             {isLicensedPhoto(item.photo) ? (
               <LicensedPhotoCredit photo={item.photo} />
             ) : (
@@ -524,7 +444,7 @@ function RouteCard({
         {!photo && <h3 className="font-display text-2xl font-extrabold text-navy">{route.name}</h3>}
         <p className="mt-2 text-base leading-7 text-muted-foreground">{route.text}</p>
         {photo && (
-          <div className="mt-2">
+          <div className="sr-only">
             <PhotoCredit photo={photo} />
           </div>
         )}
@@ -675,12 +595,12 @@ export function FrankfurtAirportPage({ airport: a }: { airport: Airport }) {
                     Frankfurt Terminal 1
                   </p>
                 </div>
-                <div className="relative mt-3 rounded-lg bg-card/90 px-3 py-2">
+                <div className="sr-only">
                   <PhotoCredit photo={a.photo} />
                 </div>
               </div>
             </div>
-            <div className="mt-6">
+            <div className="sr-only">
               <HeroPhotoCredit photo={heroPanoramaPhoto} />
             </div>
           </div>

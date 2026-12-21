@@ -1,4 +1,4 @@
-/* Extra Wikimedia Commons photos for airport guides. Credits must stay visible (licence requirement). */
+/* Extra Wikimedia Commons photos; full attribution is kept on the Photo credits page. */
 import type { Photo } from "@/components/home/photos";
 import fra_rail from "@/assets/photos/guide-fra-rail.webp.asset.json";
 import fra_hall from "@/assets/photos/guide-fra-hall.webp.asset.json";

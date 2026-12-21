@@ -62,97 +62,20 @@ function isLicensedPhoto(photo: Photo): photo is LicensedPhoto {
   return "licenseUrl" in photo && "changes" in photo;
 }
 
-function PhotoCredit({
-  photo,
-  onDark = false,
-}: {
-  photo: Photo | LicensedPhoto;
-  onDark?: boolean;
-}) {
+function PhotoCredit({ photo }: { photo: Photo | LicensedPhoto }) {
   return (
-    <p
-      className={cn(
-        "text-[11px] leading-4 text-muted-foreground",
-        onDark && "rounded-lg bg-card/90 px-2 py-1 text-navy",
-      )}
-    >
-      Photo:{" "}
-      <a
-        className="underline underline-offset-2 hover:text-primary"
-        href={photo.source}
-        target="_blank"
-        rel="noreferrer"
-      >
-        {photo.credit}
-      </a>{" "}
-      ·{" "}
-      {isLicensedPhoto(photo) ? (
-        <a
-          className="underline underline-offset-2 hover:text-primary"
-          href={photo.licenseUrl}
-          target="_blank"
-          rel="noreferrer"
-        >
-          {photo.license}
-        </a>
-      ) : (
-        photo.license
-      )}{" "}
-      · Wikimedia Commons
+    <p className="sr-only" data-photo-credit>
+      Photo: {photo.credit} · {photo.license} · Wikimedia Commons
       {isLicensedPhoto(photo) && ` · ${photo.changes}`}
-      {isLicensedPhoto(photo) && photo.homepageUrl && (
-        <>
-          {" "}
-          ·{" "}
-          <a
-            className="underline underline-offset-2 hover:text-primary"
-            href={photo.homepageUrl}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Photographer’s website
-          </a>
-        </>
-      )}
     </p>
   );
 }
 
 function HeroPhotoCredit({ photo }: { photo: LicensedPhoto }) {
   return (
-    <p className="w-fit max-w-full rounded-lg bg-navy/70 px-3 py-1.5 text-[11px] leading-5 text-navy-foreground/90 backdrop-blur">
-      <a
-        className="underline underline-offset-2 hover:text-primary-bright"
-        href={photo.licenseUrl}
-        target="_blank"
-        rel="noreferrer"
-      >
-        {photo.creditLine ?? `${photo.credit} · ${photo.license}`}
-      </a>{" "}
-      ·{" "}
-      <a
-        className="underline underline-offset-2 hover:text-primary-bright"
-        href={photo.source}
-        target="_blank"
-        rel="noreferrer"
-      >
-        Original on Wikimedia Commons
-      </a>{" "}
-      · {photo.changes}
-      {photo.homepageUrl && (
-        <>
-          {" "}
-          ·{" "}
-          <a
-            className="underline underline-offset-2 hover:text-primary-bright"
-            href={photo.homepageUrl}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Photographer’s website
-          </a>
-        </>
-      )}
+    <p className="sr-only" data-photo-credit>
+      {photo.creditLine ?? `${photo.credit} · ${photo.license}`} · Wikimedia Commons ·{" "}
+      {photo.changes}
     </p>
   );
 }
@@ -209,13 +132,11 @@ function PhotoFrame({
   caption,
   ratio = "aspect-[4/3]",
   eager = false,
-  onDark = false,
 }: {
   photo: Photo | LicensedPhoto;
   caption?: string | undefined;
   ratio?: string;
   eager?: boolean;
-  onDark?: boolean;
 }) {
   return (
     <figure>
@@ -237,8 +158,8 @@ function PhotoFrame({
           </p>
         )}
       </div>
-      <div className={cn("mt-3", onDark && "inline-block rounded-lg bg-card/90 px-2 py-1")}>
-        <PhotoCredit photo={photo} onDark={onDark} />
+      <div className="sr-only">
+        <PhotoCredit photo={photo} />
       </div>
     </figure>
   );
@@ -327,7 +248,7 @@ function TransportCard({ item }: { item: TransportCardItem }) {
         <p className="text-[15px] leading-6 text-muted-foreground">{item.text}</p>
         <p className="mt-1.5 text-xs leading-5 font-medium text-navy/75">{item.note}</p>
         {item.photo && (
-          <div className="mt-1.5">
+          <div className="sr-only">
             <PhotoCredit photo={item.photo} />
           </div>
         )}
@@ -489,7 +410,7 @@ function RouteCard({
         {!photo && <h3 className="font-display text-2xl font-extrabold text-navy">{route.name}</h3>}
         <p className="mt-2 text-base leading-7 text-muted-foreground">{route.text}</p>
         {photo && (
-          <div className="mt-2">
+          <div className="sr-only">
             <PhotoCredit photo={photo} />
           </div>
         )}
@@ -591,12 +512,12 @@ export function PremiumAirportPage({ airport: a }: { airport: Airport }) {
                     {captions.inset}
                   </p>
                 </div>
-                <div className="relative mt-3 rounded-lg bg-card/90 px-3 py-2">
+                <div className="sr-only">
                   <PhotoCredit photo={content.insetPhoto} />
                 </div>
               </div>
             </div>
-            <div className="mt-6">
+            <div className="sr-only">
               <HeroPhotoCredit photo={content.heroPhoto} />
             </div>
           </div>
@@ -745,7 +666,7 @@ export function PremiumAirportPage({ airport: a }: { airport: Airport }) {
                   </figcaption>
                 </figure>
                 {content.pickupPhoto.photo && (
-                  <div className="mt-3 rounded-lg bg-card/90 px-3 py-2">
+                  <div className="sr-only">
                     <PhotoCredit photo={content.pickupPhoto.photo} />
                   </div>
                 )}

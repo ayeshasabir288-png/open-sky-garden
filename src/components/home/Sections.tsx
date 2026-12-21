@@ -521,7 +521,7 @@ export function Airports() {
                         {a.welcome}
                       </p>
                     </figure>
-                    <PhotoCredit photo={a.photo} className="relative z-10 px-6 pt-2 sm:px-7" />
+                    <PhotoCredit photo={a.photo} />
                     <div className="flex flex-1 flex-col p-6 pt-4 sm:p-7 sm:pt-4">
                       <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-pale px-3 py-1.5 text-[11px] font-bold tracking-widest text-primary ring-1 ring-primary/10">
                         <Plane className="h-3.5 w-3.5" aria-hidden /> {a.code}
@@ -889,7 +889,7 @@ export function Destinations() {
               <li key={c.name}>
                 <Reveal className="h-full">
                   <div className={DEST_CARD}>{card}</div>
-                  <PhotoCredit photo={c.photo} className="mt-1.5 px-1" />
+                  <PhotoCredit photo={c.photo} />
                 </Reveal>
               </li>
             );
@@ -917,21 +917,10 @@ export function Destinations() {
   );
 }
 
-function PhotoCredit({ photo, className }: { photo: Photo; className?: string }) {
+function PhotoCredit({ photo }: { photo: Photo }) {
   return (
-    <p
-      className={`text-[11px] leading-4 text-muted-foreground [overflow-wrap:anywhere] ${className ?? ""}`}
-    >
-      Photo:{" "}
-      <a
-        href={photo.source}
-        target="_blank"
-        rel="noopener noreferrer license"
-        className="underline-offset-2 hover:text-primary hover:underline"
-      >
-        {photo.credit}
-      </a>{" "}
-      · {photo.license}
+    <p className="sr-only" data-photo-credit>
+      Photo: {photo.credit} · {photo.license} · Wikimedia Commons
     </p>
   );
 }

@@ -354,6 +354,11 @@ export function SiteFooter({ homepage = true }: { homepage?: boolean }) {
             <li>
               Cookie Policy <span className="text-navy-foreground/55">(placeholder)</span>
             </li>
+            <li>
+              <Link to="/photo-credits/" className="hover:text-primary-bright">
+                Photo credits
+              </Link>
+            </li>
           </ul>
         </div>
       </div>

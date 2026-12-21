@@ -21,14 +21,14 @@ export type PremiumTransportCard = {
   href: string;
   cta: string;
   icon: PremiumIconName;
-  /** Attribution is rendered only for licensed photographs that need visible credit. */
+  /** Attribution is retained for screen readers and on the central Photo credits page. */
   photo?: LicensedPhoto;
 };
 
 export type PremiumPickupPhoto = {
   image: string;
   alt: string;
-  /** Attribution is rendered only when a licensed photograph is used. */
+  /** Attribution is retained for screen readers and on the central Photo credits page. */
   photo?: LicensedPhoto;
 };
 
