@@ -222,7 +222,7 @@
 .how-link { background-image: repeating-linear-gradient(to bottom, color-mix(in oklab, var(--primary) 35%, transparent) 0 4px, transparent 4px 8px); }
 .how-fill { transform-origin: top; }
 .how-pulse { opacity: 0; }
-.how-pending :is(.how-head, .how-icon, .how-num, .how-text, .how-car, .how-bar, .how-fill) { opacity: 0; }
+.how-pending :is(.how-head, .how-cta, .how-icon, .how-num, .how-text, .how-car, .how-bar, .how-fill) { opacity: 0; }
 .how-run .how-head { animation: how-up 0.5s ease-out both; }
 .how-run .how-icon { animation: how-icon 0.5s cubic-bezier(0.2, 0.8, 0.3, 1) var(--how-at) both; }
 .how-run .how-num { animation: how-num 0.4s cubic-bezier(0.2, 0.8, 0.3, 1) calc(var(--how-at) + 0.2s) both; }
@@ -231,6 +231,7 @@
 .how-run .how-check { stroke-dasharray: 1; animation: how-draw 0.6s ease-out calc(var(--how-at) + 0.45s) both; }
 .how-run .how-fill { animation: how-fill 0.5s ease-out calc(var(--how-at) - 0.55s) both; }
 .how-run .how-car { animation: how-fade 0.3s ease-out var(--how-t0) both; }
+.how-run .how-cta { animation: how-up 0.5s ease-out calc(var(--how-t0) + var(--how-lead) + 3 * var(--how-step) + 0.6s) both; }
 .how-run .how-sled { animation: how-drive 3.6s cubic-bezier(0.45, 0, 0.25, 1) calc(var(--how-t0) + var(--how-lead)) both; }
 .how-run .how-bar {
   animation:

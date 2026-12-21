@@ -1,4 +1,4 @@
-import { CarFront, ClipboardCheck, Route, type LucideIcon } from "lucide-react";
+import { ArrowRight, CarFront, ClipboardCheck, Route, type LucideIcon } from "lucide-react";
 import { useEffect, useRef, type CSSProperties } from "react";
 import { Eyebrow } from "./primitives";
 
@@ -163,6 +163,18 @@ export function HowItWorks() {
             </li>
           ))}
         </ol>
+        <div className="how-cta mt-10 text-center md:mt-12">
+          <a
+            href="#book"
+            className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-7 py-3 text-[15px] font-semibold text-primary-foreground shadow-soft transition-colors duration-200 hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+          >
+            Plan Your Transfer
+            <ArrowRight
+              className="h-4 w-4 transition-transform duration-200 motion-safe:group-hover:translate-x-1"
+              aria-hidden
+            />
+          </a>
+        </div>
       </div>
     </section>
   );
