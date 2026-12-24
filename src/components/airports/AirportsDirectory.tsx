@@ -4,27 +4,32 @@ import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { SiteHeader } from "@/components/home/SiteHeader";
 import { SiteFooter } from "@/components/home/Closing";
-import { AIRPORTS, frankfurt } from "@/lib/airports";
+import { AIRPORTS } from "@/lib/airports";
 import { filterAirports } from "@/lib/airports/types";
-import { AirportCard, AirportFAQ, Breadcrumbs, PhotoCredit } from "./AirportParts";
+import airportHero768 from "@/assets/photos/airports-directory-panorama-768.webp.asset.json";
+import airportHero1280 from "@/assets/photos/airports-directory-panorama-1280.webp.asset.json";
+import airportHero1920 from "@/assets/photos/airports-directory-panorama-1920.webp.asset.json";
+import airportHero2560 from "@/assets/photos/airports-directory-panorama-2560.webp.asset.json";
+import { AirportCard, AirportFAQ, Breadcrumbs } from "./AirportParts";
 const countries = [...new Set(AIRPORTS.map((a) => a.country))].sort();
 export function AirportsDirectory() {
   const [query, setQuery] = useState("");
   const [country, setCountry] = useState("All countries");
   const results = filterAirports(AIRPORTS, query, country);
-  const photo = frankfurt.photo;
   return (
     <>
       <SiteHeader homepage={false} />
       <main id="main-content" tabIndex={-1}>
         <section className="relative isolate overflow-hidden bg-overlay text-navy-foreground">
           <img
-            src={photo.src}
-            alt={photo.alt}
-            width={1200}
-            height={800}
+            src={airportHero1280.url}
+            srcSet={`${airportHero768.url} 768w, ${airportHero1280.url} 1280w, ${airportHero1920.url} 1920w, ${airportHero2560.url} 2560w`}
+            sizes="100vw"
+            alt="Illustrative elevated panoramic view of a modern European airport terminal, aircraft, runways and taxiways at golden hour"
+            width={2560}
+            height={1080}
             fetchPriority="high"
-            className="absolute inset-0 -z-20 h-full w-full object-cover"
+            className="absolute inset-0 -z-20 h-full w-full object-cover object-[58%_center] sm:object-center"
           />
           <div className="absolute inset-0 -z-10 bg-gradient-to-r from-overlay/90 via-overlay/70 to-overlay/30" />
           <div className="mx-auto max-w-6xl px-4 pt-28 pb-16 sm:px-6 md:pt-32">
@@ -46,9 +51,11 @@ export function AirportsDirectory() {
               </a>
             </Button>
           </div>
+          <p className="absolute right-4 bottom-3 rounded-full bg-overlay/70 px-2.5 py-1 text-[11px] font-medium text-navy-foreground sm:right-6">
+            Illustrative airport panorama
+          </p>
         </section>
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <PhotoCredit photo={photo} />
           <section id="airport-list" className="py-12 md:py-16">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>

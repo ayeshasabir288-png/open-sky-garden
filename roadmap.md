@@ -92,3 +92,6 @@
 
 ## Photo attribution
 - [x] Removed visible beneath-photo credit captions and their empty space across the homepage, directories and six guides; retained screen-reader credits and added a footer-linked Photo credits page with creators, sources, licences and change notices. Photographs and illustrative-image disclosures unchanged; nothing deployed.
+
+## Airports directory panorama
+- [x] Replaced only the Airports directory hero with a requested illustrative panoramic airport image; added responsive WebP sources, high-priority loading and a visible illustrative-image disclosure. Existing hero content, metadata, airport cards and other sections unchanged; no deployment.
