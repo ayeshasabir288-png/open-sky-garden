@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { FrankfurtHero } from "./FrankfurtHero";
 import { Link } from "@tanstack/react-router";
 import {
   Accessibility,
@@ -26,16 +27,12 @@ import { BookingForm } from "@/components/home/BookingForm";
 import { SiteHeader } from "@/components/home/SiteHeader";
 import { SiteFooter } from "@/components/home/Closing";
 import type { Photo } from "@/components/home/photos";
-import { Breadcrumbs, OfficialLink, PhotoCredit } from "@/components/airports/AirportParts";
+import { OfficialLink, PhotoCredit } from "@/components/airports/AirportParts";
 import { galleryFor } from "@/components/airports/GuideBlocks";
 import { Button } from "@/components/ui/button";
 import { AIRPORTS, type Airport } from "@/lib/airports";
 import { DESTINATION_PHOTOS } from "@/lib/airports/destinations";
-import {
-  busIllustrationPhoto,
-  heroPanoramaPhoto,
-  taxiIllustrationPhoto,
-} from "@/lib/airports/frankfurtPhotos";
+import { busIllustrationPhoto, taxiIllustrationPhoto } from "@/lib/airports/frankfurtPhotos";
 import { previewNotice, type Transport } from "@/lib/airports/types";
 import { cn } from "@/lib/utils";
 
@@ -91,15 +88,6 @@ function photoCaption(photo: Photo): string | undefined {
 
 function isLicensedPhoto(photo: Photo): photo is LicensedPhoto {
   return "licenseUrl" in photo && "changes" in photo;
-}
-
-function HeroPhotoCredit({ photo }: { photo: LicensedPhoto }) {
-  return (
-    <p className="sr-only" data-photo-credit>
-      {photo.creditLine ?? `${photo.credit} · ${photo.license}`} · Wikimedia Commons ·{" "}
-      {photo.changes}
-    </p>
-  );
 }
 
 function LicensedPhotoCredit({ photo }: { photo: LicensedPhoto }) {
@@ -536,75 +524,7 @@ export function FrankfurtAirportPage({ airport: a }: { airport: Airport }) {
     <>
       <SiteHeader homepage={false} />
       <main id="main-content" tabIndex={-1}>
-        <section className="relative isolate overflow-hidden bg-overlay text-navy-foreground">
-          <img
-            src={heroPanoramaPhoto.src}
-            alt={heroPanoramaPhoto.alt}
-            width={1920}
-            height={1080}
-            fetchPriority="high"
-            className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
-          />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-overlay/75 via-overlay/35 to-overlay/10 md:bg-gradient-to-r md:from-overlay/75 md:via-overlay/35 md:to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 -z-10 h-28 bg-gradient-to-t from-background/75 to-transparent" />
-
-          <div className="mx-auto max-w-6xl px-4 pb-24 pt-24 sm:px-6 md:pb-28 md:pt-28">
-            <Breadcrumbs airport={a} />
-            <div className="mt-10 grid items-end gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
-              <div className="animate-rise">
-                <p className="inline-flex items-center gap-2 rounded-full border border-navy-foreground/30 bg-navy-foreground/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] backdrop-blur">
-                  <Plane className="h-4 w-4 text-primary-bright" />
-                  {a.code} · {a.city}, {a.country}
-                </p>
-                <h1 className="mt-6 font-display text-5xl font-extrabold leading-[1.03] tracking-tight [text-shadow:0_2px_18px_rgb(0_0_0/0.35)] sm:text-6xl lg:text-7xl">
-                  {a.shortName} Airport
-                  <span className="block text-primary-bright">Transfers ({a.code})</span>
-                </h1>
-                <p className="mt-6 max-w-2xl text-lg leading-8 text-navy-foreground/90 sm:text-xl">
-                  {a.description}
-                </p>
-                <div className="mt-9 flex flex-wrap gap-3">
-                  <Button asChild size="lg" className="rounded-full px-7">
-                    <a href="#book">
-                      Plan a transfer <ArrowRight className="h-4 w-4" />
-                    </a>
-                  </Button>
-                  <Button
-                    asChild
-                    size="lg"
-                    variant="outline"
-                    className="rounded-full border-navy-foreground/50 bg-transparent px-7 text-navy-foreground hover:bg-navy-foreground/10 hover:text-navy-foreground"
-                  >
-                    <a href="#compare">Compare transport</a>
-                  </Button>
-                </div>
-              </div>
-
-              <div className="relative hidden lg:block">
-                <div className="absolute -inset-5 rounded-[2.75rem] border border-navy-foreground/20" />
-                <div className="relative overflow-hidden rounded-[2.15rem] shadow-float">
-                  <img
-                    src={a.photo.src}
-                    alt={a.photo.alt}
-                    width={900}
-                    height={675}
-                    className="aspect-[4/3] w-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-overlay/80 via-transparent to-transparent" />
-                  <p className="absolute bottom-6 left-6 font-display text-xl font-bold text-navy-foreground">
-                    Frankfurt Terminal 1
-                  </p>
-                </div>
-                <div className="sr-only">
-                  <PhotoCredit photo={a.photo} />
-                </div>
-              </div>
-            </div>
-            <div className="sr-only">
-              <HeroPhotoCredit photo={heroPanoramaPhoto} />
-            </div>
-          </div>
-        </section>
+        <FrankfurtHero />
 
         <div className="relative z-30 -mt-20 pb-8 sm:-mt-24">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
