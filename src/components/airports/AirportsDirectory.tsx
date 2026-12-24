@@ -10,6 +10,8 @@ import airportHero768 from "@/assets/photos/airports-directory-panorama-768.webp
 import airportHero1280 from "@/assets/photos/airports-directory-panorama-1280.webp.asset.json";
 import airportHero1920 from "@/assets/photos/airports-directory-panorama-1920.webp.asset.json";
 import airportHero2560 from "@/assets/photos/airports-directory-panorama-2560.webp.asset.json";
+import airportActivity from "@/assets/photos/airport-passenger-activity-clean.mp4.asset.json";
+import { AirportHeroVideo } from "./AirportHeroVideo";
 import { AirportCard, AirportFAQ, Breadcrumbs } from "./AirportParts";
 const countries = [...new Set(AIRPORTS.map((a) => a.country))].sort();
 export function AirportsDirectory() {
@@ -31,6 +33,7 @@ export function AirportsDirectory() {
             fetchPriority="high"
             className="absolute inset-0 -z-20 h-full w-full object-cover object-[58%_center] sm:object-center"
           />
+          <AirportHeroVideo src={airportActivity.url} poster={airportHero1280.url} />
           <div className="absolute inset-0 -z-10 bg-gradient-to-r from-overlay/90 via-overlay/70 to-overlay/30" />
           <div className="mx-auto max-w-6xl px-4 pt-28 pb-16 sm:px-6 md:pt-32">
             <Breadcrumbs />

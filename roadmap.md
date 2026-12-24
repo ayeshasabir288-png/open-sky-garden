@@ -95,4 +95,4 @@
 
 ## Airports directory panorama
 - [x] Replaced only the Airports directory hero with a requested illustrative panoramic airport image; added responsive WebP sources, high-priority loading and a visible illustrative-image disclosure. Existing hero content, metadata, airport cards and other sections unchanged; no deployment.
-- [ ] Create the approved single 10-second 720p passenger-activity video, inspect it, and add optional background playback with pause, static fallback and reduced-motion support; verify desktop, tablet and mobile without deployment.
+- [x] Created the approved single 10-second 720p-class passenger-activity video, inspected and cropped generated edge lettering, optimized to ~694 KB, and added optional background playback with pause, static fallback, data-saving and reduced-motion support. Desktop/tablet/mobile playback and looping, keyboard controls, metadata and airport cards verified; 30 tests and production build pass. Generated imagery does not guarantee every requested action or operational accuracy; no deployment.
