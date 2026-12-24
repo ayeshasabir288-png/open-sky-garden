@@ -1,0 +1,29 @@
+.journeyLine {
+  display: none;
+}
+@media (min-width: 768px) {
+  .journeyLine {
+    display: block;
+    position: absolute;
+    top: -2px;
+    left: 0;
+    height: 2px;
+    width: 100%;
+    background: var(--primary);
+    transform-origin: left;
+    animation: directory-line 1.2s ease-out both;
+  }
+}
+@keyframes directory-line {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .journeyLine {
+    animation: none;
+  }
+}

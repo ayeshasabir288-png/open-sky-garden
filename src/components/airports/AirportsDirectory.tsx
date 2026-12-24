@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Search, ArrowRight, Plane } from "lucide-react";
-import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { SiteHeader } from "@/components/home/SiteHeader";
 import { SiteFooter } from "@/components/home/Closing";
@@ -12,7 +11,20 @@ import airportHero1920 from "@/assets/photos/airports-directory-panorama-1920.we
 import airportHero2560 from "@/assets/photos/airports-directory-panorama-2560.webp.asset.json";
 import airportActivity from "@/assets/photos/airport-passenger-activity-clean.mp4.asset.json";
 import { AirportHeroVideo } from "./AirportHeroVideo";
-import { AirportCard, AirportFAQ, Breadcrumbs } from "./AirportParts";
+import { Breadcrumbs } from "./AirportParts";
+import {
+  DirectoryAirportCard,
+  DirectoryBenefits,
+  DirectoryCountries,
+  DirectoryFaq,
+  DirectoryFinalCta,
+  DirectoryFleet,
+  DirectoryHeading,
+  DirectoryJourney,
+  DirectoryPickup,
+  DirectoryRoutes,
+  DirectoryServices,
+} from "./DirectorySections";
 const countries = [...new Set(AIRPORTS.map((a) => a.country))].sort();
 export function AirportsDirectory() {
   const [query, setQuery] = useState("");
@@ -58,31 +70,35 @@ export function AirportsDirectory() {
             Illustrative airport panorama
           </p>
         </section>
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <section id="airport-list" className="py-12 md:py-16">
-            <div className="flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <p className="text-xs font-bold uppercase text-primary">
-                  Popular European airports
-                </p>
-                <h2 className="mt-3 text-3xl font-extrabold text-navy">Where are you arriving?</h2>
-              </div>
-              <p className="text-sm text-muted-foreground">Six airport-specific travel guides</p>
-            </div>
-            <div className="mt-8 grid gap-4 border-y border-border py-5 sm:grid-cols-[1fr_250px]">
-              <div>
+        <section
+          id="airport-list"
+          className="bg-card pt-10 pb-8 md:pt-12"
+          aria-label="Airport search and filters"
+        >
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <DirectoryHeading
+              label="Airport Taxi Europe"
+              title="Find Your Airport in Europe"
+              text="Explore major European airports and discover private airport taxi options for your arrival or departure. Search by airport name, city, country or airport code to find your destination."
+            />
+            <div className="mt-7 grid gap-4 rounded-2xl border border-border bg-card p-5 shadow-soft sm:grid-cols-[minmax(0,1fr)_250px]">
+              <div className="min-w-0">
                 <label htmlFor="airport-search" className="mb-2 block text-sm font-semibold">
                   Search airports
                 </label>
                 <div className="relative">
-                  <Search className="absolute left-3 top-3 h-5 w-5 text-primary" />
+                  <Search
+                    className="pointer-events-none absolute left-4 top-4 h-5 w-5 text-primary"
+                    aria-hidden="true"
+                  />
                   <input
                     id="airport-search"
                     type="search"
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
-                    placeholder="Airport, city or IATA code"
-                    className="h-11 w-full rounded-lg border border-input bg-card pr-3 pl-10 text-sm focus-visible:outline-2 focus-visible:outline-ring"
+                    placeholder="Airport, city, country or IATA code"
+                    aria-controls="airport-results"
+                    className="h-14 w-full rounded-xl border border-input bg-background pr-4 pl-12 text-base"
                   />
                 </div>
               </div>
@@ -94,7 +110,8 @@ export function AirportsDirectory() {
                   id="airport-country"
                   value={country}
                   onChange={(e) => setCountry(e.target.value)}
-                  className="h-11 w-full rounded-lg border border-input bg-card px-3 text-sm focus-visible:outline-2 focus-visible:outline-ring"
+                  aria-controls="airport-results"
+                  className="h-14 w-full rounded-xl border border-input bg-background px-4 text-base"
                 >
                   <option>All countries</option>
                   {countries.map((c) => (
@@ -103,21 +120,15 @@ export function AirportsDirectory() {
                 </select>
               </div>
             </div>
-            <p role="status" className="mt-5 text-sm text-muted-foreground">
-              {results.length} {results.length === 1 ? "airport" : "airports"}
-            </p>
-            <div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {results.map((a) => (
-                <AirportCard key={a.code} airport={a} />
-              ))}
-            </div>
-            {results.length === 0 && (
-              <div className="py-12 text-center">
-                <h3 className="text-xl font-bold">No matching airports</h3>
-                <p className="mt-3 text-muted-foreground">Try a different city, code or country.</p>
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+              <p role="status" aria-live="polite" className="text-sm text-muted-foreground">
+                {results.length} {results.length === 1 ? "airport" : "airports"}
+                {country !== "All countries" ? ` in ${country}` : ""}
+              </p>
+              {(query || country !== "All countries") && (
                 <Button
-                  variant="outline"
-                  className="mt-5"
+                  variant="ghost"
+                  size="sm"
                   onClick={() => {
                     setQuery("");
                     setCountry("All countries");
@@ -125,80 +136,67 @@ export function AirportsDirectory() {
                 >
                   Clear filters
                 </Button>
-              </div>
-            )}
-          </section>
-        </div>
-        <section className="bg-pale py-12 md:py-16">
-          <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-[1fr_1.5fr]">
-            <div>
-              <p className="text-xs font-bold uppercase text-primary">Plan, compare, prepare</p>
-              <h2 className="mt-3 text-3xl font-extrabold text-navy">Your transfer enquiry</h2>
-              <p className="mt-4 text-[15px] leading-7 text-muted-foreground">
-                The enquiry interface is currently a demo. It creates a summary only and does not
-                send an enquiry or confirm transport.
-              </p>
+              )}
             </div>
-            <ol className="grid gap-6 sm:grid-cols-3">
-              {[
-                ["01", "Choose an airport", "Read its terminal and public transport guide."],
-                [
-                  "02",
-                  "Compare your journey",
-                  "Consider luggage, station changes and the final address.",
-                ],
-                [
-                  "03",
-                  "Preview your plan",
-                  "Enter journey details on the airport page; no booking or payment is made.",
-                ],
-              ].map(([n, title, text]) => (
-                <li key={n} className="border-t-2 border-primary-bright pt-4">
-                  <p className="font-display text-2xl font-bold text-primary">{n}</p>
-                  <h3 className="mt-3 font-bold">{title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-muted-foreground">{text}</p>
-                </li>
-              ))}
-            </ol>
           </div>
         </section>
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <AirportFAQ
-            faqs={[
-              {
-                q: "Which airports have a guide?",
-                a: "Frankfurt, Amsterdam Schiphol, Paris Charles de Gaulle, Barcelona–El Prat, Rome Fiumicino and London Heathrow. Guide inclusion does not confirm private-transfer coverage.",
-              },
-              {
-                q: "Are the airport photos authentic?",
-                a: "The terminal photographs come from Wikimedia Commons. Photographer credits and licence links are available on the Photo credits page.",
-              },
-              {
-                q: "Can I book or pay for a transfer here?",
-                a: "No. Airport pages use the existing demo form to display a journey summary. It does not send an enquiry, reserve a driver or take payment.",
-              },
-              {
-                q: "How should I compare transport?",
-                a: "Compare the whole route to your address, including waiting, walking, terminal changes, luggage and the number of travellers—not only the fastest train segment.",
-              },
-              {
-                q: "Are fares and timetables live?",
-                a: "No. Each guide links to official airport and operator sources and identifies its verification date. Check your actual travel date before buying a ticket.",
-              },
-              {
-                q: "Where can I find vehicle guidance?",
-                a: "Each detailed guide includes the existing general fleet presentation. Airport-specific availability, vehicle models and capacity remain unconfirmed.",
-              },
-            ]}
-          />
-          <div className="py-8">
-            <Button asChild variant="link" className="px-0">
-              <Link to="/">
-                Back to Europe Airport Taxi <ArrowRight />
-              </Link>
-            </Button>
+        <section
+          id="airport-results"
+          className="bg-card pb-12 md:pb-16"
+          aria-label="Major European airports"
+        >
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <DirectoryHeading
+              label="Your airport, in detail"
+              title="Explore Major European Airports"
+              text="Find useful airport information, private pickup options and onward travel guidance for some of Europe's busiest international airports."
+            />
+            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {results.map((a) => (
+                <DirectoryAirportCard key={a.code} airport={a} />
+              ))}
+            </div>
+            {results.length === 0 && (
+              <div className="mt-6 rounded-2xl border border-dashed border-border p-8 text-center">
+                <Plane className="mx-auto h-8 w-8 text-primary" aria-hidden="true" />
+                <h3 className="mt-3 text-xl font-bold">No matching airports</h3>
+                <p className="mt-2 text-muted-foreground">
+                  Try another airport name, city, country or code, or clear your filters to see all
+                  six guides.
+                </p>
+                <Button
+                  variant="outline"
+                  className="mt-5 rounded-full"
+                  onClick={() => {
+                    setQuery("");
+                    setCountry("All countries");
+                  }}
+                >
+                  Show all airports
+                </Button>
+              </div>
+            )}
           </div>
-        </div>
+        </section>
+        <DirectoryServices />
+        <DirectoryCountries
+          onCountry={(name) => {
+            setQuery("");
+            setCountry(name);
+            document.getElementById("airport-list")?.scrollIntoView({
+              behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                ? "instant"
+                : "smooth",
+            });
+          }}
+        />
+        <DirectoryPickup />
+        <DirectoryRoutes />
+        <DirectoryFleet />
+        <DirectoryBenefits />
+        <DirectoryJourney />
+        <DirectoryFaq />
+        <DirectoryFinalCta />
       </main>
       <SiteFooter homepage={false} />
     </>
