@@ -11,7 +11,6 @@ import airportHero1920 from "@/assets/photos/airports-directory-panorama-1920.we
 import airportHero2560 from "@/assets/photos/airports-directory-panorama-2560.webp.asset.json";
 import airportActivity from "@/assets/photos/airport-passenger-activity-clean.mp4.asset.json";
 import { AirportHeroVideo } from "./AirportHeroVideo";
-import { Breadcrumbs } from "./AirportParts";
 import {
   DirectoryAirportCard,
   DirectoryBenefits,
@@ -48,8 +47,7 @@ export function AirportsDirectory() {
           <AirportHeroVideo src={airportActivity.url} poster={airportHero1280.url} />
           <div className="absolute inset-0 -z-10 bg-gradient-to-r from-overlay/90 via-overlay/70 to-overlay/30" />
           <div className="mx-auto max-w-6xl px-4 pt-28 pb-16 sm:px-6 md:pt-32">
-            <Breadcrumbs />
-            <p className="mt-10 flex items-center gap-2 text-sm font-bold text-primary-bright">
+            <p className="mt-15 flex items-center gap-2 text-sm font-bold text-primary-bright">
               <Plane className="h-4 w-4" />
               European airport guides
             </p>
@@ -57,8 +55,8 @@ export function AirportsDirectory() {
               Airport Taxi Transfers Across Europe
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-7">
-              Explore terminals, compare trains, taxis and buses, and plan the journey beyond
-              arrivals.
+              Discover major European airports, explore private airport taxi services and plan a
+              comfortable journey from the terminal to your destination.
             </p>
             <Button asChild size="lg" className="mt-7 rounded-full">
               <a href="#airport-list">
