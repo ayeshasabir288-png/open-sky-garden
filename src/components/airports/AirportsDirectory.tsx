@@ -52,11 +52,11 @@ export function AirportsDirectory() {
               European airport guides
             </p>
             <h1 className="mt-4 max-w-3xl text-4xl font-extrabold leading-tight sm:text-5xl">
-              Airport Taxi Transfers Across Europe
+              Private Airport Taxi Services Across Europe
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-7">
-              Discover major European airports, explore private airport taxi services and plan a
-              comfortable journey from the terminal to your destination.
+              Discover major European airports, explore private taxi and chauffeur services, and
+              plan a comfortable journey from the terminal to your destination.
             </p>
             <Button asChild size="lg" className="mt-7 rounded-full">
               <a href="#airport-list">

@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -5,6 +6,8 @@ import {
   CarFront,
   Check,
   Clock3,
+  Plus,
+  Minus,
   Handshake,
   Hotel,
   Luggage,
@@ -26,6 +29,7 @@ import {
   DIRECTORY_NAMES,
   DIRECTORY_ROUTES,
 } from "@/lib/airports/directory";
+import { PHOTOS } from "@/components/home/photos";
 import type { Photo } from "@/components/home/photos";
 import meetImage from "@/assets/arrival/arrival-meet-and-greet.webp";
 import pickupImage from "@/assets/arrival/arrival-standard-pickup.webp";
@@ -34,6 +38,12 @@ import styles from "./DirectorySections.module.css";
 
 const shell = "mx-auto max-w-6xl px-4 sm:px-6";
 const section = "py-12 md:py-16";
+const routePhotos: Record<string, Photo> = {
+  AMS: PHOTOS["dest-netherlands"],
+  CDG: PHOTOS["dest-france"],
+  BCN: PHOTOS["dest-spain"],
+  FCO: PHOTOS["dest-italy"],
+};
 const planner = (
   <Link to="/" hash="book">
     Plan Your Airport Journey <ArrowRight aria-hidden="true" />
@@ -80,8 +90,8 @@ function Credit({ photo }: { photo: Photo }) {
 
 export function DirectoryAirportCard({ airport: a }: { airport: Airport }) {
   return (
-    <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
-      <div className="relative aspect-[16/10] overflow-hidden">
+    <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-sm transition-shadow hover:shadow-soft">
+      <div className="relative aspect-[4/3] overflow-hidden">
         <img
           src={a.photo.src}
           alt={a.photo.alt}
@@ -91,20 +101,25 @@ export function DirectoryAirportCard({ airport: a }: { airport: Airport }) {
           className="h-full w-full object-cover transition-transform duration-500 motion-reduce:transition-none motion-safe:group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-linear-to-t from-overlay/85 via-transparent to-transparent" />
-        <p className="absolute inset-x-5 bottom-4 text-sm font-semibold text-navy-foreground">
-          Welcome to {DIRECTORY_NAMES[a.code]}
-        </p>
+        <span className="absolute top-4 left-4 rounded-full bg-overlay/80 px-3 py-1.5 text-xs font-bold tracking-wider text-navy-foreground">
+          {a.code}
+        </span>
+        <span className="absolute top-4 right-4 rounded-full bg-card/95 px-3 py-1.5 text-xs font-semibold text-navy">
+          {a.country}
+        </span>
+        <h3 className="absolute inset-x-5 bottom-5 text-2xl font-extrabold leading-tight text-navy-foreground">
+          {DIRECTORY_NAMES[a.code]}
+        </h3>
       </div>
       <div className="flex flex-1 flex-col p-5">
-        <p className="text-xs font-bold uppercase tracking-wide text-primary">
-          {a.code} · {a.country}
-        </p>
-        <h3 className="mt-2 text-xl font-extrabold text-navy">{DIRECTORY_NAMES[a.code]}</h3>
         <p className="mt-2 flex items-center gap-1.5 text-sm text-muted-foreground">
           <MapPin className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
           {a.city}, {a.country}
         </p>
-        <p className="mt-3 mb-5 text-sm leading-6 text-muted-foreground">{a.description}</p>
+        <details className="mt-3 mb-5 text-sm text-muted-foreground">
+          <summary className="cursor-pointer font-semibold text-primary">Airport overview</summary>
+          <p className="mt-2 leading-6">{a.description}</p>
+        </details>
         <Credit photo={a.photo} />
         <Button asChild variant="outline" className="mt-auto justify-between rounded-full">
           <Link
@@ -154,20 +169,33 @@ export function DirectoryServices() {
     },
   ];
   return (
-    <section className={`${section} bg-pale`} aria-label="Private airport taxi services">
-      <div className={`${shell} grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr]`}>
-        <Reveal>
-          <figure className="overflow-hidden rounded-3xl bg-card shadow-soft">
+    <section className={`${section} bg-background`} aria-label="Private airport taxi services">
+      <div className={`${shell} grid items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14`}>
+        <Reveal className="relative pb-14 pr-8 sm:pr-14">
+          <figure className="relative overflow-hidden rounded-3xl bg-card shadow-soft">
             <img
               src={chauffeurWelcome.url}
               alt="Illustrative chauffeurs assisting passengers beside black vehicles outside a glass airport terminal"
               width={1200}
               height={515}
               loading="lazy"
-              className="aspect-[4/3] w-full object-cover lg:aspect-[4/5]"
+              className="aspect-[4/5] w-full object-cover object-[60%_center]"
             />
-            <figcaption className="px-5 py-3 text-xs text-muted-foreground">
+            <figcaption className="absolute top-3 right-3 left-3 rounded-xl bg-overlay/85 px-3 py-2 text-xs leading-5 text-navy-foreground">
               Illustrative image — not a photograph of our staff or operations.
+            </figcaption>
+          </figure>
+          <figure className="absolute right-0 bottom-0 w-3/5 overflow-hidden rounded-2xl border-4 border-card bg-card shadow-soft">
+            <img
+              src={meetImage}
+              alt="Illustrative chauffeur greeting in an airport arrivals hall"
+              width={1200}
+              height={800}
+              loading="lazy"
+              className="aspect-[3/2] w-full object-cover"
+            />
+            <figcaption className="px-3 py-2 text-xs text-muted-foreground">
+              Illustrative greeting experience
             </figcaption>
           </figure>
         </Reveal>
@@ -184,7 +212,7 @@ export function DirectoryServices() {
           </p>
           <ul className="mt-6 grid gap-x-6 gap-y-5 sm:grid-cols-2">
             {items.map(({ icon: Icon, title, text }) => (
-              <li key={title}>
+              <li key={title} className="border-t border-border pt-4">
                 <Icon className="mb-2 h-5 w-5 text-primary" aria-hidden="true" />
                 <h3 className="font-bold text-navy">{title}</h3>
                 <p className="mt-1 text-sm leading-6 text-muted-foreground">{text}</p>
@@ -207,7 +235,7 @@ export function DirectoryServices() {
 
 export function DirectoryCountries({ onCountry }: { onCountry: (country: string) => void }) {
   return (
-    <section className={section} aria-label="Airports by country">
+    <section className={`${section} bg-card`} aria-label="Airports by country">
       <div className={shell}>
         <DirectoryHeading
           label="Six countries, one starting point"
@@ -270,7 +298,7 @@ export function DirectoryCountries({ onCountry }: { onCountry: (country: string)
 
 export function DirectoryPickup() {
   return (
-    <section className={`${section} bg-pale`} aria-label="Airport pickup options">
+    <section className={`${section} bg-background`} aria-label="Airport pickup options">
       <div className={shell}>
         <DirectoryHeading
           label="Arrive with a clear plan"
@@ -296,21 +324,21 @@ export function DirectoryPickup() {
             },
           ].map((o) => (
             <Reveal key={o.title}>
-              <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card">
-                <div className="relative">
+              <article className="flex h-full flex-col overflow-hidden rounded-3xl bg-card shadow-soft">
+                <div className="relative overflow-hidden">
                   <img
                     src={o.image}
                     alt={o.alt}
                     width={1200}
                     height={800}
                     loading="lazy"
-                    className="aspect-[3/2] w-full object-cover"
+                    className="aspect-[16/10] w-full object-cover"
                   />
                   <span className="absolute bottom-3 right-3 rounded-full bg-overlay/80 px-3 py-1 text-xs text-navy-foreground">
                     Illustrative image
                   </span>
                 </div>
-                <div className="p-6">
+                <div className="relative mx-4 -mt-5 flex-1 rounded-t-2xl bg-card p-5 sm:mx-6 sm:p-6">
                   <h3 className="text-2xl font-extrabold text-navy">{o.title}</h3>
                   <p className="mt-3 leading-7 text-muted-foreground">{o.text}</p>
                   <p className="mt-4 flex gap-2 text-sm leading-6 text-primary">
@@ -344,7 +372,7 @@ export function DirectoryPickup() {
 
 export function DirectoryRoutes() {
   return (
-    <section className={section} aria-label="Popular airport routes">
+    <section className={`${section} bg-card`} aria-label="Popular airport routes">
       <div className={shell}>
         <DirectoryHeading
           label="The journey beyond arrivals"
@@ -355,45 +383,64 @@ export function DirectoryRoutes() {
           {AIRPORTS.map((a) => {
             const route = DIRECTORY_ROUTES[a.code];
             if (!route) return null;
+            const photo = routePhotos[a.code] ?? a.photo;
             return (
               <li key={a.code}>
-                <article className="flex h-full flex-col rounded-2xl border border-border bg-card p-6">
-                  <p className="text-xs font-bold uppercase tracking-wider text-primary">
-                    {a.code} · {a.country}
-                  </p>
-                  <h3 className="mt-3 text-lg font-bold text-navy">
-                    {DIRECTORY_NAMES[a.code]} to {route.destination}
-                  </h3>
-                  <div className="relative mt-5 space-y-5 pl-7">
-                    <span
-                      className="absolute top-3 bottom-3 left-2 w-px bg-primary/30"
-                      aria-hidden="true"
+                <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card transition-shadow hover:shadow-soft">
+                  <div className="relative aspect-[16/9] overflow-hidden">
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      width={900}
+                      height={506}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105 motion-reduce:transition-none"
                     />
-                    <p className="relative text-sm">
-                      <Plane
-                        className="absolute -left-7 h-4 w-4 bg-card text-primary"
-                        aria-hidden="true"
-                      />
-                      {DIRECTORY_NAMES[a.code]}
-                    </p>
-                    <p className="relative text-sm font-semibold">
-                      <MapPin
-                        className="absolute -left-7 h-4 w-4 bg-card text-primary"
-                        aria-hidden="true"
-                      />
-                      {route.destination}
-                    </p>
+                    <span className="absolute right-3 bottom-3 rounded-full bg-overlay/80 px-3 py-1 text-xs text-navy-foreground">
+                      {routePhotos[a.code] ? route.destination : "Departure airport"}
+                    </span>
                   </div>
-                  <p className="mt-5 mb-5 text-sm leading-6 text-muted-foreground">{route.text}</p>
-                  <Button asChild variant="link" className="mt-auto justify-start px-0">
-                    <Link
-                      to="/airports/$slug/"
-                      params={{ slug: a.slug }}
-                      aria-label={`Plan Your Journey: ${a.code}`}
-                    >
-                      Plan Your Journey <ArrowRight aria-hidden="true" />
-                    </Link>
-                  </Button>
+                  <Credit photo={photo} />
+                  <div className="flex flex-1 flex-col p-5">
+                    <p className="text-xs font-bold uppercase tracking-wider text-primary">
+                      {a.code} · {a.country}
+                    </p>
+                    <h3 className="mt-3 text-lg font-bold text-navy">
+                      {DIRECTORY_NAMES[a.code]} to {route.destination}
+                    </h3>
+                    <div className="relative mt-5 space-y-5 pl-7">
+                      <span
+                        className="absolute top-3 bottom-3 left-2 w-px bg-primary/30"
+                        aria-hidden="true"
+                      />
+                      <p className="relative text-sm">
+                        <Plane
+                          className="absolute -left-7 h-4 w-4 bg-card text-primary"
+                          aria-hidden="true"
+                        />
+                        {DIRECTORY_NAMES[a.code]}
+                      </p>
+                      <p className="relative text-sm font-semibold">
+                        <MapPin
+                          className="absolute -left-7 h-4 w-4 bg-card text-primary"
+                          aria-hidden="true"
+                        />
+                        {route.destination}
+                      </p>
+                    </div>
+                    <p className="mt-5 mb-5 text-sm leading-6 text-muted-foreground">
+                      {route.text}
+                    </p>
+                    <Button asChild variant="link" className="mt-auto justify-start px-0">
+                      <Link
+                        to="/airports/$slug/"
+                        params={{ slug: a.slug }}
+                        aria-label={`Plan Your Journey: ${a.code}`}
+                      >
+                        Plan Your Journey <ArrowRight aria-hidden="true" />
+                      </Link>
+                    </Button>
+                  </div>
                 </article>
               </li>
             );
@@ -489,7 +536,7 @@ export function DirectoryBenefits() {
     },
   ];
   return (
-    <section className={section} aria-label="Airport taxi benefits">
+    <section className={`${section} bg-card`} aria-label="Airport taxi benefits">
       <div className={shell}>
         <DirectoryHeading
           label="Thoughtful airport planning"
@@ -510,15 +557,51 @@ export function DirectoryBenefits() {
 }
 
 export function DirectoryJourney() {
+  const journey = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = journey.current;
+    if (
+      !el ||
+      typeof IntersectionObserver === "undefined" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          el.dataset["started"] = "true";
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
   return (
-    <section className={`${section} bg-pale`} aria-label="How airport journey planning works">
+    <section
+      ref={journey}
+      className={`${section} bg-background ${styles["journey"]}`}
+      aria-label="How airport journey planning works"
+    >
       <div className={shell}>
         <DirectoryHeading
           label="Prepare before you travel"
           title="Plan Your Airport Taxi in Four Simple Steps"
           text="Use this directory to prepare a clear itinerary. The existing booking interface is a journey preview until the live booking engine becomes available."
         />
-        <ol className="mt-10 grid gap-6 md:grid-cols-4">
+        <div className={styles["road"]} aria-hidden="true">
+          <span className={styles["roadProgress"]} />
+          <svg className={styles["vehicle"]} viewBox="0 0 80 36" fill="none">
+            <path d="M8 24v-8l11-3 10-10h27l13 12 7 3v10H8Z" fill="currentColor" />
+            <path d="m26 13 7-7h20l8 7H26Z" fill="var(--navy-foreground)" opacity=".8" />
+            <circle cx="23" cy="28" r="6" fill="var(--overlay)" />
+            <circle cx="62" cy="28" r="6" fill="var(--overlay)" />
+            <circle cx="23" cy="28" r="2.5" fill="var(--navy-foreground)" />
+            <circle cx="62" cy="28" r="2.5" fill="var(--navy-foreground)" />
+          </svg>
+        </div>
+        <ol className="mt-8 grid gap-6 md:grid-cols-4">
           {[
             [
               "Select Your Airport",
@@ -541,10 +624,11 @@ export function DirectoryJourney() {
               key={title}
               className="relative border-l-2 border-primary/25 pl-5 md:border-t-2 md:border-l-0 md:pt-5 md:pl-0"
             >
-              <span className="font-display text-3xl font-extrabold text-primary">0{i + 1}</span>
+              <span className={styles["stepNumber"]} style={{ animationDelay: `${i * 1.2}s` }}>
+                0{i + 1}
+              </span>
               <h3 className="mt-3 text-lg font-bold text-navy">{title}</h3>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">{text}</p>
-              <span className={styles["journeyLine"]} aria-hidden="true" />
             </li>
           ))}
         </ol>
@@ -562,33 +646,37 @@ export function DirectoryFaq() {
   return (
     <section
       id="directory-faq"
-      className={section}
+      className={`${section} bg-card`}
       aria-label="Airport taxi frequently asked questions"
     >
       <div className={shell}>
         <DirectoryHeading
           label="Clear answers before you go"
           title="Frequently Asked Questions About Airport Taxi Services"
+          text="Practical answers to help you plan pickup, luggage and your onward journey."
         />
-        <div className="mx-auto mt-8 max-w-4xl overflow-hidden rounded-2xl border border-border bg-card">
+        <div className="mx-auto mt-10 max-w-4xl space-y-3">
           {DIRECTORY_FAQS.map((f) => (
-            <details key={f.q} className="group border-b border-border last:border-b-0">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-5 px-5 py-5 font-display font-bold text-navy [&::-webkit-details-marker]:hidden">
+            <details
+              key={f.q}
+              className="group rounded-2xl border border-border bg-background transition-colors open:border-primary/40 open:bg-card"
+            >
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-5 px-5 py-6 text-base leading-6 sm:px-7 font-display font-bold text-navy [&::-webkit-details-marker]:hidden">
                 <span>{f.q}</span>
                 <span
                   className="shrink-0 text-xl text-primary group-open:hidden"
                   aria-hidden="true"
                 >
-                  +
+                  <Plus className="h-5 w-5" />
                 </span>
                 <span
                   className="hidden shrink-0 text-xl text-primary group-open:block"
                   aria-hidden="true"
                 >
-                  −
+                  <Minus className="h-5 w-5" />
                 </span>
               </summary>
-              <p className="px-5 pb-5 leading-7 text-muted-foreground">{f.a}</p>
+              <p className="px-5 pb-6 leading-7 text-muted-foreground sm:px-7 sm:pr-16">{f.a}</p>
             </details>
           ))}
         </div>
@@ -610,13 +698,18 @@ export function DirectoryFaq() {
 export function DirectoryFinalCta() {
   return (
     <section
-      className="relative overflow-hidden bg-navy py-14 text-navy-foreground md:py-16"
+      className="relative isolate overflow-hidden bg-navy py-20 text-navy-foreground md:py-24"
       aria-label="Plan your airport journey"
     >
-      <Plane
-        className="pointer-events-none absolute -right-6 top-6 h-56 w-56 rotate-[-20deg] text-navy-foreground/5"
-        aria-hidden="true"
+      <img
+        src={pickupImage}
+        alt="Illustrative premium black sedan outside an airport terminal"
+        width={1200}
+        height={800}
+        loading="lazy"
+        className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
       />
+      <div className="absolute inset-0 -z-10 bg-linear-to-r from-overlay/95 via-overlay/85 to-overlay/65" />
       <div className={`${shell} relative text-center`}>
         <DirectoryHeading
           dark
@@ -638,10 +731,13 @@ export function DirectoryFinalCta() {
             </a>
           </Button>
         </div>
-        <p className="mt-5 text-sm text-navy-foreground/70">
+        <p className="mt-5 text-sm text-navy-foreground/80">
           Journey preview only — online confirmation and payments are not yet available.
         </p>
       </div>
+      <p className="absolute right-4 bottom-3 rounded-full bg-overlay/80 px-3 py-1 text-xs text-navy-foreground">
+        Illustrative image
+      </p>
     </section>
   );
 }

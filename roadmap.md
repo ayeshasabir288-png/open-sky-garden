@@ -101,3 +101,8 @@
 - [x] Built eleven directory-only sections using existing records and approved imagery; preserved the hero exactly.
 - [x] Updated only directory metadata and matching structured data; retained staging noindex and empty sitemap.
 - [x] Verified search, filters, navigation, FAQ, images and three responsive layouts; 35 tests, lint and production build pass. Performance comparison and exact-file report saved; operational 24/7 claim and Hostinger Node output remain unverified; no deployment.
+
+## Final Airports design refinement
+- [x] Refine directory-only imagery, editorial layouts, pickup panels, routes, FAQ and photographic closing CTA; preserve hero playback, metadata, fleet and filters.
+- [x] Add a lightweight, reduced-motion-aware four-step vehicle journey; static stacked steps on phones.
+- [x] Verify desktop, tablet and mobile, all 35 tests, lint (zero errors, ten existing warnings), guide links, matching FAQs and production build. Staging still noindex/nofollow; no publishing or deployment. Hostinger Node output remains unverified because this sandbox produces Cloudflare output. Frankfurt and London route cards retain accurate departure-airport photos where no approved city photograph is available.
