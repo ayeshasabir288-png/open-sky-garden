@@ -1,0 +1,45 @@
+.heroScene {
+  overflow: hidden;
+  aspect-ratio: 6 / 5;
+}
+.heroScene img {
+  width: 133.333%;
+  max-width: none;
+  height: auto;
+  transform-origin: left center;
+  animation: about-scene 4s ease-out forwards;
+}
+@keyframes about-scene {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.025);
+  }
+}
+.entrance {
+  animation: about-entrance 1s ease-out both;
+}
+@keyframes about-entrance {
+  from {
+    transform: translateY(18px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq details[open] .plus {
+  display: none;
+}
+.faq details:not([open]) .minus {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .entrance,
+  .heroScene img {
+    animation: none;
+  }
+}
