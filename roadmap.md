@@ -116,4 +116,5 @@
 - [x] Reuse suitable destination photos and skyline CTA; standardise destination card proportions and link alignment.
 - [x] Replace benefit numbers with Lucide icons; improve comparison readability and centre non-editorial introductions.
 - [x] Verify Frankfurt-only changes at 1280/768/390 pixels, image loading, equal card heights, icons, comparison layouts, links, metadata/FAQs, preserved booking, reduced motion and no-JS; 38 tests and latest build checks pass.
-- [ ] Frankfurt Messe and Heidelberg photographs await suitable approved images from the owner; no media generation.
+- [x] Add licensed WebP photographs for Frankfurt Messe and Heidelberg plus a distinct financial district photo; retain matching card styling and centralized attribution.
+- [x] Verified six distinct loaded images, matching card heights, centralized credits, unchanged metadata/FAQs and booking at 1280/768/390 pixels; 38 tests, scoped lint and build checks pass.

@@ -508,12 +508,7 @@ export function FrankfurtAirportPage({ airport: a }: { airport: Airport }) {
             />
             <div className="mt-10 grid auto-rows-fr gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {FRANKFURT_DESTINATIONS.map((route, i) => {
-                const photo =
-                  route.name === "Frankfurt Financial District"
-                    ? skyline
-                    : route.photoKey
-                      ? photos[route.photoKey]
-                      : undefined;
+                const photo = route.photoKey ? photos[route.photoKey] : undefined;
                 return (
                   <article
                     key={route.name}
@@ -526,11 +521,7 @@ export function FrankfurtAirportPage({ airport: a }: { airport: Airport }) {
                       <div className="relative aspect-[16/11] shrink-0 overflow-hidden">
                         <img
                           src={photo.src}
-                          alt={
-                            route.name === "Frankfurt Financial District"
-                              ? "Frankfurt financial district skyline viewed across the river Main"
-                              : photo.alt
-                          }
+                          alt={photo.alt}
                           width={1200}
                           height={825}
                           loading="lazy"

@@ -12,11 +12,13 @@ export const FRANKFURT_DESTINATIONS = [
   },
   {
     name: "Frankfurt Messe",
+    photoKey: "Frankfurt Messe",
     text: "Check the entrance named on your event ticket: City, Galleria and Portalhaus serve different parts of the exhibition grounds. Give the exact entrance when planning your journey.",
     url: "https://www.messefrankfurt.com/frankfurt/de/anreise.html",
   },
   {
     name: "Frankfurt Financial District",
+    photoKey: "Frankfurt Financial District",
     text: "Use the full office or hotel address for a business itinerary. Confirm the building entrance and your meeting schedule separately from your flight arrival time.",
     url: "https://en.hessen-tourismus.de/where-to-go/towns-and-cities/frankfurt-rhein-main",
   },
@@ -32,6 +34,7 @@ export const FRANKFURT_DESTINATIONS = [
   },
   {
     name: "Heidelberg",
+    photoKey: "Heidelberg",
     text: "Prepare the complete address for a longer journey into the Rhine–Neckar region. Heidelberg’s main station and Old Town are different arrival points; check the final leg and any access restrictions.",
     url: "https://www.heidelberg-marketing.de/en/plan/arrival-and-departure",
   },
