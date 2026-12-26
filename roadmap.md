@@ -118,3 +118,8 @@
 - [x] Verify Frankfurt-only changes at 1280/768/390 pixels, image loading, equal card heights, icons, comparison layouts, links, metadata/FAQs, preserved booking, reduced motion and no-JS; 38 tests and latest build checks pass.
 - [x] Add licensed WebP photographs for Frankfurt Messe and Heidelberg plus a distinct financial district photo; retain matching card styling and centralized attribution.
 - [x] Verified six distinct loaded images, matching card heights, centralized credits, unchanged metadata/FAQs and booking at 1280/768/390 pixels; 38 tests, scoped lint and build checks pass.
+
+## Approved Frankfurt panoramic hero
+- [x] Generate one approved Seedream 5.5 still; preserve all previous approved images and every section below the hero.
+- [x] Add responsive local WebP copies, the requested description and clear illustrative disclosure; retain motion controls and CTA destinations.
+- [x] Verified hero at 1280/768/390 pixels, responsive images, both CTA destinations, pause/play, reduced motion, no overflow and staging noindex; all 38 tests, scoped lint and build checks pass. No publishing or deployment.

@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Pause, Play } from "lucide-react";
-import chauffeur from "@/assets/arrival/arrival-meet-and-greet.webp";
+import panorama from "@/assets/frankfurt/frankfurt-panorama-2560.webp.asset.json";
+import panoramaMedium from "@/assets/frankfurt/frankfurt-panorama-1600.webp.asset.json";
+import panoramaSmall from "@/assets/frankfurt/frankfurt-panorama-960.webp.asset.json";
 import { Button } from "@/components/ui/button";
 import styles from "./FrankfurtHero.module.css";
 
@@ -15,10 +17,12 @@ export function FrankfurtHero() {
     >
       <div className={styles["parallax"]}>
         <img
-          src={chauffeur}
-          alt="Illustrative chauffeur welcoming travellers in a glass airport arrivals hall, not actual Frankfurt Airport footage"
-          width={1200}
-          height={800}
+          src={panorama.url}
+          srcSet={`${panoramaSmall.url} 960w, ${panoramaMedium.url} 1600w, ${panorama.url} 2560w`}
+          sizes="100vw"
+          alt="Illustrative panoramic glass airport terminal with travellers, a suited chauffeur and waiting black private vehicles; not actual Frankfurt Airport"
+          width={2560}
+          height={1080}
           fetchPriority="high"
           className={styles["image"]}
         />
@@ -40,8 +44,8 @@ export function FrankfurtHero() {
           <p
             className={`${styles["description"]} mt-6 max-w-xl text-lg leading-8 text-navy-foreground/90 sm:text-xl`}
           >
-            From the arrivals hall to your final destination, enjoy a private journey designed
-            around your comfort, schedule and travel needs.
+            Plan comfortable private travel from Frankfurt Airport to hotels, city centre
+            destinations, business districts and beyond.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild size="lg" className="rounded-full px-7">
@@ -62,7 +66,7 @@ export function FrankfurtHero() {
           </div>
           <div className="mt-7 flex flex-wrap items-center gap-4">
             <p className="text-xs text-navy-foreground/80">
-              Illustrative airport welcome — not photographed at Frankfurt Airport
+              AI-generated illustrative airport scene — not photographed at Frankfurt Airport
             </p>
             <button
               type="button"
