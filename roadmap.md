@@ -136,3 +136,10 @@
 - [x] Tighten spacing in requested sections and keep benefits/journey content visible independently of animations.
 - [x] Verify coverage links and desktop/tablet/mobile layouts; preserve approved sections, all content and metadata.
 - Verified at 1280/768/390 pixels, normal vehicle animation, reduced motion, failed scroll detection/animations and no-JavaScript content. All 42 tests, lint (zero errors, ten existing warnings) and production build pass; no media generation or deployment.
+
+## Reduced City-to-City Transfers page
+- [x] Create the approved ten-section page with existing imagery, planner, fleet and four-step animation; no new media.
+- [x] Add unique metadata, matching structured data and necessary Services-card links; retain staging noindex and empty sitemap.
+- [x] Verify desktop/tablet/mobile, booking, links, images, attribution, motion, tests, lint and production build; no deployment.
+
+- City-to-City verification: 320/390/768/1280/1920px; ten sections, six illustrative routes, responsive imagery, unchanged booking demo, fleet controls, journey animation, keyboard FAQs, changed links, matching structured data and centralized attribution pass. Reduced motion, no-JS and failed scroll/animation detection pass; clean hydration checked separately from screenshot capture. All 45 tests pass; lint has zero errors and ten existing warnings; production build and local image inclusion pass. Staging remains noindex/nofollow with no unpublished sitemap entry. No media generated or deployment performed. Hostinger .output remains unverified because the sandbox build uses Cloudflare dist.

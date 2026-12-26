@@ -79,7 +79,7 @@ function useServicesJourney() {
   return ref;
 }
 
-export function ServicesJourney() {
+export function ServicesJourney({ title }: { title?: string } = {}) {
   const ref = useServicesJourney();
   return (
     <section
@@ -94,7 +94,11 @@ export function ServicesJourney() {
             id="services-journey-title"
             className="mt-4 text-3xl font-extrabold leading-tight text-navy sm:text-4xl md:text-5xl"
           >
-            Plan Your Journey in <span className="text-primary">Four Simple Steps</span>
+            {title ?? (
+              <>
+                Plan Your Journey in <span className="text-primary">Four Simple Steps</span>
+              </>
+            )}
           </h2>
           <p className="mx-auto mt-3 max-w-2xl leading-7 text-muted-foreground">
             The planner creates a demo summary on your screen. It does not send an enquiry, confirm

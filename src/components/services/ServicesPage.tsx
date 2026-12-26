@@ -229,17 +229,31 @@ function ServiceCard({
         >
           {service.description}
         </p>
-        <a
-          href="#book"
-          aria-label={`Explore ${service.name}: go to the journey planner`}
-          className={`mt-6 inline-flex min-h-11 items-center justify-between gap-3 border-t pt-4 font-semibold ${occasion ? "border-navy-foreground/15 text-primary-bright" : "border-border text-primary"}`}
-        >
-          Explore Service{" "}
-          <ArrowRight
-            className="h-4 w-4 shrink-0 transition-transform motion-safe:group-hover:translate-x-1"
-            aria-hidden
-          />
-        </a>
+        {service.id === "airport-transfers" || service.id === "city-to-city-transfers" ? (
+          <Link
+            to={
+              service.id === "airport-transfers"
+                ? "/airports/"
+                : "/services/city-to-city-transfers/"
+            }
+            aria-label={`Explore ${service.name}`}
+            className={`mt-6 inline-flex min-h-11 items-center justify-between gap-3 border-t pt-4 font-semibold ${occasion ? "border-navy-foreground/15 text-primary-bright" : "border-border text-primary"}`}
+          >
+            Explore Service <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
+          </Link>
+        ) : (
+          <a
+            href="#book"
+            aria-label={`Explore ${service.name}: go to the journey planner`}
+            className={`mt-6 inline-flex min-h-11 items-center justify-between gap-3 border-t pt-4 font-semibold ${occasion ? "border-navy-foreground/15 text-primary-bright" : "border-border text-primary"}`}
+          >
+            Explore Service{" "}
+            <ArrowRight
+              className="h-4 w-4 shrink-0 transition-transform motion-safe:group-hover:translate-x-1"
+              aria-hidden
+            />
+          </a>
+        )}
       </div>
     </article>
   );

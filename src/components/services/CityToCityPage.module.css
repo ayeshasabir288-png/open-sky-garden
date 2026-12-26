@@ -1,0 +1,25 @@
+.heroImage {
+  animation: city-hero-drift 22s ease-in-out 2 alternate forwards;
+  transform-origin: 68% center;
+}
+@keyframes city-hero-drift {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.075) translate3d(-0.6%, -0.4%, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heroImage {
+    animation: none;
+  }
+}
+
+/* The reused fleet's controls need a second row on narrow phones, only on this page. */
+@media (max-width: 639px) {
+  .page :global(#fleet) :global(.fleet-scroller) + div {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

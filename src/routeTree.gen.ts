@@ -15,6 +15,7 @@ import { Route as AirportsIndexRouteImport } from './routes/airports.index'
 import { Route as AirportsSlugRouteImport } from './routes/airports.$slug'
 import { Route as CountriesIndexRouteImport } from './routes/countries.index'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
+import { Route as ServicesCityToCityTransfersRouteImport } from './routes/services.city-to-city-transfers'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -46,11 +47,18 @@ const ServicesIndexRoute = ServicesIndexRouteImport.update({
   path: '/services/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesCityToCityTransfersRoute =
+  ServicesCityToCityTransfersRouteImport.update({
+    id: '/services/city-to-city-transfers',
+    path: '/services/city-to-city-transfers',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/photo-credits': typeof PhotoCreditsRoute
   '/airports/$slug': typeof AirportsSlugRoute
+  '/services/city-to-city-transfers': typeof ServicesCityToCityTransfersRoute
   '/airports/': typeof AirportsIndexRoute
   '/countries/': typeof CountriesIndexRoute
   '/services/': typeof ServicesIndexRoute
@@ -59,6 +67,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/photo-credits': typeof PhotoCreditsRoute
   '/airports/$slug': typeof AirportsSlugRoute
+  '/services/city-to-city-transfers': typeof ServicesCityToCityTransfersRoute
   '/airports': typeof AirportsIndexRoute
   '/countries': typeof CountriesIndexRoute
   '/services': typeof ServicesIndexRoute
@@ -68,6 +77,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/photo-credits': typeof PhotoCreditsRoute
   '/airports/$slug': typeof AirportsSlugRoute
+  '/services/city-to-city-transfers': typeof ServicesCityToCityTransfersRoute
   '/airports/': typeof AirportsIndexRoute
   '/countries/': typeof CountriesIndexRoute
   '/services/': typeof ServicesIndexRoute
@@ -78,6 +88,7 @@ export interface FileRouteTypes {
     | '/'
     | '/photo-credits'
     | '/airports/$slug'
+    | '/services/city-to-city-transfers'
     | '/airports/'
     | '/countries/'
     | '/services/'
@@ -86,6 +97,7 @@ export interface FileRouteTypes {
     | '/'
     | '/photo-credits'
     | '/airports/$slug'
+    | '/services/city-to-city-transfers'
     | '/airports'
     | '/countries'
     | '/services'
@@ -94,6 +106,7 @@ export interface FileRouteTypes {
     | '/'
     | '/photo-credits'
     | '/airports/$slug'
+    | '/services/city-to-city-transfers'
     | '/airports/'
     | '/countries/'
     | '/services/'
@@ -103,6 +116,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   PhotoCreditsRoute: typeof PhotoCreditsRoute
   AirportsSlugRoute: typeof AirportsSlugRoute
+  ServicesCityToCityTransfersRoute: typeof ServicesCityToCityTransfersRoute
   AirportsIndexRoute: typeof AirportsIndexRoute
   CountriesIndexRoute: typeof CountriesIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
@@ -152,6 +166,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/city-to-city-transfers': {
+      id: '/services/city-to-city-transfers'
+      path: '/services/city-to-city-transfers'
+      fullPath: '/services/city-to-city-transfers'
+      preLoaderRoute: typeof ServicesCityToCityTransfersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -159,6 +180,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   PhotoCreditsRoute: PhotoCreditsRoute,
   AirportsSlugRoute: AirportsSlugRoute,
+  ServicesCityToCityTransfersRoute: ServicesCityToCityTransfersRoute,
   AirportsIndexRoute: AirportsIndexRoute,
   CountriesIndexRoute: CountriesIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,
