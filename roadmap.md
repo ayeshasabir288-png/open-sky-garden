@@ -143,3 +143,10 @@
 - [x] Verify desktop/tablet/mobile, booking, links, images, attribution, motion, tests, lint and production build; no deployment.
 
 - City-to-City verification: 320/390/768/1280/1920px; ten sections, six illustrative routes, responsive imagery, unchanged booking demo, fleet controls, journey animation, keyboard FAQs, changed links, matching structured data and centralized attribution pass. Reduced motion, no-JS and failed scroll/animation detection pass; clean hydration checked separately from screenshot capture. All 45 tests pass; lint has zero errors and ten existing warnings; production build and local image inclusion pass. Staging remains noindex/nofollow with no unpublished sitemap entry. No media generated or deployment performed. Hostinger .output remains unverified because the sandbox build uses Cloudflare dist.
+
+## Approved Premium Fleet page
+- [x] Create /fleet/ with the approved illustrated showroom hero, selector, five showcases and all remaining sections; reuse media only.
+- [x] Add Fleet metadata, credits and necessary desktop/mobile/footer links; preserve booking, other pages and staging sitemap protections.
+- [x] Verify capacities, selector, booking, links, keyboard/no-JS/reduced-motion, 320–1920px, tests, lint and production output; no deployment.
+
+- Fleet verification passed at 320/390/768/1280/1920px: five category selection and keyboard navigation, approved capacities, six vehicle-to-planner CTAs, demo booking, comparison, twelve FAQs, related-service and desktop/mobile/footer links, all reused images and centralized credits. No-JS and disabled animation/scroll-detection checks pass. All 48 tests pass; lint has zero errors and ten existing warnings; production build and local image inclusion pass. Canonical, matching FAQ/category schema and staging noindex/nofollow verified; unpublished sitemap remains empty. No media generated or deployment performed. The sandbox still emits Cloudflare dist rather than Hostinger Node .output; Node startup remains unverified.

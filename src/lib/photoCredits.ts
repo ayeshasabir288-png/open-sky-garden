@@ -4,6 +4,7 @@ import { FRANKFURT_CREDIT_PHOTOS } from "@/lib/airports/frankfurtPhotos";
 import { GALLERY } from "@/lib/airports/gallery";
 import type { LicensedPhoto } from "@/lib/airports/premium";
 import { getPremiumContent } from "@/lib/airports/premiumContent";
+import { FLEET_VEHICLES } from "@/components/home/FleetCarousel";
 import { SERVICES_GENERATED_CREDITS } from "@/lib/servicesPhotos";
 
 export type PhotoCreditEntry = {
@@ -95,6 +96,19 @@ const premiumGroups = [
 ] as const;
 
 export const PHOTO_CREDIT_GROUPS: PhotoCreditGroup[] = [
+  {
+    id: "fleet-illustrations",
+    title: "Approved fleet vehicle illustrations",
+    entries: FLEET_VEHICLES.map((vehicle, index) => ({
+      id: `fleet-${index + 1}`,
+      title: vehicle.alt,
+      credit: "AI-generated illustration",
+      license: "Approved illustrative example; not a photograph of the actual fleet",
+      source: "https://europeairporttaxi.com/fleet/",
+      sourceLabel: "Fleet illustration context",
+      changes: "Existing approved transparent WebP illustration, reused without modification",
+    })),
+  },
   group("homepage-and-directories", "Homepage and directory photographs", Object.values(PHOTOS)),
   group("frankfurt", "Frankfurt Airport guide", [
     ...FRANKFURT_CREDIT_PHOTOS,
