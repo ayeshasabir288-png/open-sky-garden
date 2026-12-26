@@ -292,8 +292,11 @@ export function SiteFooter({ homepage = true }: { homepage?: boolean }) {
                   <Link to="/countries/" className="hover:text-primary-bright">
                     {n.label}
                   </Link>
-                ) : n.label === "About" ? (
-                  <Link to="/about/" className="hover:text-primary-bright">
+                ) : n.label === "About" || n.label === "Contact" ? (
+                  <Link
+                    to={n.label === "Contact" ? "/contact/" : "/about/"}
+                    className="hover:text-primary-bright"
+                  >
                     {n.label}
                   </Link>
                 ) : n.label === "Fleet" ? (

@@ -157,3 +157,9 @@
 - [x] Verify responsive layouts, images, links, keyboard FAQs, no-JS/reduced-motion, tests, lint and production output; no deployment.
 
 - About verification: all ten sections, four groups covering eleven services, five approved fleet categories/capacities, all images, 320/390/768/1280/1920px without overflow, keyboard FAQs, desktop/mobile/footer links, service/airport/country/fleet links, homepage planner and demo booking, contact placeholder destination and centralized credits passed. No-JS, reduced-motion and disabled-animation/scroll-detection checks passed. All 51 tests, latest build checks, lint (zero errors/ten existing warnings), production build and local image inclusion passed. AboutPage/Organization/FAQ/Breadcrumb schema, canonical and staging noindex/nofollow verified; unpublished sitemap remains empty. No media generated or manual deployment. Business contact information is still unpublished; Hostinger Node .output is absent in the current Cloudflare build and startup remains unverified.
+
+## Approved reduced Contact page
+- [x] Create four informational sections with existing photos, five FAQs and truthful contact limitations; no enquiry form.
+- [x] Update necessary desktop/mobile/footer links and Contact metadata; preserve staging sitemap.
+- [x] Verify essential responsive, navigation, image, metadata and production-build checks.
+- Contact checks passed at 390/768/1280px: four sections, five keyboard-accessible FAQs, no form, image loading, links, desktop/mobile/footer navigation, canonical, ContactPage/Organization/Breadcrumb schema and staging noindex/nofollow. All 51 tests pass; scoped lint has zero errors and two existing warnings; production build passes. Sitemap remains unchanged without unpublished URLs. No generated media or manual deployment. Hostinger Node output remains unavailable in the Cloudflare sandbox build.

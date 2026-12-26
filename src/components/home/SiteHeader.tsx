@@ -11,7 +11,7 @@ export const NAV = [
   { label: "Services", href: "/services/" },
   { label: "Fleet", href: "/fleet/" },
   { label: "About", href: "/about/" },
-  { label: "Contact", href: "#contact" },
+  { label: "Contact", href: "/contact/" },
 ];
 
 export function SiteHeader({ homepage = true }: { homepage?: boolean }) {
@@ -115,9 +115,9 @@ export function SiteHeader({ homepage = true }: { homepage?: boolean }) {
                   >
                     {n.label}
                   </Link>
-                ) : n.label === "About" ? (
+                ) : n.label === "About" || n.label === "Contact" ? (
                   <Link
-                    to="/about/"
+                    to={n.label === "Contact" ? "/contact/" : "/about/"}
                     className="rounded-full px-3 py-1.5 text-sm font-medium text-navy/80 transition-colors hover:bg-pale hover:text-primary focus-visible:outline-2 focus-visible:outline-ring"
                   >
                     {n.label}
@@ -195,9 +195,9 @@ export function SiteHeader({ homepage = true }: { homepage?: boolean }) {
                 >
                   {n.label}
                 </Link>
-              ) : n.label === "About" ? (
+              ) : n.label === "About" || n.label === "Contact" ? (
                 <Link
-                  to="/about/"
+                  to={n.label === "Contact" ? "/contact/" : "/about/"}
                   onClick={() => setOpen(false)}
                   className="block rounded-2xl px-4 py-3 font-medium text-navy hover:bg-pale hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 >
