@@ -67,6 +67,8 @@ function SectionHeading({
   intro,
   dark = false,
   left = false,
+  compact = false,
+  animated = true,
   id,
 }: {
   eyebrow?: string;
@@ -74,27 +76,30 @@ function SectionHeading({
   intro?: string;
   dark?: boolean;
   left?: boolean;
+  compact?: boolean;
+  animated?: boolean;
   id: string;
 }) {
+  const HeadingContainer = animated ? Reveal : "div";
   return (
-    <Reveal
+    <HeadingContainer
       className={left ? "max-w-2xl" : "mx-auto flex max-w-3xl flex-col items-center text-center"}
     >
       {eyebrow && <Eyebrow className={dark ? "text-primary-bright" : ""}>{eyebrow}</Eyebrow>}
       <h2
         id={id}
-        className={`mt-4 text-3xl font-extrabold leading-[1.15] sm:text-4xl md:text-5xl ${dark ? "text-navy-foreground" : "text-navy"}`}
+        className={`${compact ? "mt-3" : "mt-4"} text-3xl font-extrabold leading-[1.15] sm:text-4xl md:text-5xl ${dark ? "text-navy-foreground" : "text-navy"}`}
       >
         {title}
       </h2>
       {intro && (
         <p
-          className={`mt-5 leading-7 ${dark ? "text-navy-foreground/75" : "text-muted-foreground"}`}
+          className={`${compact ? "mt-3" : "mt-5"} leading-7 ${dark ? "text-navy-foreground/75" : "text-muted-foreground"}`}
         >
           {intro}
         </p>
       )}
-    </Reveal>
+    </HeadingContainer>
   );
 }
 
@@ -118,11 +123,11 @@ function Hero() {
       />
       <div
         aria-hidden
-        className="absolute inset-0 -z-20 bg-gradient-to-r from-navy/95 via-navy/75 to-navy/20"
+        className="absolute inset-0 -z-20 bg-gradient-to-r from-navy/85 via-navy/60 to-navy/10"
       />
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-gradient-to-t from-navy/65 via-transparent to-navy/20"
+        className="absolute inset-0 -z-10 bg-gradient-to-t from-navy/50 via-transparent to-navy/10"
       />
       <div className="mx-auto w-full max-w-6xl px-4 pb-24 pt-32 sm:px-6 sm:pb-28 lg:py-36">
         <div className="max-w-2xl">
@@ -169,17 +174,21 @@ function Hero() {
 function ServiceCard({
   service,
   occasion = false,
+  featured = false,
 }: {
   service: ServiceRecord;
   occasion?: boolean;
+  featured?: boolean;
 }) {
   const Icon = SERVICE_ICONS[service.id] ?? CarFront;
   return (
     <article
       id={service.id}
-      className={`group flex h-full scroll-mt-28 flex-col overflow-hidden rounded-3xl border transition-[transform,box-shadow,border-color] duration-300 motion-safe:hover:-translate-y-1 ${occasion ? "border-navy-foreground/15 bg-navy-foreground/[0.06] text-navy-foreground hover:border-primary-bright/50" : "border-border bg-card shadow-soft hover:border-primary/35 hover:shadow-float"}`}
+      className={`group flex h-full scroll-mt-28 flex-col ${featured ? "md:flex-row" : ""} overflow-hidden rounded-3xl border transition-[transform,box-shadow,border-color] duration-300 motion-safe:hover:-translate-y-1 ${occasion ? "border-navy-foreground/15 bg-navy-foreground/[0.06] text-navy-foreground hover:border-primary-bright/50" : "border-border bg-card shadow-soft hover:border-primary/35 hover:shadow-float"}`}
     >
-      <figure className="relative aspect-[16/10] shrink-0 overflow-hidden bg-pale">
+      <figure
+        className={`relative aspect-[16/10] shrink-0 overflow-hidden bg-pale ${featured ? "md:aspect-auto md:w-1/2 md:min-h-80" : ""}`}
+      >
         <img
           src={service.image.src}
           alt={service.image.alt}
@@ -207,9 +216,11 @@ function ServiceCard({
         )}
         <PhotoCredit photo={service.photo} />
       </figure>
-      <div className="flex flex-1 flex-col p-6">
+      <div
+        className={`flex flex-1 flex-col p-6 ${featured ? "md:justify-center md:p-9 lg:p-12" : ""}`}
+      >
         <h3
-          className={`text-xl font-extrabold leading-snug ${occasion ? "text-navy-foreground" : "text-navy"}`}
+          className={`${featured ? "text-2xl lg:text-3xl" : "text-xl"} font-extrabold leading-snug ${occasion ? "text-navy-foreground" : "text-navy"}`}
         >
           {service.name}
         </h3>
@@ -240,10 +251,12 @@ function ServicesCollections() {
       <section
         id="services"
         aria-labelledby="services-intro-title"
-        className="bg-background pb-12 pt-16 md:pb-16 md:pt-24"
+        className="bg-background pb-8 pt-12 md:pb-10 md:pt-16"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading
+            compact
+            animated={false}
             id="services-intro-title"
             eyebrow="Travel your way"
             title="Professional Transportation for Every Occasion"
@@ -251,24 +264,24 @@ function ServicesCollections() {
           />
         </div>
       </section>
-      <section aria-labelledby="private-services-title" className="bg-background pb-16 md:pb-24">
+      <section aria-labelledby="private-services-title" className="bg-background pb-12 md:pb-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionHeading
+            compact
+            animated={false}
             id="private-services-title"
             title="Airport & Private Transportation Services"
             intro="From a single airport pickup to a personalised multi-stop itinerary, compare the service options for your travel plans."
           />
-          <ul className="mt-10 grid items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-8 grid items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {MAIN_SERVICES.map((service, index) => (
               <li
                 key={service.id}
                 className={
-                  index === MAIN_SERVICES.length - 1
-                    ? "sm:col-span-2 sm:mx-auto sm:w-[calc((100%-1.5rem)/2)] lg:col-span-1 lg:col-start-2 lg:mx-0 lg:w-full"
-                    : undefined
+                  index === MAIN_SERVICES.length - 1 ? "sm:col-span-2 lg:col-span-3" : undefined
                 }
               >
-                <ServiceCard service={service} />
+                <ServiceCard service={service} featured={index === MAIN_SERVICES.length - 1} />
               </li>
             ))}
           </ul>
@@ -611,14 +624,16 @@ const BENEFITS = [
 
 function Benefits() {
   return (
-    <section aria-labelledby="services-benefits-title" className="bg-card py-16 md:py-24">
+    <section aria-labelledby="services-benefits-title" className="bg-card py-12 md:py-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading
+          compact
+          animated={false}
           id="services-benefits-title"
           title="Why Choose Europe Airport Taxi?"
           intro="A service range designed to help you compare private transportation by journey, occasion and vehicle needs, without assuming availability before confirmation."
         />
-        <ul className="mt-10 grid gap-x-7 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-8 grid gap-x-7 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
           {BENEFITS.map(([Icon, title, text]) => (
             <li key={title} className="border-t-2 border-primary/25 pt-5">
               <span className="grid h-11 w-11 place-items-center rounded-2xl bg-pale text-primary">
@@ -636,28 +651,30 @@ function Benefits() {
 
 function Coverage() {
   return (
-    <section aria-labelledby="coverage-title" className="bg-pale py-16 md:py-24">
+    <section aria-labelledby="coverage-title" className="bg-pale py-12 md:py-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading
+          compact
+          animated={false}
           id="coverage-title"
           eyebrow="Plan with local information"
           title="Explore Our European Transportation Network"
           intro="Use the existing airport and country directories to review arrival guidance and compare private transportation with official taxi, rail and bus information. Listing a guide does not guarantee transfer availability at every location."
         />
-        <div className="mt-10 grid gap-6 md:grid-cols-2">
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
           <Link
             to="/airports/"
-            className="group rounded-3xl border border-border bg-card p-7 shadow-soft transition-transform motion-safe:hover:-translate-y-1 sm:p-8"
+            className="group flex flex-col rounded-3xl border border-border bg-card p-7 shadow-soft transition-transform motion-safe:hover:-translate-y-1 sm:p-8"
           >
             <Plane className="h-7 w-7 text-primary" aria-hidden />
             <h3 className="mt-5 text-2xl font-extrabold text-navy">
               Airport arrival and transfer guides
             </h3>
-            <p className="mt-3 leading-7 text-muted-foreground">
+            <p className="mb-6 mt-3 flex-1 leading-7 text-muted-foreground">
               Explore terminal information and onward transport options for the airports currently
               covered.
             </p>
-            <span className="mt-6 inline-flex items-center gap-2 font-semibold text-primary">
+            <span className="mt-auto inline-flex items-center gap-2 font-semibold text-primary">
               Explore European airports{" "}
               <ArrowRight
                 className="h-4 w-4 transition-transform group-hover:translate-x-1"
@@ -667,17 +684,17 @@ function Coverage() {
           </Link>
           <Link
             to="/countries/"
-            className="group rounded-3xl border border-border bg-card p-7 shadow-soft transition-transform motion-safe:hover:-translate-y-1 sm:p-8"
+            className="group flex flex-col rounded-3xl border border-border bg-card p-7 shadow-soft transition-transform motion-safe:hover:-translate-y-1 sm:p-8"
           >
             <Globe2 className="h-7 w-7 text-primary" aria-hidden />
             <h3 className="mt-5 text-2xl font-extrabold text-navy">
               Airport guides organised by country
             </h3>
-            <p className="mt-3 leading-7 text-muted-foreground">
+            <p className="mb-6 mt-3 flex-1 leading-7 text-muted-foreground">
               Start with a country to find its available airport guide and official transport
               sources.
             </p>
-            <span className="mt-6 inline-flex items-center gap-2 font-semibold text-primary">
+            <span className="mt-auto inline-flex items-center gap-2 font-semibold text-primary">
               Explore country guides{" "}
               <ArrowRight
                 className="h-4 w-4 transition-transform group-hover:translate-x-1"

@@ -70,3 +70,23 @@
     animation: none;
   }
 }
+
+/* Keep essential journey content visible independently of the decorative animation. */
+.journey
+  :is(
+    :global(.how-head),
+    :global(.how-icon),
+    :global(.how-num),
+    :global(.how-text),
+    :global(.how-cta),
+    :global(.how-car),
+    :global(.how-fill)
+  ) {
+  animation: none !important;
+  opacity: 1 !important;
+  translate: none !important;
+  scale: none !important;
+}
+.journey :global(.how-bar) {
+  opacity: 1 !important;
+}

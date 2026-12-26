@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, type CSSProperties } from "react";
 import { Eyebrow } from "@/components/home/primitives";
+import styles from "./ServicesPage.module.css";
 
 const STEPS: { icon: LucideIcon; title: string; text: string }[] = [
   {
@@ -59,20 +60,17 @@ function useServicesJourney() {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     const el = ref.current;
-    const list = el?.querySelector("ol");
-    if (!el || !list || typeof IntersectionObserver === "undefined") return;
+    if (!el || typeof IntersectionObserver === "undefined") return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.85) return;
-    el.classList.add("how-pending");
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry?.isIntersecting) return;
-        el.classList.replace("how-pending", "how-run");
+        el.classList.add("how-run");
         observer.disconnect();
       },
       { threshold: 0, rootMargin: "0px 0px -25% 0px" },
     );
-    observer.observe(list);
+    observer.observe(el);
     return () => {
       observer.disconnect();
       el.classList.remove("how-pending", "how-run");
@@ -87,7 +85,7 @@ export function ServicesJourney() {
     <section
       ref={ref}
       aria-labelledby="services-journey-title"
-      className="how bg-card py-16 md:py-24"
+      className={`${styles["journey"]} how bg-card py-12 md:py-16`}
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="how-head mx-auto max-w-3xl text-center">
@@ -98,12 +96,12 @@ export function ServicesJourney() {
           >
             Plan Your Journey in <span className="text-primary">Four Simple Steps</span>
           </h2>
-          <p className="mx-auto mt-5 max-w-2xl leading-7 text-muted-foreground">
+          <p className="mx-auto mt-3 max-w-2xl leading-7 text-muted-foreground">
             The planner creates a demo summary on your screen. It does not send an enquiry, confirm
             availability, reserve a vehicle or take payment.
           </p>
         </div>
-        <ol className="relative mt-12 grid gap-14 md:grid-cols-4 md:gap-6">
+        <ol className="relative mt-8 grid gap-14 md:grid-cols-4 md:gap-6">
           <li aria-hidden role="presentation" className="how-track absolute top-8 hidden md:block">
             <span className="absolute inset-x-0 top-0 border-t-2 border-dashed border-primary/30" />
             <span className="absolute inset-x-0 top-0 block h-0.5 overflow-hidden">
@@ -149,7 +147,7 @@ export function ServicesJourney() {
             </li>
           ))}
         </ol>
-        <div className="how-cta mt-10 text-center md:mt-12">
+        <div className="how-cta mt-8 text-center">
           <a
             href="#book"
             className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-7 py-3 font-semibold text-primary-foreground shadow-soft transition-colors hover:bg-primary/90"

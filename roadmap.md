@@ -130,3 +130,9 @@
 - [x] Move desktop and mobile Services navigation to /services/; preserve the homepage and all airport/country pages.
 - [x] Add Services-only metadata and structured data; document the future production sitemap entry while retaining the empty staging sitemap and noindex/nofollow.
 - [x] Verify all eleven services, booking previews, links, images, keyboard FAQs, reduced motion, no-JS content and nine widths from 320–1920 pixels; 42 tests, lint (zero errors, ten existing warnings) and production build pass. No publishing or deployment; current sandbox build emits Cloudflare dist output rather than Hostinger .output.
+
+## Targeted Services visual refinements
+- [x] Lighten only the hero overlay; feature Long-Distance as a horizontal full-width card beneath the first six.
+- [x] Tighten spacing in requested sections and keep benefits/journey content visible independently of animations.
+- [x] Verify coverage links and desktop/tablet/mobile layouts; preserve approved sections, all content and metadata.
+- Verified at 1280/768/390 pixels, normal vehicle animation, reduced motion, failed scroll detection/animations and no-JavaScript content. All 42 tests, lint (zero errors, ten existing warnings) and production build pass; no media generation or deployment.
