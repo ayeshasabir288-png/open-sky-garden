@@ -8,7 +8,7 @@ export const NAV = [
   { label: "Home", href: "#top" },
   { label: "Airports", href: "/airports/" },
   { label: "Countries", href: "#countries" },
-  { label: "Services", href: "#transfer-services" },
+  { label: "Services", href: "/services/" },
   { label: "Fleet", href: "#fleet" },
   { label: "About", href: "#about" },
   { label: "Contact", href: "#contact" },
@@ -115,6 +115,13 @@ export function SiteHeader({ homepage = true }: { homepage?: boolean }) {
                   >
                     {n.label}
                   </Link>
+                ) : n.label === "Services" ? (
+                  <Link
+                    to="/services/"
+                    className="rounded-full px-3 py-1.5 text-sm font-medium text-navy/80 transition-colors hover:bg-pale hover:text-primary focus-visible:outline-2 focus-visible:outline-ring"
+                  >
+                    {n.label}
+                  </Link>
                 ) : (
                   <a
                     href={homepage ? n.href : `/${n.href}`}
@@ -169,6 +176,14 @@ export function SiteHeader({ homepage = true }: { homepage?: boolean }) {
               ) : n.label === "Countries" ? (
                 <Link
                   to="/countries/"
+                  onClick={() => setOpen(false)}
+                  className="block rounded-2xl px-4 py-3 font-medium text-navy hover:bg-pale hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                >
+                  {n.label}
+                </Link>
+              ) : n.label === "Services" ? (
+                <Link
+                  to="/services/"
                   onClick={() => setOpen(false)}
                   className="block rounded-2xl px-4 py-3 font-medium text-navy hover:bg-pale hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                 >

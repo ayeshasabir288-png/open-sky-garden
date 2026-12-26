@@ -123,3 +123,10 @@
 - [x] Generate one approved Seedream 5.5 still; preserve all previous approved images and every section below the hero.
 - [x] Add responsive local WebP copies, the requested description and clear illustrative disclosure; retain motion controls and CTA destinations.
 - [x] Verified hero at 1280/768/390 pixels, responsive images, both CTA destinations, pause/play, reduced motion, no overflow and staging noindex; all 38 tests, scoped lint and build checks pass. No publishing or deployment.
+
+## Complete Services page
+- [x] Build only /services/ with eleven services, reusable journey planner, fleet, journey animation, editorial sections, FAQs and closing CTA.
+- [x] Generate the nine owner-approved illustrative stills, one attempt each; optimise WebP assets and centralise attribution.
+- [x] Move desktop and mobile Services navigation to /services/; preserve the homepage and all airport/country pages.
+- [x] Add Services-only metadata and structured data; document the future production sitemap entry while retaining the empty staging sitemap and noindex/nofollow.
+- [x] Verify all eleven services, booking previews, links, images, keyboard FAQs, reduced motion, no-JS content and nine widths from 320–1920 pixels; 42 tests, lint (zero errors, ten existing warnings) and production build pass. No publishing or deployment; current sandbox build emits Cloudflare dist output rather than Hostinger .output.

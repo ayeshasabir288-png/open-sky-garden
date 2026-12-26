@@ -90,7 +90,7 @@ function PhotoCreditsPage() {
                               rel="noreferrer"
                               className="text-primary underline underline-offset-2 [overflow-wrap:anywhere]"
                             >
-                              Wikimedia Commons and original file details
+                              {entry.sourceLabel ?? "Wikimedia Commons and original file details"}
                             </a>
                           </dd>
                         </div>

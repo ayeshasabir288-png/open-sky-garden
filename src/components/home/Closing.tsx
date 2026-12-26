@@ -292,6 +292,10 @@ export function SiteFooter({ homepage = true }: { homepage?: boolean }) {
                   <Link to="/countries/" className="hover:text-primary-bright">
                     {n.label}
                   </Link>
+                ) : n.label === "Services" ? (
+                  <Link to="/services/" className="hover:text-primary-bright">
+                    {n.label}
+                  </Link>
                 ) : (
                   <a href={homepage ? n.href : `/${n.href}`} className="hover:text-primary-bright">
                     {n.label}

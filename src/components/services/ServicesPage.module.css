@@ -1,0 +1,72 @@
+.heroImage {
+  animation: services-hero-drift 22s ease-in-out infinite alternate;
+  transform-origin: 68% center;
+}
+.heroEyebrow,
+.heroTitle,
+.heroDescription,
+.heroActions {
+  animation: services-hero-enter 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.heroTitle {
+  animation-delay: 0.08s;
+}
+.heroDescription {
+  animation-delay: 0.16s;
+}
+.heroActions {
+  animation-delay: 0.24s;
+}
+.faq details > summary .closedIcon {
+  display: block;
+}
+.faq details[open] > summary .closedIcon {
+  display: none;
+}
+.faq details > summary .openIcon {
+  display: none;
+}
+.faq details[open] > summary .openIcon {
+  display: block;
+}
+.faq details[open] > div {
+  animation: services-faq-enter 0.25s ease-out;
+}
+@keyframes services-hero-drift {
+  from {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.075) translate3d(-0.6%, -0.4%, 0);
+  }
+}
+@keyframes services-hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes services-faq-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heroImage,
+  .heroEyebrow,
+  .heroTitle,
+  .heroDescription,
+  .heroActions,
+  .faq details[open] > div {
+    animation: none;
+  }
+}

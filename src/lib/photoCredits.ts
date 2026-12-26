@@ -4,6 +4,7 @@ import { FRANKFURT_CREDIT_PHOTOS } from "@/lib/airports/frankfurtPhotos";
 import { GALLERY } from "@/lib/airports/gallery";
 import type { LicensedPhoto } from "@/lib/airports/premium";
 import { getPremiumContent } from "@/lib/airports/premiumContent";
+import { SERVICES_GENERATED_CREDITS } from "@/lib/servicesPhotos";
 
 export type PhotoCreditEntry = {
   id: string;
@@ -15,6 +16,7 @@ export type PhotoCreditEntry = {
   changes: string;
   creditLine?: string;
   homepageUrl?: string;
+  sourceLabel?: string;
 };
 
 export type PhotoCreditGroup = {
@@ -100,4 +102,9 @@ export const PHOTO_CREDIT_GROUPS: PhotoCreditGroup[] = [
   ]),
   group("airport-galleries", "Airport guide gallery photographs", Object.values(GALLERY).flat()),
   ...premiumGroups.map(([id, title, code]) => group(id, title, premiumPhotos(code))),
+  {
+    id: "services-illustrations",
+    title: "Services page generated illustrations",
+    entries: SERVICES_GENERATED_CREDITS,
+  },
 ];
