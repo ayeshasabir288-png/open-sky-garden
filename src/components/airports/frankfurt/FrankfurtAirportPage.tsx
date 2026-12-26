@@ -1,13 +1,9 @@
-import type { ReactNode } from "react";
-import { FrankfurtHero } from "./FrankfurtHero";
+import { useEffect, useRef, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import {
-  Accessibility,
   ArrowRight,
   ArrowUpRight,
-  BusFront,
   Building2,
-  CalendarDays,
   CarFront,
   Check,
   ChevronDown,
@@ -15,15 +11,16 @@ import {
   Info,
   Luggage,
   MapPin,
-  Navigation,
   Plane,
-  ShieldCheck,
-  TrainFront,
+  Users,
 } from "lucide-react";
-
-import heroAirport from "@/assets/hero-slide-sedan-airport.jpg";
-import privateCar from "@/assets/fleet-business-sedan.jpg";
+import chauffeur from "@/assets/arrival/arrival-meet-and-greet.webp";
+import pickup from "@/assets/arrival/arrival-standard-pickup.webp";
+import departure from "@/assets/hero-slide-sedan-airport.jpg";
+import { FrankfurtHero } from "./FrankfurtHero";
+import styles from "./FrankfurtPage.module.css";
 import { BookingForm } from "@/components/home/BookingForm";
+import { FLEET_VEHICLES } from "@/components/home/FleetCarousel";
 import { SiteHeader } from "@/components/home/SiteHeader";
 import { SiteFooter } from "@/components/home/Closing";
 import type { Photo } from "@/components/home/photos";
@@ -32,72 +29,12 @@ import { galleryFor } from "@/components/airports/GuideBlocks";
 import { Button } from "@/components/ui/button";
 import { AIRPORTS, type Airport } from "@/lib/airports";
 import { DESTINATION_PHOTOS } from "@/lib/airports/destinations";
-import { busIllustrationPhoto, taxiIllustrationPhoto } from "@/lib/airports/frankfurtPhotos";
+import { FRANKFURT_DESTINATIONS, frankfurtFaqs } from "@/lib/airports/frankfurtLanding";
 import { previewNotice, type Transport } from "@/lib/airports/types";
 import { cn } from "@/lib/utils";
 
-const contents = [
-  ["facts", "Quick facts"],
-  ["terminals", "Terminals"],
-  ["pickup", "Pickup & drop-off"],
-  ["compare", "Compare transport"],
-  ["trains", "Trains"],
-  ["taxis", "Taxis"],
-  ["routes", "Destinations"],
-  ["gallery", "Photos"],
-  ["faq", "Questions"],
-] as const;
-
-type LicensedPhoto = Photo & {
-  licenseUrl: string;
-  changes: string;
-  creditLine?: string;
-  homepageUrl?: string;
-};
-
-const destinationLabels: Record<string, string> = {
-  "Frankfurt city centre": "Skyline & river Main",
-  Mainz: "Cathedral & old town",
-  Wiesbaden: "Kurhaus façade",
-  Darmstadt: "Mathildenhöhe",
-};
-
-type TransportCardItem = {
-  title: string;
-  label: string;
-  text: string;
-  image: string;
-  alt: string;
-  note: string;
-  href: string;
-  cta: string;
-  icon: typeof CarFront;
-  photo?: Photo | LicensedPhoto | undefined;
-};
-
-function sourceUrl(airport: Airport, fragment: string) {
-  return (
-    airport.sources.find((source) => source.label.toLowerCase().includes(fragment))?.url ??
-    airport.website
-  );
-}
-
-function photoCaption(photo: Photo): string | undefined {
-  return "caption" in photo && typeof photo.caption === "string" ? photo.caption : undefined;
-}
-
-function isLicensedPhoto(photo: Photo): photo is LicensedPhoto {
-  return "licenseUrl" in photo && "changes" in photo;
-}
-
-function LicensedPhotoCredit({ photo }: { photo: LicensedPhoto }) {
-  return (
-    <p className="sr-only" data-photo-credit>
-      Photo: {photo.credit} · {photo.license} · Wikimedia Commons · {photo.changes}
-    </p>
-  );
-}
-
+const shell = "mx-auto max-w-6xl px-4 sm:px-6";
+const section = "py-14 md:py-20";
 function SectionHeading({
   eyebrow,
   title,
@@ -180,105 +117,6 @@ function PhotoFrame({
         <PhotoCredit photo={photo} />
       </div>
     </figure>
-  );
-}
-
-function EditorialRow({
-  photo,
-  caption,
-  reverse = false,
-  icon: Icon,
-  eyebrow,
-  title,
-  children,
-}: {
-  photo: Photo;
-  caption?: string | undefined;
-  reverse?: boolean | undefined;
-  icon: typeof Plane;
-  eyebrow: string;
-  title: string;
-  children: ReactNode;
-}) {
-  return (
-    <div className="mt-6 grid items-center gap-7 lg:mt-8 lg:grid-cols-2 lg:gap-10">
-      <div className={cn(reverse && "lg:order-2")}>
-        <PhotoFrame photo={photo} caption={caption} ratio="aspect-[5/4]" />
-      </div>
-      <div className={cn("min-w-0", reverse && "lg:order-1")}>
-        <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-primary">
-          <Icon className="h-4 w-4" />
-          {eyebrow}
-        </p>
-        <h3 className="mt-3 font-display text-2xl font-extrabold leading-tight text-navy sm:text-3xl">
-          {title}
-        </h3>
-        <div className="mt-4">{children}</div>
-      </div>
-    </div>
-  );
-}
-
-function PickupPanel({
-  icon: Icon,
-  title,
-  children,
-}: {
-  icon: typeof CarFront;
-  title: string;
-  children: ReactNode;
-}) {
-  return (
-    <div className="border-t border-primary-bright/45 pt-6">
-      <Icon className="h-7 w-7 text-primary-bright" />
-      <h3 className="mt-4 font-display text-xl font-bold text-navy-foreground">{title}</h3>
-      <div className="mt-3 text-base leading-7 text-navy-foreground/85">{children}</div>
-    </div>
-  );
-}
-
-function TransportCard({ item }: { item: TransportCardItem }) {
-  const Icon = item.icon;
-  return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-border bg-card shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-float">
-      <div className="relative aspect-[16/10] overflow-hidden bg-pale">
-        <img
-          src={item.image}
-          alt={item.alt}
-          width={800}
-          height={500}
-          loading="lazy"
-          decoding="async"
-          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-overlay/80 via-overlay/5 to-transparent" />
-        <span className="absolute left-3 top-3 grid h-9 w-9 place-items-center rounded-full bg-card/95 text-primary shadow-soft">
-          <Icon className="h-4 w-4" />
-        </span>
-        <span className="absolute right-3 top-3 max-w-[72%] rounded-full bg-card/95 px-2.5 py-1 text-center text-[10px] font-bold uppercase leading-4 tracking-wide text-navy shadow-soft">
-          {item.label}
-        </span>
-        <h3 className="absolute inset-x-4 bottom-3 font-display text-lg font-extrabold leading-tight text-navy-foreground sm:text-xl">
-          {item.title}
-        </h3>
-      </div>
-      <div className="flex flex-1 flex-col p-4">
-        <p className="text-[15px] leading-6 text-muted-foreground">{item.text}</p>
-        <p className="mt-1.5 text-xs leading-5 font-medium text-navy/75">{item.note}</p>
-        {item.photo && (
-          <div className="sr-only">
-            {isLicensedPhoto(item.photo) ? (
-              <LicensedPhotoCredit photo={item.photo} />
-            ) : (
-              <PhotoCredit photo={item.photo} />
-            )}
-          </div>
-        )}
-        <div className="mt-auto pt-3">
-          <OfficialLink href={item.href}>{item.cta}</OfficialLink>
-        </div>
-      </div>
-    </article>
   );
 }
 
@@ -374,78 +212,6 @@ function ComparisonTable({ airport }: { airport: Airport }) {
   );
 }
 
-function DecisionRow({ index, title, text }: { index: number; title: string; text: string }) {
-  return (
-    <div className="flex gap-5 border-t border-navy-foreground/15 pt-6">
-      <span className="font-display text-2xl font-extrabold text-primary-bright/75">
-        {String(index).padStart(2, "0")}
-      </span>
-      <div>
-        <h3 className="font-display text-lg font-bold text-navy-foreground">{title}</h3>
-        <p className="mt-2 text-base leading-7 text-navy-foreground/85">{text}</p>
-      </div>
-    </div>
-  );
-}
-
-function RouteCard({
-  route,
-  photo,
-  photoLabel,
-  wide = false,
-}: {
-  route: Airport["routes"][number];
-  photo?: Photo | undefined;
-  photoLabel?: string | undefined;
-  wide?: boolean | undefined;
-}) {
-  return (
-    <article
-      className={cn(
-        "group flex flex-col overflow-hidden rounded-[1.75rem] border border-border bg-card shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-float",
-        wide ? "lg:col-span-7" : "lg:col-span-5",
-      )}
-    >
-      {photo && (
-        <div className="relative aspect-[16/9] overflow-hidden">
-          <img
-            src={photo.src}
-            alt={photo.alt}
-            width={1200}
-            height={675}
-            loading="lazy"
-            decoding="async"
-            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-overlay/80 via-overlay/10 to-transparent" />
-          {photoLabel && (
-            <span className="absolute left-5 top-5 rounded-full bg-card/95 px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-navy shadow-soft sm:text-[11px]">
-              {photoLabel}
-            </span>
-          )}
-          <h3 className="absolute bottom-5 left-5 right-5 font-display text-2xl font-extrabold text-navy-foreground sm:text-3xl">
-            {route.name}
-          </h3>
-        </div>
-      )}
-      <div className="flex flex-1 flex-col p-5">
-        {!photo && <h3 className="font-display text-2xl font-extrabold text-navy">{route.name}</h3>}
-        <p className="mt-2 text-base leading-7 text-muted-foreground">{route.text}</p>
-        {photo && (
-          <div className="sr-only">
-            <PhotoCredit photo={photo} />
-          </div>
-        )}
-        <Button asChild variant="outline" className="mt-4 self-start rounded-full">
-          <a href="#book">
-            Enquiry preview <ArrowRight className="h-4 w-4" />
-          </a>
-        </Button>
-      </div>
-    </article>
-  );
-}
-
 function FaqList({ faqs }: { faqs: Airport["faqs"] }) {
   return (
     <div className="divide-y divide-border rounded-[2rem] bg-card px-5 shadow-soft sm:px-8">
@@ -462,72 +228,128 @@ function FaqList({ faqs }: { faqs: Airport["faqs"] }) {
   );
 }
 
+function ExperiencePanel({
+  image,
+  title,
+  text,
+  alt,
+}: {
+  image: string;
+  title: string;
+  text: string;
+  alt: string;
+}) {
+  return (
+    <article className="relative isolate flex min-h-[440px] flex-col justify-end overflow-hidden rounded-[2rem] bg-navy p-6 text-navy-foreground sm:p-8">
+      <img
+        src={image}
+        alt={alt}
+        width={1200}
+        height={800}
+        loading="lazy"
+        decoding="async"
+        className="absolute inset-0 -z-20 h-full w-full object-cover"
+      />
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-gradient-to-t from-overlay via-overlay/65 to-overlay/10"
+      />
+      <p className="text-xs font-bold uppercase tracking-widest text-primary-bright">
+        Illustrative airport experience
+      </p>
+      <h3 className="mt-3 font-display text-3xl font-extrabold">{title}</h3>
+      <p className="mt-4 max-w-lg text-base leading-7 text-navy-foreground/90">{text}</p>
+    </article>
+  );
+}
+
+function FrankfurtJourney() {
+  const journey = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = journey.current;
+    if (
+      !el ||
+      typeof IntersectionObserver === "undefined" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          el.dataset["started"] = "true";
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <section ref={journey} id="journey" className={`${section} ${styles["journey"]} bg-background`}>
+      <div className={shell}>
+        <SectionHeading
+          center
+          eyebrow="Your itinerary, made clear"
+          title="Plan Your Frankfurt Airport Journey in Four Simple Steps"
+          description="Prepare your journey here. The planner is a demo preview, not a live booking or payment service."
+        />
+        <div className={styles["road"]} aria-hidden="true">
+          <span className={styles["roadProgress"]} />
+          <svg className={styles["vehicle"]} viewBox="0 0 80 36" fill="none">
+            <path d="M8 24v-8l11-3 10-10h27l13 12 7 3v10H8Z" fill="currentColor" />
+            <path d="m26 13 7-7h20l8 7H26Z" fill="var(--navy-foreground)" />
+            <circle cx="23" cy="28" r="6" fill="var(--overlay)" />
+            <circle cx="62" cy="28" r="6" fill="var(--overlay)" />
+          </svg>
+        </div>
+        <ol className="mt-8 grid gap-7 md:grid-cols-4">
+          {[
+            [
+              "Enter Your Pickup Location",
+              "Use your actual airport terminal, hotel or address, with the date and time of travel.",
+            ],
+            [
+              "Choose Your Destination",
+              "Enter the complete drop-off address, including the event entrance or hotel where relevant.",
+            ],
+            [
+              "Select Your Vehicle",
+              "Compare the illustrative categories below and note your preference separately; the form does not select a vehicle.",
+            ],
+            [
+              "Review Your Journey",
+              "Check your demo summary. Nothing is sent, reserved or charged, and availability is not confirmed.",
+            ],
+          ].map(([title, text], i) => (
+            <li
+              key={title}
+              className="border-l-2 border-primary/25 pl-5 md:border-t-2 md:border-l-0 md:pt-5 md:pl-0"
+            >
+              <span className={styles["stepNumber"]} style={{ animationDelay: `${i * 1.2}s` }}>
+                0{i + 1}
+              </span>
+              <h3 className="mt-4 font-display text-lg font-bold text-navy">{title}</h3>
+              <p className="mt-3 text-sm leading-7 text-muted-foreground">{text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
 export function FrankfurtAirportPage({ airport: a }: { airport: Airport }) {
   const [hall, rail] = galleryFor(a);
-  const terminalPhoto = hall ?? a.photo;
-  const railPhoto = rail ?? hall ?? a.photo;
-  const destinationPhotos = DESTINATION_PHOTOS[a.code] ?? {};
-  const terminalUrl = sourceUrl(a, "terminal 3");
-  const busUrl = a.comparison.find((row) => row.option === "Local bus 61")?.url ?? a.website;
-
-  const transportCards: TransportCardItem[] = [
-    {
-      title: "Private transfer",
-      label: "Pre-booked car",
-      text: "A direct journey to a specified address, arranged in advance with the destination and pickup agreed first.",
-      image: privateCar,
-      alt: "Black executive sedan ready for an airport transfer",
-      note: "Illustrative vehicle — not photographed at Frankfurt Airport",
-      href: "#book",
-      cta: "Open the enquiry preview",
-      icon: CarFront,
-    },
-    {
-      title: "Local airport taxi",
-      label: "Licensed taxi",
-      text: "Licensed taxis serve the terminals and long-distance station. Follow official rank signage.",
-      image: taxiIllustrationPhoto.src,
-      alt: taxiIllustrationPhoto.alt,
-      note: "Taxi rank at Munich Airport — illustrative only",
-      href: a.taxi.url,
-      cta: "Official taxi guidance",
-      icon: CarFront,
-      photo: taxiIllustrationPhoto,
-    },
-    {
-      title: "Train",
-      label: "Rail",
-      text: "S-Bahn and regional trains at Terminal 1, with a separate long-distance station for IC and ICE services.",
-      image: railPhoto.src,
-      alt: railPhoto.alt,
-      note: photoCaption(railPhoto) ?? "Frankfurt Airport rail station",
-      href: a.train.url,
-      cta: "Official rail guidance",
-      icon: TrainFront,
-      photo: railPhoto,
-    },
-    {
-      title: "Bus",
-      label: "Coach / bus",
-      text: "Local and regional buses serve selected destinations. Check the current stop, route and timetable.",
-      image: busIllustrationPhoto.src,
-      alt: busIllustrationPhoto.alt,
-      note: "Airliner coach used on the Darmstadt–Frankfurt Airport service — illustrative only",
-      href: busUrl,
-      cta: "Official bus guidance",
-      icon: BusFront,
-      photo: busIllustrationPhoto,
-    },
-  ];
-
+  const photos = DESTINATION_PHOTOS["FRA"] ?? {};
+  const faqs = frankfurtFaqs(a);
   return (
     <>
       <SiteHeader homepage={false} />
       <main id="main-content" tabIndex={-1}>
         <FrankfurtHero />
-
         <div className="relative z-30 -mt-20 pb-8 sm:-mt-24">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className={shell}>
             <section
               aria-label="Transfer enquiry preview"
               className="rounded-[2rem] border border-border/70 bg-gradient-to-br from-pale/90 to-card p-3 shadow-float backdrop-blur"
@@ -541,475 +363,545 @@ export function FrankfurtAirportPage({ airport: a }: { airport: Airport }) {
           </div>
         </div>
 
-        <div className="border-y border-border bg-card/80">
-          <nav
-            aria-label="On this page"
-            className="mx-auto flex max-w-6xl gap-7 overflow-x-auto px-4 py-4 text-sm font-semibold whitespace-nowrap text-primary sm:px-6"
-          >
-            {contents.map(([id, label]) => (
-              <a key={id} href={`#${id}`} className="transition-colors hover:text-navy">
-                {label}
-              </a>
-            ))}
-          </nav>
-        </div>
-
-        <section id="facts" className="border-b border-border bg-background py-10 md:py-14">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="flex flex-wrap items-end justify-between gap-6">
-              <SectionHeading
-                eyebrow="At a glance"
-                title="Frankfurt Airport transfers: the essentials at a glance."
-                description="Check your terminal, station and road options before you choose how to continue your journey."
-              />
-              <OfficialLink href={a.website}>Official airport website</OfficialLink>
-            </div>
-            <dl className="mt-7 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-              {[
-                { icon: Plane, label: "IATA code", value: a.code },
-                { icon: MapPin, label: "Serving", value: `${a.city}, ${a.country}` },
-                { icon: Navigation, label: "Location", value: a.location },
-                { icon: Building2, label: "Terminals", value: "Terminal 1 & Terminal 3" },
-                { icon: TrainFront, label: "Rail", value: a.train.station },
-                { icon: BusFront, label: "Connections", value: a.connections },
-              ].map(({ icon: Icon, label, value }) => (
-                <div
-                  key={label}
-                  className="flex min-w-0 items-start gap-3 rounded-2xl border border-border bg-card/75 p-4"
-                >
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-pale text-primary">
-                    <Icon className="h-4 w-4" aria-hidden />
-                  </span>
-                  <div className="min-w-0">
-                    <dt className="text-xs font-bold uppercase tracking-wide text-primary">
-                      {label}
-                    </dt>
-                    <dd className="mt-1 text-[15px] font-medium leading-6 text-navy">{value}</dd>
-                  </div>
-                </div>
-              ))}
-            </dl>
-            <p className="mt-4 flex gap-3 rounded-2xl bg-pale p-4 text-base leading-7 text-navy">
-              <Accessibility className="mt-1 h-5 w-5 shrink-0 text-primary" />
-              {a.accessibility}
-            </p>
-          </div>
-        </section>
-
-        <section id="terminals" className="py-10 md:py-14">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <SectionHeading
-              eyebrow="Terminals & arrivals"
-              title="Find your terminal, then choose your onward route."
-              description={a.terminals}
-            />
-            <EditorialRow
-              photo={terminalPhoto}
-              caption={photoCaption(terminalPhoto) ?? "Terminal 1 departures hall"}
-              icon={Building2}
-              eyebrow="After landing"
-              title="From the gate to ground transport"
-            >
-              <ol className="space-y-6">
-                {a.arrivals.map((step, index) => (
-                  <li key={step} className="flex gap-4 text-base leading-8 text-navy/85">
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-gradient-teal font-display text-sm font-bold text-primary-foreground">
-                      {index + 1}
-                    </span>
-                    <span>{step}</span>
-                  </li>
-                ))}
-              </ol>
-              <div className="mt-7 flex flex-wrap items-center gap-5">
-                <Button asChild className="rounded-full">
-                  <a href="#book">
-                    Plan this journey <ArrowRight className="h-4 w-4" />
-                  </a>
-                </Button>
-                <OfficialLink href={terminalUrl}>Terminal 3 guidance</OfficialLink>
-              </div>
-            </EditorialRow>
-          </div>
-        </section>
-
-        <section
-          id="pickup"
-          className="relative overflow-hidden bg-navy py-12 text-navy-foreground md:py-16"
-        >
-          <div
-            aria-hidden
-            className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-primary/20 blur-3xl"
-          />
-          <div
-            aria-hidden
-            className="absolute -bottom-40 left-1/4 h-96 w-96 rounded-full bg-primary-bright/10 blur-3xl"
-          />
-          <div className="relative mx-auto max-w-6xl px-4 sm:px-6">
-            <SectionHeading
-              light
-              eyebrow="Pickup & drop-off"
-              title="Where to meet your driver or taxi."
-              description="A public taxi rank and a prearranged private pickup are not the same meeting point. Agree the details before you land."
-            />
-            <div className="mt-8 grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
-              <div className="relative">
-                <figure className="group relative aspect-[4/5] overflow-hidden rounded-[1.75rem] shadow-float">
-                  <img
-                    src={heroAirport}
-                    alt="Black luxury sedan driving past a modern European airport terminal at sunset"
-                    width={900}
-                    height={1125}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-overlay/85 via-transparent to-transparent" />
-                  <figcaption className="absolute bottom-5 left-6 right-6 font-display text-lg font-bold text-navy-foreground sm:text-xl">
-                    Prearranged pickup — illustrative vehicle
-                  </figcaption>
-                </figure>
-              </div>
-              <div>
-                <div className="grid gap-10 sm:grid-cols-2">
-                  <PickupPanel icon={CarFront} title="At the official taxi rank">
-                    {a.taxi.paragraphs[0] ??
-                      "Follow airport taxi signage and ask staff if terminal arrangements are unclear."}
-                  </PickupPanel>
-                  <PickupPanel icon={Navigation} title="At a prearranged pickup">
-                    {a.arrivals[2] ??
-                      "Agree the exact terminal and meeting point with your provider in advance."}
-                  </PickupPanel>
-                </div>
-
-                <div className="mt-9 rounded-[1.75rem] border border-navy-foreground/15 bg-navy-foreground/5 p-6 sm:p-8">
-                  <p className="flex items-center gap-2 font-display text-xl font-bold text-navy-foreground">
-                    <Luggage className="h-5 w-5 text-primary-bright" />
-                    Drop-off details to agree first
-                  </p>
-                  <ul className="mt-5 grid gap-3 text-base leading-7 text-navy-foreground/85 sm:grid-cols-2">
-                    {[
-                      "Flight number",
-                      "Arrival terminal",
-                      "Landing date and time",
-                      "Final address",
-                      "Passenger count",
-                      "Luggage details",
-                    ].map((detail) => (
-                      <li key={detail} className="flex items-center gap-3">
-                        <Check className="h-4 w-4 shrink-0 text-primary-bright" />
-                        {detail}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <p className="mt-8 flex gap-3 text-sm leading-7 text-navy-foreground/70">
-                  <Info className="mt-1 h-4 w-4 shrink-0 text-primary-bright" />
-                  {previewNotice}
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="compare" className="bg-pale py-10 md:py-14">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <SectionHeading
-              eyebrow="Transport comparison"
-              title="Compare Frankfurt Airport transfer options."
-              description="Private transfers, licensed taxis, trains and buses each suit a different journey. Compare the full door-to-door trip, including the Terminal 3 connection."
-            />
-
-            <div className="mt-7 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-              {transportCards.map((item) => (
-                <TransportCard key={item.title} item={item} />
-              ))}
-            </div>
-
-            <div className="mt-8">
-              <h3 className="font-display text-2xl font-extrabold text-navy sm:text-3xl">
-                Private transfer vs taxi vs train vs bus
-              </h3>
-              <p className="mt-3 max-w-3xl text-base leading-7 text-navy/80">
-                Indicative times exclude baggage collection, waiting and walking unless stated.
-                Traffic, terminal and final destination change the total. Fare guidance was checked
-                on {a.checked}; reconfirm before travel.
-              </p>
-              <div className="mt-7">
-                <ComparisonTable airport={a} />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="trains" className="py-10 md:py-14">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <SectionHeading
-              eyebrow="Rail connections"
-              title={a.train.title}
-              description={a.train.station}
-            />
-            <EditorialRow
-              reverse
-              photo={railPhoto}
-              caption={photoCaption(railPhoto) ?? "Frankfurt Airport rail station"}
-              icon={TrainFront}
-              eyebrow="Rail guide"
-              title="Choose the station that matches the journey"
-            >
-              <ul className="space-y-3">
-                {a.train.paragraphs.map((paragraph) => (
-                  <li key={paragraph} className="flex gap-3 text-base leading-8 text-navy/85">
-                    <Check className="mt-2 h-4 w-4 shrink-0 text-primary" />
-                    {paragraph}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-5">
-                <OfficialLink href={a.train.url}>Official rail guidance</OfficialLink>
-              </div>
-            </EditorialRow>
-          </div>
-        </section>
-
-        <section id="taxis" className="border-y border-border bg-card py-10 md:py-14">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <SectionHeading
-              eyebrow="Road transport"
-              title="How licensed taxis work at Frankfurt Airport."
-              description="A taxi is direct to an address, but road time and fare depend on traffic and the destination."
-            />
-            <div className="mt-7 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
-              <div className="rounded-[1.75rem] bg-pale p-8 sm:p-10">
-                <ShieldCheck className="h-8 w-8 text-primary" />
-                <p className="mt-6 font-display text-2xl font-extrabold leading-snug text-navy sm:text-3xl">
-                  {a.cityGuide}
-                </p>
-                <div className="mt-8">
-                  <OfficialLink href={a.taxi.url}>Official taxi guidance</OfficialLink>
-                </div>
-              </div>
-              <ul className="space-y-6">
-                {a.taxi.paragraphs.map((paragraph) => (
-                  <li
-                    key={paragraph}
-                    className="flex gap-4 border-b border-border pb-6 text-base leading-8 text-navy/85 last:border-0"
-                  >
-                    <CarFront className="mt-1.5 h-5 w-5 shrink-0 text-primary" />
-                    {paragraph}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <section id="routes" className="py-10 md:py-14">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <SectionHeading
-              eyebrow="Popular destinations"
-              title="Where travellers go after landing at FRA."
-              description="Planning references only. Distances and driving times are not shown because they have not been verified from an official source; check your exact address before travel."
-            />
-            <div className="mt-7 grid gap-6 lg:grid-cols-12">
-              {a.routes.map((route, index) => (
-                <RouteCard
-                  key={route.name}
-                  route={route}
-                  photo={destinationPhotos[route.name]}
-                  photoLabel={destinationLabels[route.name]}
-                  wide={index === 0 || index === 3}
-                />
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="bg-navy py-12 text-navy-foreground md:py-16">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <SectionHeading
-              light
-              eyebrow="Choosing well"
-              title="Match the transfer to your journey."
-              description="These scenarios use the verified route information above without claiming that one choice is best for everyone."
-            />
-            <div className="mt-7 grid gap-x-12 gap-y-4 md:grid-cols-2">
-              {a.scenarios.map((scenario, index) => (
-                <DecisionRow
-                  key={scenario.title}
-                  index={index + 1}
-                  title={scenario.title}
-                  text={scenario.text}
-                />
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="gallery" className="py-10 md:py-14">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <SectionHeading
-              eyebrow="Frankfurt in focus"
-              title="See the airport, terminal and station."
-              description="Licensed photographs used in this guide, with attribution retained."
-            />
-            <div className="mt-7 grid gap-6 lg:grid-cols-12">
-              <div className="lg:col-span-7">
-                <PhotoFrame
-                  photo={a.photo}
-                  caption="Frankfurt Airport terminal exterior"
-                  ratio="aspect-[16/10]"
-                />
-              </div>
-              <div className="lg:col-span-5">
-                <PhotoFrame
-                  photo={terminalPhoto}
-                  caption="Terminal 1 departures hall"
-                  ratio="aspect-[4/3]"
-                />
-              </div>
-              <div className="lg:col-span-12">
-                <PhotoFrame
-                  photo={railPhoto}
-                  caption="Long-distance train station"
-                  ratio="aspect-[21/9]"
-                />
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="border-t border-border bg-pale py-10 md:py-14">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <SectionHeading
-              eyebrow="Before you travel"
-              title="Three checks that make the arrival smoother."
-            />
-            <ul className="mt-8 grid gap-8 md:grid-cols-3">
-              {a.tips.map((tip, index) => (
-                <li key={tip} className="border-t border-primary/40 pt-6">
-                  <span className="font-display text-3xl font-extrabold text-primary/50">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <p className="mt-3 text-base leading-8 text-navy">{tip}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        <section id="faq" className="py-10 md:py-14">
-          <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
+        <section id="services" className={`${section} bg-card`}>
+          <div className={`${shell} grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16`}>
             <div>
               <SectionHeading
-                eyebrow="Questions"
-                title="Frankfurt transfer questions, answered."
-                description="Clear answers grounded in the official references listed below."
+                eyebrow="Frankfurt, on your terms"
+                title="Private Airport Taxi Services in Frankfurt"
+                description="Plan a private journey between Frankfurt Airport and the address that matters to you: a hotel, city-centre destination, business meeting or onward stop."
               />
-              <Button asChild variant="outline" className="mt-8 rounded-full">
+              <p className="mt-5 text-base leading-7 text-muted-foreground">
+                For a prearranged transfer, the route, vehicle and meeting instructions should be
+                agreed before travel. Use this page to prepare those details, then obtain a
+                provider’s written confirmation; the current planner does not make a booking.
+              </p>
+              <ul className="mt-7 grid gap-x-6 gap-y-4 sm:grid-cols-2">
+                {[
+                  "Private airport pickups",
+                  "Airport departures",
+                  "Airport-to-hotel journeys",
+                  "Business and executive travel",
+                  "Family and group transportation",
+                  "Long-distance private journeys",
+                ].map((text) => (
+                  <li key={text} className="flex items-start gap-3 text-sm font-semibold text-navy">
+                    <Check aria-hidden className="h-5 w-5 shrink-0 text-primary" />
+                    {text}
+                  </li>
+                ))}
+              </ul>
+              <Button asChild className="mt-8 rounded-full">
                 <a href="#book">
-                  Open the enquiry preview <ArrowRight className="h-4 w-4" />
+                  Plan Your Journey <ArrowRight />
                 </a>
               </Button>
             </div>
-            <FaqList faqs={a.faqs} />
+            <div className="relative pb-10 pr-8">
+              <img
+                src={chauffeur}
+                alt="Illustrative chauffeur greeting passengers with luggage in an airport arrivals hall"
+                width={1200}
+                height={800}
+                loading="lazy"
+                className="aspect-[4/5] w-full rounded-[2rem] object-cover"
+              />
+              <div className="absolute right-0 bottom-0 max-w-[80%] rounded-2xl bg-navy p-6 text-navy-foreground shadow-float">
+                <CarFront className="h-7 w-7 text-primary-bright" aria-hidden />
+                <p className="mt-3 font-display text-xl font-bold">Your address. Your itinerary.</p>
+                <p className="mt-2 text-xs leading-5 text-navy-foreground/80">
+                  Illustrative welcome — not actual Frankfurt footage. Private availability must be
+                  confirmed.
+                </p>
+              </div>
+            </div>
           </div>
         </section>
 
-        <section className="border-t border-border bg-card py-10 md:py-14">
-          <div className="mx-auto max-w-4xl px-4 sm:px-6">
+        <section id="arrivals" className={`${section} bg-background`}>
+          <div className={shell}>
             <SectionHeading
-              eyebrow="Sources & verification"
-              title="Where this Frankfurt guide was checked."
-              description={`Official source material checked ${a.checked}. These are planning references, not live departures or availability. Recheck your travel date.`}
+              center
+              eyebrow="From terminal to destination"
+              title="Frankfurt Airport Arrivals & Departures"
+              description="Prepare the details on both sides of your flight, from collecting luggage to reaching the correct departure terminal."
             />
-            <ul className="mt-8 divide-y divide-border border-y border-border">
-              {a.sources.map((source) => (
-                <li
-                  key={source.url}
-                  className="grid gap-3 py-6 sm:grid-cols-[1fr_auto] sm:items-center"
-                >
-                  <div>
-                    <OfficialLink href={source.url}>{source.label}</OfficialLink>
-                    <p className="mt-2 text-base leading-7 text-navy/80">{source.scope}</p>
-                  </div>
-                  <Globe2 className="h-5 w-5 text-primary" aria-hidden />
-                </li>
-              ))}
-            </ul>
-            <p className="mt-8 text-sm leading-7 text-muted-foreground">
-              Terminal-specific private pickup points, private prices and airport-specific vehicle
-              availability are not verified by this website.
-            </p>
+            <div className="mt-10 grid gap-6 md:grid-cols-2">
+              <ExperiencePanel
+                image={chauffeur}
+                alt="Illustrative chauffeur welcoming arriving travellers with suitcases"
+                title="Airport Arrivals"
+                text="Check your arrival terminal, collect your bags and complete border formalities before proceeding to the agreed meeting point. Obtain your provider’s contact details and written instructions in advance."
+              />
+              <ExperiencePanel
+                image={departure}
+                alt="Illustrative premium black Mercedes vehicle approaching an airport terminal"
+                title="Airport Departures"
+                text="Give the provider your flight, departure terminal and luggage details. Plan backwards from your airline’s check-in requirements, allowing for road conditions and time inside the terminal; no fixed arrival guarantee is offered here."
+              />
+            </div>
           </div>
         </section>
 
-        <section className="relative overflow-hidden bg-gradient-teal py-14 text-primary-foreground md:py-20">
-          <div
-            aria-hidden
-            className="absolute -left-24 -top-24 h-80 w-80 rounded-full border border-primary-foreground/20"
-          />
-          <div
-            aria-hidden
-            className="absolute -bottom-32 right-0 h-96 w-96 rounded-full bg-primary-foreground/10 blur-2xl"
-          />
-          <div className="relative mx-auto max-w-4xl px-4 text-center sm:px-6">
-            <p className="flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-primary-foreground/85">
-              <CalendarDays className="h-4 w-4" />
-              Enquiry preview
+        <section id="pickup" className={`${section} bg-card`}>
+          <div className={shell}>
+            <SectionHeading
+              center
+              eyebrow="Agree the welcome in advance"
+              title="Choose Your Frankfurt Airport Pickup"
+              description="These are planning options, not confirmed Europe Airport Taxi services. The exact meeting location depends on your terminal and provider."
+            />
+            <div className="mt-10 grid gap-6 md:grid-cols-2">
+              <ExperiencePanel
+                image={pickup}
+                alt="Illustrative black sedan at a kerbside airport pickup bay"
+                title="Standard Airport Pickup"
+                text="Agree the terminal, permitted pickup area and how to contact the driver. Do not assume the public taxi rank is the meeting point for a prearranged private car. Confirm how you will manage your luggage."
+              />
+              <ExperiencePanel
+                image={chauffeur}
+                alt="Illustrative meet and greet with a chauffeur holding a blank name board"
+                title="Meet & Greet Service"
+                text="Ask whether an arrivals-hall welcome and luggage assistance can be arranged. Agree the identification method and meeting location in writing. This website does not currently confirm a chauffeur or a meet-and-greet service."
+              />
+            </div>
+            <div className="mt-6 grid gap-5 rounded-[1.75rem] bg-navy p-7 text-navy-foreground md:grid-cols-[0.7fr_1.3fr] sm:p-9">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-widest text-primary-bright">
+                  Planned feature
+                </p>
+                <h3 className="mt-3 font-display text-2xl font-bold">
+                  Flight Monitoring & Arrival Support
+                </h3>
+              </div>
+              <p className="text-base leading-7 text-navy-foreground/85">
+                Flight monitoring is not operational on this website. Confirm delay handling,
+                contact arrangements and any waiting charges with your provider. There is no
+                published waiting-time policy or automatic flight-linked pickup confirmation here.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="routes" className={`${section} bg-background`}>
+          <div className={shell}>
+            <SectionHeading
+              center
+              eyebrow="Beyond the arrivals hall"
+              title="Popular Destinations from Frankfurt Airport"
+              description="Plan by your full address and purpose of travel. These destination references do not confirm private coverage, fares or driving times."
+            />
+            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {FRANKFURT_DESTINATIONS.map((route, i) => {
+                const photo = route.photoKey ? photos[route.photoKey] : undefined;
+                return (
+                  <article
+                    key={route.name}
+                    className={cn(
+                      "overflow-hidden rounded-[1.75rem] border border-border",
+                      photo ? "bg-card" : "bg-navy text-navy-foreground",
+                    )}
+                  >
+                    {photo ? (
+                      <div className="relative aspect-[16/11] overflow-hidden">
+                        <img
+                          src={photo.src}
+                          alt={photo.alt}
+                          width={1200}
+                          height={825}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-cover"
+                        />
+                        <div
+                          aria-hidden
+                          className="absolute inset-0 bg-gradient-to-t from-overlay/90 to-transparent"
+                        />
+                        <h3 className="absolute bottom-5 left-6 right-6 font-display text-2xl font-bold text-navy-foreground">
+                          {route.name}
+                        </h3>
+                        <PhotoCredit photo={photo} />
+                      </div>
+                    ) : (
+                      <div className="flex min-h-40 flex-col justify-between p-6">
+                        <div className="flex items-center justify-between text-primary-bright">
+                          <MapPin aria-hidden className="h-7 w-7" />
+                          <span className="text-xs font-bold tracking-widest">FRA / 0{i + 1}</span>
+                        </div>
+                        <h3 className="mt-7 font-display text-2xl font-bold">{route.name}</h3>
+                      </div>
+                    )}
+                    <div className="p-6">
+                      <p
+                        className={cn(
+                          "text-sm leading-7",
+                          photo ? "text-muted-foreground" : "text-navy-foreground/80",
+                        )}
+                      >
+                        {route.text}
+                      </p>
+                      {route.url && (
+                        <div className="mt-4">
+                          <a
+                            href={route.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-sm font-semibold text-primary-bright underline underline-offset-4"
+                          >
+                            Official destination guidance
+                          </a>
+                        </div>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        <section id="fleet" className={`${section} bg-navy text-navy-foreground`}>
+          <div className={shell}>
+            <SectionHeading
+              center
+              light
+              eyebrow="Space for your journey"
+              title="Choose Your Frankfurt Airport Taxi"
+              description="Illustrative vehicle categories, not a live Frankfurt fleet. Confirm the actual vehicle, luggage space and any child-seat requirements before arranging transport."
+            />
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {FLEET_VEHICLES.map((vehicle, i) => (
+                <article
+                  key={vehicle.name}
+                  className="overflow-hidden rounded-[1.75rem] border border-navy-foreground/15 bg-navy-foreground/5 p-5"
+                >
+                  <img
+                    src={vehicle.img}
+                    alt={vehicle.alt}
+                    width={960}
+                    height={560}
+                    loading="lazy"
+                    decoding="async"
+                    className="aspect-[960/560] w-full object-contain"
+                  />
+                  <p className="text-xs font-bold uppercase tracking-widest text-primary-bright">
+                    {vehicle.name}
+                  </p>
+                  <h3 className="mt-3 font-display text-xl font-bold">
+                    {
+                      [
+                        "Mercedes-Benz E-Class or equivalent",
+                        "BMW 5 Series or equivalent",
+                        "Mercedes-Benz S-Class or equivalent",
+                        "Mercedes-Benz V-Class or equivalent",
+                        "Mercedes-Benz Sprinter or equivalent",
+                      ][i]
+                    }
+                  </h3>
+                  <div className="mt-5 space-y-3 text-sm text-navy-foreground/85">
+                    <p className="flex items-start gap-2">
+                      <Users aria-hidden className="h-4 w-4 shrink-0" />
+                      {vehicle.passengers}
+                    </p>
+                    <p className="flex items-start gap-2">
+                      <Luggage aria-hidden className="h-4 w-4 shrink-0" />
+                      {vehicle.luggage}
+                    </p>
+                  </div>
+                  <p className="mt-4 text-xs text-navy-foreground/65">
+                    Illustrative vehicle — availability unconfirmed
+                  </p>
+                  <Button
+                    asChild
+                    variant="outline"
+                    className="mt-5 rounded-full border-navy-foreground/30 bg-transparent text-navy-foreground hover:bg-navy-foreground/10 hover:text-navy-foreground"
+                  >
+                    <a href="#book">
+                      Plan Your Journey <ArrowRight />
+                    </a>
+                  </Button>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="benefits" className={`${section} bg-card`}>
+          <div className={shell}>
+            <SectionHeading
+              center
+              eyebrow="Designed around your itinerary"
+              title="Why Choose Us for Your Frankfurt Airport Journey?"
+              description="Use these priorities to plan a private journey that fits your party. Service details and availability still require confirmation from a provider."
+            />
+            <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                [
+                  "Private door-to-door transportation",
+                  "Plan a direct itinerary to your actual address rather than a station alone.",
+                ],
+                [
+                  "Comfortable vehicle selection",
+                  "Compare passenger and luggage needs with the illustrative vehicle categories.",
+                ],
+                [
+                  "Flexible pickup arrangements",
+                  "Discuss your terminal, meeting instructions and contact method before travel.",
+                ],
+                [
+                  "Business and executive travel",
+                  "Prepare precise office, event entrance and hotel details for your schedule.",
+                ],
+                [
+                  "Family and group transportation",
+                  "Record suitcases, child-seat requirements and the total number of travellers.",
+                ],
+                [
+                  "Airport-to-city and long-distance journeys",
+                  "Prepare a complete route to Frankfurt or an onward destination, then confirm coverage.",
+                ],
+              ].map(([title, text], i) => (
+                <article key={title} className="border-t border-border pt-6">
+                  <span className="font-display text-3xl font-extrabold text-primary/60">
+                    0{i + 1}
+                  </span>
+                  <h3 className="mt-4 font-display text-xl font-bold text-navy">{title}</h3>
+                  <p className="mt-3 text-sm leading-7 text-muted-foreground">{text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+        <FrankfurtJourney />
+
+        <section id="terminals" className={`${section} bg-card`}>
+          <div className={shell}>
+            <SectionHeading
+              center
+              eyebrow="Know your terminal"
+              title="Frankfurt Airport Pickup & Terminal Information"
+              description={a.terminals}
+            />
+            <div className="mt-10 grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
+              <PhotoFrame
+                photo={hall ?? a.photo}
+                caption="Frankfurt Airport — check your flight’s current terminal"
+                ratio="aspect-[4/3]"
+              />
+              <div>
+                <ol className="space-y-5">
+                  {a.arrivals.map((text, i) => (
+                    <li
+                      key={text}
+                      className="flex items-start gap-4 text-sm leading-7 text-muted-foreground"
+                    >
+                      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-pale font-bold text-primary">
+                        {i + 1}
+                      </span>
+                      {text}
+                    </li>
+                  ))}
+                </ol>
+                <p className="mt-5 text-sm leading-7 text-muted-foreground">{a.accessibility}</p>
+                <div className="mt-5">
+                  <OfficialLink href="https://www.frankfurt-airport.com/en/flights-and-transfer/terminal-3.html">
+                    Current Terminal 3 guidance
+                  </OfficialLink>
+                </div>
+              </div>
+            </div>
+            <details className="mt-6 rounded-2xl border border-border p-6">
+              <summary className="cursor-pointer font-display text-lg font-bold text-navy">
+                Before you travel: terminal and station checks
+              </summary>
+              <ul className="mt-4 space-y-3 text-sm leading-7 text-muted-foreground">
+                {a.tips.map((tip) => (
+                  <li key={tip}>{tip}</li>
+                ))}
+              </ul>
+              <p className="mt-4 text-sm leading-7 text-muted-foreground">
+                Terminal and rail guidance rechecked against the official airport website on 26
+                December 2026. Other guide references retain their original check date.
+              </p>
+            </details>
+          </div>
+        </section>
+
+        <section id="compare" className={`${section} bg-background`}>
+          <div className={shell}>
+            <SectionHeading
+              center
+              eyebrow="A balanced view"
+              title="Compare Frankfurt Airport Transportation"
+              description="A direct car, local taxi, train or bus may suit different itineraries. Compare the whole journey, including terminal access, luggage and the last leg to your address."
+            />
+            <div className="mt-10">
+              <ComparisonTable airport={a} />
+            </div>
+            <p className="mt-5 text-sm leading-7 text-muted-foreground">
+              Indicative road times exclude baggage collection and depend on traffic. Private fares
+              and vehicle availability are not confirmed. Recheck operator tickets and timetables
+              for your travel date.
             </p>
-            <h2 className="mt-5 font-display text-4xl font-extrabold leading-tight sm:text-5xl md:text-6xl">
-              Ready to plan your Frankfurt transfer?
+            <div className="mt-7 grid gap-5 md:grid-cols-2">
+              <details id="trains" className="rounded-2xl border border-border bg-card p-6">
+                <summary className="cursor-pointer font-display text-xl font-bold text-navy">
+                  Rail connections: two different stations
+                </summary>
+                <p className="mt-4 text-sm leading-7 text-muted-foreground">{a.train.station}</p>
+                {rail && (
+                  <div className="mt-5">
+                    <PhotoFrame photo={rail} ratio="aspect-[16/9]" />
+                  </div>
+                )}
+                <ul className="mt-4 space-y-3 text-sm leading-7 text-muted-foreground">
+                  {a.train.paragraphs.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
+                <div className="mt-4">
+                  <OfficialLink href={a.train.url}>Official rail guidance</OfficialLink>
+                </div>
+              </details>
+              <details id="taxis" className="rounded-2xl border border-border bg-card p-6">
+                <summary className="cursor-pointer font-display text-xl font-bold text-navy">
+                  Local taxis, buses and onward travel
+                </summary>
+                <p className="mt-4 text-sm leading-7 text-muted-foreground">{a.cityGuide}</p>
+                <ul className="mt-4 space-y-3 text-sm leading-7 text-muted-foreground">
+                  {a.taxi.paragraphs.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
+                <div className="mt-4">
+                  <OfficialLink href={a.taxi.url}>Official taxi guidance</OfficialLink>
+                </div>
+              </details>
+            </div>
+            <details className="mt-5 rounded-2xl border border-border bg-card p-6">
+              <summary className="cursor-pointer font-display text-xl font-bold text-navy">
+                Which option fits your trip?
+              </summary>
+              <div className="mt-5 grid gap-5 sm:grid-cols-2">
+                {a.scenarios.map((item) => (
+                  <div key={item.title}>
+                    <h3 className="font-bold text-navy">{item.title}</h3>
+                    <p className="mt-2 text-sm leading-7 text-muted-foreground">{item.text}</p>
+                  </div>
+                ))}
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section id="faq" className={`${section} bg-card`}>
+          <div className={shell}>
+            <SectionHeading
+              center
+              eyebrow="Clear answers before you travel"
+              title="Frequently Asked Questions About Frankfurt Airport Taxi Services"
+              description="Practical guidance on meeting points, vehicles and the limitations of the current booking preview."
+            />
+            <div className="mx-auto mt-10 max-w-4xl">
+              <FaqList faqs={faqs} />
+            </div>
+          </div>
+        </section>
+        <section className="border-t border-border bg-background py-10">
+          <div className={shell}>
+            <details className="rounded-2xl border border-border bg-card p-6">
+              <summary className="cursor-pointer font-display text-xl font-bold text-navy">
+                Official sources & verification
+              </summary>
+              <p className="mt-4 text-sm leading-7 text-muted-foreground">
+                Original airport guide checked {a.checked}. Terminal 3 and rail guidance rechecked
+                26 December 2026. Sources are planning references, not live departures or private
+                availability.
+              </p>
+              <ul className="mt-5 grid gap-5 sm:grid-cols-2">
+                {a.sources.map((source) => (
+                  <li key={source.url}>
+                    <OfficialLink href={source.url}>{source.label}</OfficialLink>
+                    <p className="mt-2 text-xs leading-6 text-muted-foreground">{source.scope}</p>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 text-sm leading-7 text-muted-foreground">
+                Private pickup locations, fares, vehicle availability and 24/7 operation require
+                confirmation before production launch. Photo licences remain on the footer-linked
+                Photo credits page.
+              </p>
+            </details>
+          </div>
+        </section>
+
+        <section className="relative isolate overflow-hidden bg-navy py-20 text-navy-foreground md:py-28">
+          <img
+            src={chauffeur}
+            alt="Illustrative chauffeur welcome in an airport arrivals hall"
+            width={1200}
+            height={800}
+            loading="lazy"
+            className="absolute inset-0 -z-20 h-full w-full object-cover object-[center_40%]"
+          />
+          <div
+            aria-hidden
+            className="absolute inset-0 -z-10 bg-gradient-to-r from-overlay/95 via-overlay/80 to-overlay/65"
+          />
+          <div className={`${shell} text-center`}>
+            <p className="text-xs font-bold uppercase tracking-widest text-primary-bright">
+              Make your next arrival simpler
+            </p>
+            <h2 className="mt-5 font-display text-4xl font-extrabold sm:text-5xl">
+              Your Frankfurt Journey Starts Here
             </h2>
-            <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-primary-foreground/90">
-              Summarise your journey in the booking form above. Nothing is sent, reserved or
-              charged.
+            <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-navy-foreground/90">
+              Plan your private airport journey, choose a suitable vehicle and discover comfortable
+              travel between Frankfurt Airport and your destination.
             </p>
-            <Button
-              asChild
-              size="lg"
-              className="mt-9 rounded-full bg-card px-8 text-primary shadow-float hover:bg-card/90"
-            >
+            <Button asChild size="lg" className="mt-8 rounded-full">
               <a href="#book">
-                Open the booking form <ArrowRight className="h-4 w-4" />
+                Plan Your Journey <ArrowRight />
               </a>
             </Button>
+            <p className="mt-5 text-xs leading-6 text-navy-foreground/75">
+              Illustrative photograph. Journey preview only — no booking or payment.
+            </p>
           </div>
         </section>
 
-        <section className="bg-pale py-10 md:py-14">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <section className="bg-card py-12">
+          <div className={shell}>
             <SectionHeading
+              center
               eyebrow="Keep exploring"
-              title="More European airport guides."
-              description="Each guide is researched separately, with its own official sources and verified facts."
+              title="More European Airport Guides"
+              description="Explore the existing guides, each with its own airport-specific information and official sources."
             />
-            <div className="mt-8 divide-y divide-border rounded-[1.75rem] bg-card px-6 shadow-soft sm:px-8">
-              {AIRPORTS.filter((airport) => airport.slug !== a.slug)
-                .slice(0, 3)
-                .map((airport) => (
-                  <Link
-                    key={airport.code}
-                    to="/airports/$slug/"
-                    params={{ slug: airport.slug }}
-                    className="group flex items-center justify-between gap-6 py-6"
-                  >
-                    <span>
-                      <span className="block text-xs font-bold uppercase tracking-wide text-primary">
-                        {airport.code} · {airport.country}
-                      </span>
-                      <span className="mt-2 block font-display text-xl font-bold text-navy transition-colors group-hover:text-primary sm:text-2xl">
-                        {airport.shortName} Airport transfers
-                      </span>
+            <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {AIRPORTS.filter((airport) => airport.slug !== a.slug).map((airport) => (
+                <Link
+                  key={airport.code}
+                  to="/airports/$slug/"
+                  params={{ slug: airport.slug }}
+                  className="flex items-center justify-between gap-4 rounded-2xl border border-border p-5 text-navy hover:border-primary"
+                >
+                  <span>
+                    <span className="block text-xs font-bold text-primary">
+                      {airport.code} · {airport.country}
                     </span>
-                    <ArrowUpRight className="h-6 w-6 shrink-0 text-primary transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
-                  </Link>
-                ))}
+                    <span className="mt-2 block font-display font-bold">
+                      {airport.shortName} Airport transfers
+                    </span>
+                  </span>
+                  <ArrowUpRight aria-hidden className="h-5 w-5 shrink-0 text-primary" />
+                </Link>
+              ))}
             </div>
-            <div className="mt-8">
+            <div className="mt-7 text-center">
               <Button asChild variant="outline" className="rounded-full">
                 <Link to="/airports/">
-                  All airport guides <ArrowRight className="h-4 w-4" />
+                  All airport guides <ArrowRight />
                 </Link>
               </Button>
             </div>

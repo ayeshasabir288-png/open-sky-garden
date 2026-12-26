@@ -106,3 +106,8 @@
 - [x] Refine directory-only imagery, editorial layouts, pickup panels, routes, FAQ and photographic closing CTA; preserve hero playback, metadata, fleet and filters.
 - [x] Add a lightweight, reduced-motion-aware four-step vehicle journey; static stacked steps on phones.
 - [x] Verify desktop, tablet and mobile, all 35 tests, lint (zero errors, ten existing warnings), guide links, matching FAQs and production build. Staging still noindex/nofollow; no publishing or deployment. Hostinger Node output remains unverified because this sandbox produces Cloudflare output. Frankfurt and London route cards retain accurate departure-airport photos where no approved city photograph is available.
+
+## Complete Frankfurt service page redesign
+- [x] Rework Frankfurt-only service, arrivals, pickup, destination, fleet, benefits and journey layouts; preserve approved hero and booking.
+- [x] Retain compact official terminal and balanced transport information; update Frankfurt metadata and matching FAQs.
+- [x] Verify desktop, tablet, mobile, links, images, booking, accessibility, tests and production build; report screenshots and limitations without deployment.

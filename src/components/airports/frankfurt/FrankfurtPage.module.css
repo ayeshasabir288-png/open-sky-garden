@@ -1,0 +1,97 @@
+.road {
+  position: relative;
+  height: 48px;
+  margin-top: 40px;
+  margin-inline: 12.5%;
+  border-bottom: 2px dashed color-mix(in oklab, var(--navy) 25%, transparent);
+}
+.roadProgress {
+  position: absolute;
+  bottom: -2px;
+  width: 100%;
+  height: 2px;
+  background: var(--primary);
+  transform-origin: left;
+}
+.vehicle {
+  position: absolute;
+  width: 64px;
+  height: 32px;
+  bottom: 0;
+  left: calc(100% - 32px);
+  color: var(--navy);
+}
+.stepNumber {
+  display: inline-grid;
+  place-items: center;
+  height: 48px;
+  width: 48px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 18px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .journey[data-started="true"] .vehicle {
+    animation: directory-drive 3.6s ease-in-out both;
+  }
+  .journey[data-started="true"] .roadProgress {
+    animation: directory-progress 3.6s ease-in-out both;
+  }
+  .journey[data-started="true"] .stepNumber {
+    animation: directory-activate 0.3s ease-out both;
+  }
+}
+@keyframes directory-drive {
+  0%,
+  10% {
+    left: -32px;
+  }
+  30%,
+  40% {
+    left: calc(100% / 3 - 32px);
+  }
+  60%,
+  70% {
+    left: calc(100% * 2 / 3 - 32px);
+  }
+  95%,
+  100% {
+    left: calc(100% - 32px);
+  }
+}
+@keyframes directory-progress {
+  0%,
+  10% {
+    transform: scaleX(0);
+  }
+  30%,
+  40% {
+    transform: scaleX(0.3333);
+  }
+  60%,
+  70% {
+    transform: scaleX(0.6667);
+  }
+  95%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+@keyframes directory-activate {
+  from {
+    background: var(--muted);
+    color: var(--navy);
+  }
+  to {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+}
+@media (max-width: 767px) {
+  .road {
+    display: none;
+  }
+}

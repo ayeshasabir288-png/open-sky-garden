@@ -1,4 +1,5 @@
 import type { Airport } from "./types";
+import { FRANKFURT_TITLE, FRANKFURT_DESCRIPTION, frankfurtFaqs } from "./frankfurtLanding";
 const SITE = "https://europeairporttaxi.com";
 export function notFoundHead() {
   const title = "Airport guide not found | Europe Airport Taxi";
@@ -19,12 +20,17 @@ export function notFoundHead() {
 
 export function airportHead(airport?: Airport) {
   const path = airport ? `/airports/${airport.slug}/` : "/airports/";
-  const title = airport
-    ? `${airport.shortName} Airport Transfers (${airport.code}) | Europe Airport Taxi`
-    : "European Airports & Transfer Guides | Europe Airport Taxi";
-  const description = airport
-    ? airport.description
-    : "Explore six European airport guides. Compare official rail, taxi and bus options, find terminal information and preview a transfer enquiry.";
+  const isFrankfurt = airport?.slug === "frankfurt-airport-transfer";
+  const title = isFrankfurt
+    ? FRANKFURT_TITLE
+    : airport
+      ? `${airport.shortName} Airport Transfers (${airport.code}) | Europe Airport Taxi`
+      : "European Airports & Transfer Guides | Europe Airport Taxi";
+  const description = isFrankfurt
+    ? FRANKFURT_DESCRIPTION
+    : airport
+      ? airport.description
+      : "Explore six European airport guides. Compare official rail, taxi and bus options, find terminal information and preview a transfer enquiry.";
   return {
     meta: [
       { title },
@@ -34,6 +40,13 @@ export function airportHead(airport?: Airport) {
       { property: "og:url", content: SITE + path },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      ...(isFrankfurt
+        ? [
+            { name: "twitter:title", content: title },
+            { name: "twitter:description", content: description },
+            { name: "robots", content: "noindex, nofollow" },
+          ]
+        : []),
     ],
     links: [{ rel: "canonical", href: SITE + path }],
     scripts: [
@@ -43,6 +56,18 @@ export function airportHead(airport?: Airport) {
           "@context": "https://schema.org",
           "@graph": [
             { "@type": "WebPage", name: title, description, url: SITE + path },
+            ...(isFrankfurt && airport
+              ? [
+                  {
+                    "@type": "FAQPage",
+                    mainEntity: frankfurtFaqs(airport).map((faq) => ({
+                      "@type": "Question",
+                      name: faq.q,
+                      acceptedAnswer: { "@type": "Answer", text: faq.a },
+                    })),
+                  },
+                ]
+              : []),
             {
               "@type": "BreadcrumbList",
               itemListElement: [
