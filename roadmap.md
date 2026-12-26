@@ -111,3 +111,9 @@
 - [x] Rework Frankfurt-only service, arrivals, pickup, destination, fleet, benefits and journey layouts; preserve approved hero and booking.
 - [x] Retain compact official terminal and balanced transport information; update Frankfurt metadata and matching FAQs.
 - [x] Verify desktop, tablet, mobile, links, images, booking, accessibility, tests and production build; report screenshots and limitations without deployment.
+
+## Final Frankfurt visual refinements
+- [x] Reuse suitable destination photos and skyline CTA; standardise destination card proportions and link alignment.
+- [x] Replace benefit numbers with Lucide icons; improve comparison readability and centre non-editorial introductions.
+- [x] Verify Frankfurt-only changes at 1280/768/390 pixels, image loading, equal card heights, icons, comparison layouts, links, metadata/FAQs, preserved booking, reduced motion and no-JS; 38 tests and latest build checks pass.
+- [ ] Frankfurt Messe and Heidelberg photographs await suitable approved images from the owner; no media generation.

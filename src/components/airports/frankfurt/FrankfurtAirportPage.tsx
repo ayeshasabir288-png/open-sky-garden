@@ -8,6 +8,7 @@ import {
   Check,
   ChevronDown,
   Globe2,
+  Route,
   Info,
   Luggage,
   MapPin,
@@ -40,7 +41,7 @@ function SectionHeading({
   title,
   description,
   light = false,
-  center = false,
+  center = true,
 }: {
   eyebrow: string;
   title: string;
@@ -134,12 +135,20 @@ const comparisonColumns: { key: Exclude<keyof Transport, "url">; label: string; 
 function ComparisonTable({ airport }: { airport: Airport }) {
   return (
     <>
-      <div className="hidden overflow-hidden rounded-[1.75rem] border border-border bg-card shadow-soft lg:block">
+      <div className="hidden overflow-hidden rounded-[1.75rem] border border-border bg-card shadow-soft xl:block">
         <table className="w-full table-fixed border-collapse text-left">
+          <colgroup>
+            {comparisonColumns.map((column) => (
+              <col key={column.key} className={column.width} />
+            ))}
+          </colgroup>
           <caption className="sr-only">Transport options from {airport.name}</caption>
-          <thead className="bg-pale">
+          <thead className="bg-navy">
             <tr>
-              <th scope="col" className="p-4 text-sm font-bold uppercase tracking-wide text-navy">
+              <th
+                scope="col"
+                className="px-4 py-5 text-sm font-semibold leading-6 text-navy-foreground"
+              >
                 Transport option
               </th>
               {comparisonColumns.slice(1).map((column) => (
@@ -147,7 +156,7 @@ function ComparisonTable({ airport }: { airport: Airport }) {
                   key={column.key}
                   scope="col"
                   className={cn(
-                    "p-4 text-sm font-bold uppercase tracking-wide text-navy",
+                    "border-l border-navy-foreground/15 px-4 py-5 text-sm font-semibold leading-6 text-navy-foreground",
                     column.width,
                   )}
                 >
@@ -161,12 +170,15 @@ function ComparisonTable({ airport }: { airport: Airport }) {
               <tr key={row.option} className="border-t border-border even:bg-background/70">
                 <th
                   scope="row"
-                  className="p-4 align-top font-display text-base font-bold text-navy"
+                  className="px-4 py-6 align-top font-display text-base font-bold leading-6 text-navy"
                 >
                   {row.option}
                 </th>
                 {comparisonColumns.slice(1).map((column) => (
-                  <td key={column.key} className="p-4 align-top text-[15px] leading-7 text-navy/80">
+                  <td
+                    key={column.key}
+                    className="border-l border-border/60 px-4 py-6 align-top text-sm leading-6 text-navy/85 [overflow-wrap:anywhere]"
+                  >
                     {row[column.key]}
                     {column.key === "fare" && (
                       <div className="mt-3">
@@ -183,20 +195,20 @@ function ComparisonTable({ airport }: { airport: Airport }) {
         </table>
       </div>
 
-      <div className="grid gap-5 lg:hidden">
+      <div className="grid gap-5 md:grid-cols-2 xl:hidden">
         {airport.comparison.map((row) => (
           <article
             key={row.option}
-            className="rounded-[1.5rem] border border-border bg-card p-5 shadow-sm"
+            className="overflow-hidden rounded-[1.5rem] border border-border bg-card p-5 shadow-sm sm:p-6"
           >
             <h3 className="font-display text-xl font-extrabold text-navy">{row.option}</h3>
-            <dl className="mt-5 grid gap-4 sm:grid-cols-2">
-              {comparisonColumns.map((column) => (
-                <div key={column.key}>
-                  <dt className="text-sm font-bold uppercase tracking-wide text-primary">
+            <dl className="mt-5 grid gap-x-5 gap-y-4 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
+              {comparisonColumns.slice(1).map((column) => (
+                <div key={column.key} className="min-w-0 border-t border-border/70 pt-3">
+                  <dt className="text-xs font-bold uppercase tracking-wide text-primary">
                     {column.label}
                   </dt>
-                  <dd className="mt-1 text-base leading-7 text-navy/80">{row[column.key]}</dd>
+                  <dd className="mt-2 text-sm leading-6 text-navy/85">{row[column.key]}</dd>
                 </div>
               ))}
             </dl>
@@ -342,6 +354,8 @@ function FrankfurtJourney() {
 export function FrankfurtAirportPage({ airport: a }: { airport: Airport }) {
   const [hall, rail] = galleryFor(a);
   const photos = DESTINATION_PHOTOS["FRA"] ?? {};
+  const skyline = photos["Frankfurt city centre"];
+  const benefitIcons = [MapPin, CarFront, Plane, Building2, Users, Route];
   const faqs = frankfurtFaqs(a);
   return (
     <>
@@ -367,6 +381,7 @@ export function FrankfurtAirportPage({ airport: a }: { airport: Airport }) {
           <div className={`${shell} grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16`}>
             <div>
               <SectionHeading
+                center={false}
                 eyebrow="Frankfurt, on your terms"
                 title="Private Airport Taxi Services in Frankfurt"
                 description="Plan a private journey between Frankfurt Airport and the address that matters to you: a hotel, city-centre destination, business meeting or onward stop."
@@ -491,22 +506,31 @@ export function FrankfurtAirportPage({ airport: a }: { airport: Airport }) {
               title="Popular Destinations from Frankfurt Airport"
               description="Plan by your full address and purpose of travel. These destination references do not confirm private coverage, fares or driving times."
             />
-            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-10 grid auto-rows-fr gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {FRANKFURT_DESTINATIONS.map((route, i) => {
-                const photo = route.photoKey ? photos[route.photoKey] : undefined;
+                const photo =
+                  route.name === "Frankfurt Financial District"
+                    ? skyline
+                    : route.photoKey
+                      ? photos[route.photoKey]
+                      : undefined;
                 return (
                   <article
                     key={route.name}
                     className={cn(
-                      "overflow-hidden rounded-[1.75rem] border border-border",
+                      "flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-border",
                       photo ? "bg-card" : "bg-navy text-navy-foreground",
                     )}
                   >
                     {photo ? (
-                      <div className="relative aspect-[16/11] overflow-hidden">
+                      <div className="relative aspect-[16/11] shrink-0 overflow-hidden">
                         <img
                           src={photo.src}
-                          alt={photo.alt}
+                          alt={
+                            route.name === "Frankfurt Financial District"
+                              ? "Frankfurt financial district skyline viewed across the river Main"
+                              : photo.alt
+                          }
                           width={1200}
                           height={825}
                           loading="lazy"
@@ -523,15 +547,17 @@ export function FrankfurtAirportPage({ airport: a }: { airport: Airport }) {
                         <PhotoCredit photo={photo} />
                       </div>
                     ) : (
-                      <div className="flex min-h-40 flex-col justify-between p-6">
+                      <div className="relative flex aspect-[16/11] shrink-0 flex-col justify-between bg-navy p-6">
                         <div className="flex items-center justify-between text-primary-bright">
                           <MapPin aria-hidden className="h-7 w-7" />
                           <span className="text-xs font-bold tracking-widest">FRA / 0{i + 1}</span>
                         </div>
-                        <h3 className="mt-7 font-display text-2xl font-bold">{route.name}</h3>
+                        <h3 className="absolute bottom-5 left-6 right-6 font-display text-2xl font-bold">
+                          {route.name}
+                        </h3>
                       </div>
                     )}
-                    <div className="p-6">
+                    <div className="flex flex-1 flex-col p-6">
                       <p
                         className={cn(
                           "text-sm leading-7",
@@ -540,18 +566,21 @@ export function FrankfurtAirportPage({ airport: a }: { airport: Airport }) {
                       >
                         {route.text}
                       </p>
-                      {route.url && (
-                        <div className="mt-4">
+                      <div className="mt-auto min-h-14 pt-4">
+                        {route.url && (
                           <a
                             href={route.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-sm font-semibold text-primary-bright underline underline-offset-4"
+                            className={cn(
+                              "inline-flex min-h-10 items-center text-sm font-semibold underline underline-offset-4",
+                              photo ? "text-primary" : "text-primary-bright",
+                            )}
                           >
                             Official destination guidance
                           </a>
-                        </div>
-                      )}
+                        )}
+                      </div>
                     </div>
                   </article>
                 );
@@ -660,15 +689,18 @@ export function FrankfurtAirportPage({ airport: a }: { airport: Airport }) {
                   "Airport-to-city and long-distance journeys",
                   "Prepare a complete route to Frankfurt or an onward destination, then confirm coverage.",
                 ],
-              ].map(([title, text], i) => (
-                <article key={title} className="border-t border-border pt-6">
-                  <span className="font-display text-3xl font-extrabold text-primary/60">
-                    0{i + 1}
-                  </span>
-                  <h3 className="mt-4 font-display text-xl font-bold text-navy">{title}</h3>
-                  <p className="mt-3 text-sm leading-7 text-muted-foreground">{text}</p>
-                </article>
-              ))}
+              ].map(([title, text], i) => {
+                const Icon = benefitIcons[i] ?? MapPin;
+                return (
+                  <article key={title} className="border-t border-border pt-6">
+                    <span className="grid h-12 w-12 place-items-center rounded-2xl bg-pale text-primary">
+                      <Icon aria-hidden="true" className="h-6 w-6" strokeWidth={1.75} />
+                    </span>
+                    <h3 className="mt-4 font-display text-xl font-bold text-navy">{title}</h3>
+                    <p className="mt-3 text-sm leading-7 text-muted-foreground">{text}</p>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -738,7 +770,7 @@ export function FrankfurtAirportPage({ airport: a }: { airport: Airport }) {
             <div className="mt-10">
               <ComparisonTable airport={a} />
             </div>
-            <p className="mt-5 text-sm leading-7 text-muted-foreground">
+            <p className="mx-auto mt-5 max-w-3xl text-center text-sm leading-7 text-muted-foreground">
               Indicative road times exclude baggage collection and depend on traffic. Private fares
               and vehicle availability are not confirmed. Recheck operator tickets and timetables
               for your travel date.
@@ -837,8 +869,8 @@ export function FrankfurtAirportPage({ airport: a }: { airport: Airport }) {
 
         <section className="relative isolate overflow-hidden bg-navy py-20 text-navy-foreground md:py-28">
           <img
-            src={chauffeur}
-            alt="Illustrative chauffeur welcome in an airport arrivals hall"
+            src={skyline?.src ?? a.photo.src}
+            alt={skyline?.alt ?? a.photo.alt}
             width={1200}
             height={800}
             loading="lazy"
@@ -846,8 +878,9 @@ export function FrankfurtAirportPage({ airport: a }: { airport: Airport }) {
           />
           <div
             aria-hidden
-            className="absolute inset-0 -z-10 bg-gradient-to-r from-overlay/95 via-overlay/80 to-overlay/65"
+            className="absolute inset-0 -z-10 bg-gradient-to-r from-navy/95 via-navy/80 to-navy/70"
           />
+          <PhotoCredit photo={skyline ?? a.photo} />
           <div className={`${shell} text-center`}>
             <p className="text-xs font-bold uppercase tracking-widest text-primary-bright">
               Make your next arrival simpler
@@ -865,7 +898,7 @@ export function FrankfurtAirportPage({ airport: a }: { airport: Airport }) {
               </a>
             </Button>
             <p className="mt-5 text-xs leading-6 text-navy-foreground/75">
-              Illustrative photograph. Journey preview only — no booking or payment.
+              Journey preview only — no booking or payment.
             </p>
           </div>
         </section>
