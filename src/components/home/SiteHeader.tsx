@@ -149,12 +149,12 @@ export function SiteHeader({ homepage = true }: { homepage?: boolean }) {
           </ul>
         </nav>
         <div className="flex items-center gap-2">
-          <a
-            href={homepage ? "#book" : "/#book"}
+          <Link
+            to="/book-now/"
             className="hidden rounded-full bg-gradient-teal px-5 py-2 text-sm font-semibold text-primary-foreground shadow-soft transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:inline-flex"
           >
             Book Now
-          </a>
+          </Link>
           <button
             ref={toggleRef}
             type="button"
@@ -231,13 +231,13 @@ export function SiteHeader({ homepage = true }: { homepage?: boolean }) {
             </li>
           ))}
         </ul>
-        <a
-          href={homepage ? "#book" : "/#book"}
+        <Link
+          to="/book-now/"
           onClick={() => setOpen(false)}
           className="mt-2 block rounded-2xl bg-gradient-teal px-4 py-3.5 text-center font-semibold text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           Book Now
-        </a>
+        </Link>
       </nav>
     </header>
   );

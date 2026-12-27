@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as BookNowRouteImport } from './routes/book-now'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FleetRouteImport } from './routes/fleet'
 import { Route as PhotoCreditsRouteImport } from './routes/photo-credits'
@@ -28,6 +29,11 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BookNowRoute = BookNowRouteImport.update({
+  id: '/book-now',
+  path: '/book-now',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -75,6 +81,7 @@ const ServicesCityToCityTransfersRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/book-now': typeof BookNowRoute
   '/contact': typeof ContactRoute
   '/fleet': typeof FleetRoute
   '/photo-credits': typeof PhotoCreditsRoute
@@ -87,6 +94,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/book-now': typeof BookNowRoute
   '/contact': typeof ContactRoute
   '/fleet': typeof FleetRoute
   '/photo-credits': typeof PhotoCreditsRoute
@@ -100,6 +108,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/book-now': typeof BookNowRoute
   '/contact': typeof ContactRoute
   '/fleet': typeof FleetRoute
   '/photo-credits': typeof PhotoCreditsRoute
@@ -114,6 +123,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/book-now'
     | '/contact'
     | '/fleet'
     | '/photo-credits'
@@ -126,6 +136,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/book-now'
     | '/contact'
     | '/fleet'
     | '/photo-credits'
@@ -138,6 +149,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/about'
+    | '/book-now'
     | '/contact'
     | '/fleet'
     | '/photo-credits'
@@ -151,6 +163,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  BookNowRoute: typeof BookNowRoute
   ContactRoute: typeof ContactRoute
   FleetRoute: typeof FleetRoute
   PhotoCreditsRoute: typeof PhotoCreditsRoute
@@ -175,6 +188,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/book-now': {
+      id: '/book-now'
+      path: '/book-now'
+      fullPath: '/book-now'
+      preLoaderRoute: typeof BookNowRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -239,6 +259,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  BookNowRoute: BookNowRoute,
   ContactRoute: ContactRoute,
   FleetRoute: FleetRoute,
   PhotoCreditsRoute: PhotoCreditsRoute,

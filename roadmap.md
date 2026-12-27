@@ -163,3 +163,10 @@
 - [x] Update necessary desktop/mobile/footer links and Contact metadata; preserve staging sitemap.
 - [x] Verify essential responsive, navigation, image, metadata and production-build checks.
 - Contact checks passed at 390/768/1280px: four sections, five keyboard-accessible FAQs, no form, image loading, links, desktop/mobile/footer navigation, canonical, ContactPage/Organization/Breadcrumb schema and staging noindex/nofollow. All 51 tests pass; scoped lint has zero errors and two existing warnings; production build passes. Sitemap remains unchanged without unpublished URLs. No generated media or manual deployment. Hostinger Node output remains unavailable in the Cloudflare sandbox build.
+
+## Dedicated Book Now — approved reduced scope
+- [x] Create compact introduction, unchanged planner and supporting guidance with metadata.
+- [x] Update only desktop and mobile global Book Now links.
+- [x] Verify responsive layouts, navigation, validation, demo summary, tests and production build; no deployment.
+
+- Book Now checks passed at 390/768/1280px: empty-field validation, return switch by keyboard, journey demo summary, global desktop/mobile links, supporting links, canonical, WebPage/BreadcrumbList schema, noindex/nofollow and no overflow. All 51 tests and production build pass; scoped lint reports zero errors and one existing warning. Planner unchanged. No media, personal-detail collection or deployment. Hostinger Node output remains unverified; current build emits Cloudflare dist.
