@@ -2,8 +2,8 @@ export const amsterdamTitle = "Amsterdam Airport Taxi | Private Schiphol Transfe
 export const amsterdamDescription =
   "Arrange your Amsterdam Airport taxi from Schiphol (AMS) to hotels, city centre and beyond. Enjoy comfortable private transfers and premium vehicles.";
 export const amsterdamImageAlt =
-  "Illustration of travellers with suitcases meeting a chauffeur outside an airport terminal";
-export const amsterdamHero = "/images/amsterdam-ams/arrival-1920.webp";
+  "Illustration of a chauffeur beside a black Mercedes S-Class outside a glass airport terminal at dusk";
+export const amsterdamHero = "/images/amsterdam-ams/executive-1920.webp";
 
 export function amsterdamGraph(site: string, url: string, airportWebsite: string) {
   const home = site + "/";

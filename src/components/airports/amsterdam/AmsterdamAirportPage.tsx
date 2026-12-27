@@ -129,7 +129,7 @@ export function AmsterdamAirportPage({ airport }: { airport: Airport }) {
             width={1920}
             height={800}
             src={amsterdamHero}
-            srcSet={img("arrival-960") + " 960w, " + amsterdamHero + " 1920w"}
+            srcSet={img("executive-960") + " 960w, " + amsterdamHero + " 1920w"}
             sizes="(max-width: 767px) 150vw, 100vw"
             fetchPriority="high"
             alt={amsterdamImageAlt}
@@ -160,10 +160,11 @@ export function AmsterdamAirportPage({ airport }: { airport: Airport }) {
         <div className={s["shell"]}>
           <Reveal className={s["split"] ?? ""}>
             <img
-              src={img("museum")}
-              width={500}
-              height={375}
-              alt="Visitors outside the Rijksmuseum in Amsterdam"
+              src={img("hotel")}
+              width={1040}
+              height={1040}
+              style={{ objectPosition: "22% 25%" }}
+              alt="Illustration of a chauffeur opening a black Mercedes rear door for a guest outside an Amsterdam hotel"
               loading="lazy"
             />
             <div>
@@ -204,21 +205,21 @@ export function AmsterdamAirportPage({ airport }: { airport: Airport }) {
                 [
                   PlaneLanding,
                   "Airport Arrivals",
-                  img("plaza"),
-                  "Travellers inside Schiphol Plaza",
+                  img("welcome"),
+                  "Illustration of a chauffeur greeting two travellers with luggage inside an airport arrivals hall",
                   "After baggage reclaim and customs, check your arrival hall before heading into Schiphol Plaza. Confirm the meeting point, luggage space and driver contact details before you fly.",
                 ],
                 [
                   PlaneTakeoff,
                   "Airport Departures",
-                  airport.photo.src,
-                  airport.photo.alt,
+                  img("departure"),
+                  "Illustration of a chauffeur unloading a suitcase from a Mercedes outside an airport departures entrance",
                   "For a hotel, home or office pickup, confirm the departure hall and work back from your airline’s check-in and bag drop deadlines. Leave time for traffic on the way to Schiphol.",
                 ],
               ] as const
             ).map(([Icon, title, src, alt, text]) => (
               <article key={title}>
-                <img loading="lazy" src={src} alt={alt} />
+                <img loading="lazy" src={src} width={1080} height={810} alt={alt} />
                 <div>
                   <Icon size={28} aria-hidden />
                   <h2>{title}</h2>

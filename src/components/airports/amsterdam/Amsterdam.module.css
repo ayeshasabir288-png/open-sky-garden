@@ -20,13 +20,16 @@
 @media (min-width: 1024px) {
   .arrival.arrival img {
     width: 77%;
-    object-position: 26% center;
+    object-position: 76% center;
   }
   .arrival.arrival::after {
     background: linear-gradient(90deg, #081c31 23%, #081c31db 40%, #081c31ac 51%, transparent 65%);
   }
 }
 @media (min-width: 768px) and (max-width: 1023px) {
+  .arrival.arrival img {
+    object-position: 82% center;
+  }
   .arrival.arrival::after {
     background: linear-gradient(90deg, #081c31 16%, #081c31ed 40%, #081c31c9 52%, transparent 70%);
   }
