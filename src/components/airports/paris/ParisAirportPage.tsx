@@ -141,7 +141,6 @@ export function ParisAirportPage({ airport }: { airport: Airport }) {
               <Actions />
             </div>
           </div>
-          <small>AI illustration · Airport pickup</small>
         </section>
         <div className={s["planner"]}>
           <BookingForm />
@@ -216,7 +215,6 @@ export function ParisAirportPage({ airport }: { airport: Airport }) {
                   <h2>{title}</h2>
                   <p>{text}</p>
                 </div>
-                <small>Illustration</small>
               </article>
             ))}
           </section>
@@ -253,6 +251,8 @@ export function ParisAirportPage({ airport }: { airport: Airport }) {
               ))}
             </div>
             <p className="mt-5 text-center text-sm">
+              The airport pickup scene is AI-generated. The arrivals and departures images are
+              illustrations.{" "}
               <a className="underline" href="/photo-credits/">
                 Photography credits and licences
               </a>
