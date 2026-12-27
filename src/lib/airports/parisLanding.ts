@@ -4,75 +4,88 @@ export const destinations = [
   [
     "centre",
     "Paris City Centre",
-    "For a hotel near the Louvre or in the Marais, use the street address and check where vehicles can stop.",
+    "For a hotel in the Marais or near the Louvre, give the street number and postcode. Ask reception where cars can stop if the entrance is pedestrianised.",
+    "West façade of Notre-Dame in central Paris",
   ],
   [
     "disney",
     "Disneyland Paris",
-    "Choose your resort hotel or the visitor drop-off area. Allow space for pushchairs alongside your bags.",
+    "For a journey from CDG to Disneyland Paris, specify your resort hotel or the agreed visitor drop-off. Count folded pushchairs when checking boot space.",
+    "Disneyland Hotel at the entrance to Disneyland Park",
   ],
   [
     "defense",
     "La Défense",
-    "Share the tower name and its road entrance. The pedestrian esplanade sits above several access roads.",
+    "Ask your host for the tower name and the vehicle entrance at street level. A meeting address on the pedestrian esplanade may take you to a different level.",
+    "Office towers on the La Défense skyline",
   ],
   [
     "versailles",
     "Versailles",
-    "Distinguish the palace entrance from a hotel or station in town when you plan your drop-off.",
+    "For a palace visit, check the entrance on your ticket. If you are staying overnight, decide whether to leave your bags at the hotel first.",
+    "Aerial view of the Palace of Versailles and its gardens",
   ],
   [
     "orly",
     "Paris Orly Airport",
-    "Check your onward terminal and leave room for baggage collection, traffic and check-in between flights.",
+    "Between flights, check your Orly departure terminal and bag drop deadline. Allow for passport control, baggage reclaim at CDG, traffic and security at Orly.",
+    "Aerial view of Paris Orly Airport in 2007",
   ],
   [
     "nord",
     "Gare du Nord",
-    "Use the station as your destination and allow time to reach the correct departure hall with your luggage.",
+    "Tell the provider which train you are catching. Work back from the boarding deadline on your ticket, including time for any international checks.",
+    "Platforms beneath the arched roof of Gare du Nord",
   ],
 ] as const;
-
 export const parisFaqs: Airport["faqs"] = [
   {
-    q: "How do I plan a pickup at Charles de Gaulle Airport?",
-    a: "Enter CDG and your arrival terminal as the pickup, then add your destination, date, time and passenger count. The planner previews your details without sending a request or reserving a car.",
+    q: "What is a private Paris airport taxi?",
+    a: "It is a car arranged for your party between the airport and an agreed address. For a private chauffeur from CDG, agree the fare and meeting point in advance. A taxi from the official rank is a separate option.",
   },
   {
-    q: "Where will I meet my driver at CDG?",
-    a: "Confirm the meeting point and a contact number with your provider. Check the full terminal name on arrival, especially the letter for Terminal 2. Follow the agreed instructions after baggage reclaim.",
+    q: "How can I arrange transportation from CDG?",
+    a: "Prepare your flight number, terminal, destination, date, passenger count and luggage details. Share them directly with a provider and obtain written confirmation of the price, vehicle and pickup arrangements.",
+  },
+  {
+    q: "Where can I meet my driver at Charles de Gaulle?",
+    a: "Use the meeting point in your confirmation. Check the terminal and hall after landing. If your flight arrives elsewhere, contact the driver or provider before moving between terminals.",
   },
   {
     q: "Can I travel from CDG to Paris city centre?",
-    a: "Yes. For a private journey, provide the hotel name and street address. The RER B is another option for central stations such as Gare du Nord.",
+    a: "Yes. For a private drop-off, agree the exact hotel entrance or another accessible address. The RER B also serves Gare du Nord and Châtelet–Les Halles.",
   },
   {
-    q: "What should I enter for Disneyland Paris?",
-    a: "Use your hotel’s full name or the agreed visitor drop-off area. Ask about child seats in advance and include any folded pushchairs in your luggage count.",
+    q: "Can I arrange transportation to Disneyland Paris?",
+    a: "Yes, subject to availability. Give the provider your resort hotel name or preferred drop-off point and confirm space for child seats, pushchairs and bags.",
   },
   {
-    q: "How should I plan a transfer from CDG to Orly Airport?",
-    a: "Check both terminals and your onward check-in deadline. Allow time for border formalities, bags, the road journey and security at Orly.",
-  },
-  {
-    q: "How much luggage can I bring?",
-    a: "The example sedans take up to two suitcases and the MPV up to six. Confirm oversized items and minibus capacity with your provider before choosing a vehicle.",
-  },
-  {
-    q: "What happens if my flight is delayed?",
-    a: "Contact your provider as soon as your arrival time changes. Ask how delays affect the meeting time, waiting charges and vehicle availability.",
-  },
-  {
-    q: "Which vehicle suits my group?",
-    a: "Compare seats and luggage space together. For example, three people with three large cases may need an MPV even though everyone could sit in a sedan. Confirm the configuration separately.",
+    q: "Can I travel from CDG to Orly Airport?",
+    a: "Yes. Give the provider both flight numbers and check whether you need to collect and recheck bags. Ask your airline about connection requirements before committing to a pickup time.",
   },
   {
     q: "How much does a Paris airport taxi cost?",
-    a: "For a private transfer, request a quote for your addresses, timing and vehicle. Check what it includes. Regulated taxi fares are separate from private chauffeur quotes. This preview shows no live prices.",
+    a: "A private transfer needs a quote for your route, date, time and vehicle. Ask whether parking, waiting and extra stops are included. A regulated taxi fare from the rank does not establish your chauffeur price.",
   },
   {
-    q: "Can I plan a return journey?",
-    a: "Select the return option and enter your return date and time. Check your departure terminal and airline’s check-in guidance before agreeing a pickup time with the provider.",
+    q: "What happens if my flight is delayed?",
+    a: "Tell the provider as soon as you know your new arrival time. Ask whether the driver can still meet you, how long they can wait and whether any charges apply.",
+  },
+  {
+    q: "Which vehicle suits my passengers and luggage?",
+    a: "Check seats and boot space separately. Three passengers with three large suitcases exceed the example sedan’s two-case allowance. Ask about an MPV and confirm space for any oversized items.",
+  },
+  {
+    q: "Can I request a child seat?",
+    a: "Ask the provider before booking. Give the child’s age, height and weight, then confirm the seat type, availability, cost and remaining space for passengers.",
+  },
+  {
+    q: "Can I plan a return airport journey?",
+    a: "Yes. Select Add return journey and enter the date and time. Confirm the return address, departure terminal and pickup time separately with your provider.",
+  },
+  {
+    q: "Does the journey planner confirm a booking?",
+    a: "No. Search Transfer shows an on-screen summary with no live prices or availability. It does not send an enquiry, reserve a vehicle or take payment.",
   },
 ];
 

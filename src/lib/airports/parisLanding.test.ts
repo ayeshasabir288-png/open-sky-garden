@@ -11,17 +11,26 @@ describe("Paris CDG landing page", () => {
     expect(head.links).toContainEqual({ rel: "canonical", href: url });
     expect(head.meta).toEqual(
       expect.arrayContaining([
-        { title: "Paris Airport Taxi | CDG Private Chauffeur Service" },
+        { title: "Paris Airport Taxi | Charles de Gaulle (CDG) Transfers" },
         {
           name: "description",
           content:
-            "Plan your Paris Airport taxi from Charles de Gaulle to hotels, Disneyland Paris, business districts and beyond with private chauffeur services.",
+            "Plan your Paris Airport taxi from Charles de Gaulle (CDG) to hotels, Disneyland Paris and business districts. Explore private transfers and premium vehicles.",
         },
         { name: "robots", content: "noindex, nofollow" },
         { property: "og:url", content: url },
       ]),
     );
     const graph = JSON.parse(head.scripts[0]!.children)["@graph"];
+    expect(graph).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ "@type": "Airport", iataCode: "CDG" }),
+        expect.objectContaining({
+          "@type": "Service",
+          provider: { "@id": "https://europeairporttaxi.com/#organization" },
+        }),
+      ]),
+    );
     expect(graph[0]).toMatchObject({ "@type": "WebPage", url });
     expect(graph[1]).toMatchObject({
       "@type": "BreadcrumbList",
@@ -32,6 +41,7 @@ describe("Paris CDG landing page", () => {
     expect(new Set(destinations.map(([id]) => id)).size).toBe(6);
     for (const [id] of destinations)
       expect(parisCredits.some((photo) => photo.id === "paris-cdg-" + id)).toBe(true);
+    expect(parisFaqs).toHaveLength(12);
     expect(parisFaqs.some(({ a }) => a.includes("no live prices"))).toBe(true);
   });
 });

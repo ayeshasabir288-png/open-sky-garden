@@ -29,6 +29,7 @@ import {
 import { RelatedAirports } from "../AirportParts";
 import type { Airport } from "@/lib/airports";
 import { comparison, destinations, parisFaqs } from "@/lib/airports/parisLanding";
+import { parisHero, parisImageAlt } from "@/lib/airports/parisSeo";
 import { GALLERY } from "@/lib/airports/gallery";
 import chauffeur from "@/assets/arrival/arrival-meet-and-greet.webp";
 import s from "./Paris.module.css";
@@ -93,13 +94,13 @@ const options = [
   [
     MapPin,
     "Standard Airport Pickup",
-    "Agree a collection point outside your terminal before travelling.",
+    "For a CDG airport taxi booked in advance, ask where to wait after baggage reclaim and how to identify the car.",
   ],
   [Contact, "Meet & Greet", "Ask whether a driver can meet you in arrivals with a name board."],
   [
     MessageCircle,
     "Arrival Support",
-    "Confirm who to contact if your flight changes or you need help finding the pickup point.",
+    "Keep the provider’s contact number handy in case you cannot find the agreed meeting point.",
   ],
 ] as const;
 
@@ -123,19 +124,19 @@ export function ParisAirportPage({ airport }: { airport: Airport }) {
         <section className={s["hero"]}>
           <img
             className={s["backdrop"]}
-            src={img("arrival-1920")}
-            srcSet={img("arrival-960") + " 960w, " + img("arrival-1920") + " 1920w"}
+            src={parisHero}
+            srcSet={img("arrival-960") + " 960w, " + parisHero + " 1920w"}
             sizes="(max-width: 767px) 150vw, 100vw"
             fetchPriority="high"
-            alt=""
+            alt={parisImageAlt}
           />
           <div className={s["shell"]}>
             <div className="motion-safe:animate-rise">
               <p className={s["kicker"]}>Arrive in Paris. Travel in comfort.</p>
-              <h1>Paris Charles de Gaulle Airport Taxi &amp; Chauffeur Service</h1>
+              <h1>Paris Airport Taxi &amp; Chauffeur Service</h1>
               <p className={s["lead"]}>
-                Plan comfortable private transportation from Paris Charles de Gaulle Airport to
-                hotels, city centre destinations, business districts, Disneyland Paris and beyond.
+                Plan comfortable private transportation from Paris Charles de Gaulle Airport (CDG)
+                to your hotel, business destination, Disneyland Paris or another agreed destination.
               </p>
               <Actions />
             </div>
@@ -144,7 +145,13 @@ export function ParisAirportPage({ airport }: { airport: Airport }) {
         </section>
         <div className={s["planner"]}>
           <BookingForm />
-          <p>Journey preview only. No live prices, payments or reservations.</p>
+          <p>
+            This planner and the{" "}
+            <a className="underline" href="/book-now/">
+              Book Now page
+            </a>{" "}
+            only preview your journey. Neither sends an enquiry, takes payment or reserves a car.
+          </p>
         </div>
 
         <div className={s["shell"]}>
@@ -158,18 +165,24 @@ export function ParisAirportPage({ airport }: { airport: Airport }) {
               <p className={s["kicker"]}>Private transfers</p>
               <h2>Private Airport Taxi Services in Paris</h2>
               <p>
-                Start with the address you need to reach. For a family heading to a resort or a team
-                travelling to La Défense, the right vehicle depends on your bags as well as your
-                group size.
+                <a href="/">Europe Airport Taxi</a> helps you plan a private Paris airport taxi from
+                CDG to your hotel, meeting or onward destination. For a return trip, start with your
+                airline’s check-in deadline and agree a pickup time at your address.
+              </p>
+              <p>
+                Compare our <a href="/services/">transport services</a> for business trips, family
+                holidays and group travel. Going beyond Paris? Check the{" "}
+                <a href="/services/city-to-city-transfers/">city-to-city transfer guide</a> before
+                choosing a vehicle.
               </p>
               <ul>
                 {[
                   "Airport pickups and departures",
-                  "Hotel and city centre journeys",
+                  "Hotel transfers and Paris city centre journeys",
                   "Business and executive transportation",
                   "Family and group travel",
                   "Journeys to Disneyland Paris",
-                  "Personalised travel planning",
+                  "Premium sedans, MPVs and minibuses",
                 ].map((t) => (
                   <li key={t}>
                     <CircleCheck size={19} />
@@ -186,13 +199,13 @@ export function ParisAirportPage({ airport }: { airport: Airport }) {
                   PlaneLanding,
                   "Airport Arrivals",
                   chauffeur,
-                  "Confirm your meeting point before you fly and keep your provider’s details handy after baggage reclaim.",
+                  "Confirm your terminal, meeting point and driver contact details. Share your passenger and luggage counts, then report any flight delay or terminal change.",
                 ],
                 [
                   PlaneTakeoff,
                   "Airport Departures",
                   img("departures"),
-                  "Check your departure terminal and plan your pickup around traffic, baggage drop and your airline’s check-in deadline.",
+                  "Choose a car that fits your bags. For pickup at a hotel, home or office, allow for traffic and check your terminal and airline’s bag drop deadline.",
                 ],
               ] as const
             ).map(([Icon, title, src, text]) => (
@@ -226,10 +239,10 @@ export function ParisAirportPage({ airport }: { airport: Airport }) {
             <p className={s["kicker"]}>Beyond the terminal</p>
             <h2>Popular Destinations from Paris Charles de Gaulle Airport</h2>
             <div className={s["grid"]}>
-              {destinations.map(([id, title, text]) => (
+              {destinations.map(([id, title, text, alt]) => (
                 <Reveal key={id}>
                   <article>
-                    <img loading="lazy" src={img(id)} alt="" />
+                    <img loading="lazy" src={img(id)} alt={alt} />
                     <h3>{title}</h3>
                     <p>{text}</p>
                     <a href="#book" aria-label={"Plan Your Journey to " + title}>
@@ -248,7 +261,7 @@ export function ParisAirportPage({ airport }: { airport: Airport }) {
         </section>
         <Fleet
           heading="Our Premium Fleet"
-          caption="Compare seats and luggage space for your Paris journey. Models shown are examples or equivalent vehicles."
+          caption="For Paris airport transfers, a sedan suits solo travellers, couples or business passengers with up to two suitcases. For families, groups or extra bags, compare MPVs and minibuses. Models are examples. Book This Vehicle opens the planner without reserving a car."
           categoryLabels={{ MPV: "Premium MPV", Minibus: "Premium Minibus" }}
         />
         <div className={s["fleetLink"]}>
@@ -290,8 +303,8 @@ export function ParisAirportPage({ airport }: { airport: Airport }) {
                 and the RER B.
               </p>
               <p>
-                The free CDGVAL shuttle links terminal areas. Check the airport map before changing
-                terminals. Paris Aéroport plans to rename terminals on{" "}
+                The free CDGVAL connects Terminal 1, Roissypôle for Terminal 3 and Terminal 2. Paris
+                Aéroport plans to switch to terminal numbers 1 to 7 on{" "}
                 <a href="https://www.extime.com/fr/paris/les-terminaux-de-paris-cdg-changent-de-nom">
                   16 March 2027
                 </a>
@@ -335,24 +348,51 @@ export function ParisAirportPage({ airport }: { airport: Airport }) {
               </table>
             </div>
             <p>
-              For a local taxi, follow airport signs to the official rank. For rail and bus
-              connections, check the full route to your address with{" "}
+              For a local taxi, follow signs to the official rank. For a train to Gare du Nord,
+              check{" "}
+              <a href="https://www.sncf-connect.com/ile-de-france/rer/ligne-rer-b">
+                SNCF’s RER B route
+              </a>
+              . Compare the full trip to your address with{" "}
               <a href="https://www.iledefrance-mobilites.fr/">Île-de-France Mobilités</a>.
             </p>
           </div>
         </section>
         <section className={s["faq"]} id="faq">
           <h2>Frequently Asked Questions About Paris Airport Taxi Services</h2>
-          <Accordion type="single" collapsible>
+          <Accordion
+            type="single"
+            collapsible
+            className="[&_[role=region][data-state=closed]]:hidden"
+          >
             {parisFaqs.map(({ q, a }) => (
               <AccordionItem key={q} value={q}>
                 <AccordionTrigger className="text-left text-base font-bold">{q}</AccordionTrigger>
-                <AccordionContent className="text-base leading-7 text-muted-foreground">
+                <AccordionContent forceMount className="text-base leading-7 text-muted-foreground">
                   {a}
                 </AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>
+          <p className="mt-5 text-sm leading-6 text-muted-foreground">
+            Learn{" "}
+            <a className="underline" href="/about/">
+              about Europe Airport Taxi
+            </a>{" "}
+            and review the{" "}
+            <a className="underline" href="/contact/">
+              enquiry checklist
+            </a>{" "}
+            before contacting a provider. For another trip, browse our{" "}
+            <a className="underline" href="/countries/">
+              country guides
+            </a>{" "}
+            and{" "}
+            <a className="underline" href="/airports/">
+              airport guides
+            </a>
+            .
+          </p>
         </section>
         <section className={s["cta"]}>
           <img className={s["backdrop"]} loading="lazy" src={img("skyline")} alt="" />
