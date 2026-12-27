@@ -30,7 +30,6 @@ import { RelatedAirports } from "../AirportParts";
 import type { Airport } from "@/lib/airports";
 import { comparison, destinations, parisFaqs } from "@/lib/airports/parisLanding";
 import { GALLERY } from "@/lib/airports/gallery";
-import pickup from "@/assets/arrival/arrival-standard-pickup.webp";
 import chauffeur from "@/assets/arrival/arrival-meet-and-greet.webp";
 import s from "./Paris.module.css";
 
@@ -59,12 +58,36 @@ const steps = [
   },
 ];
 const benefits = [
-  [DoorOpen, "Door-to-door transportation"],
-  [CarFront, "Premium vehicle options"],
-  [CalendarCheck, "Personalised pickup arrangements"],
-  [BriefcaseBusiness, "Business and executive travel"],
-  [Users, "Family and group journeys"],
-  [Route, "Airport-to-city transportation"],
+  [
+    DoorOpen,
+    "Door-to-Door Transportation",
+    "Plan private transportation between your airport terminal and final destination.",
+  ],
+  [
+    CarFront,
+    "Premium Vehicle Options",
+    "Explore comfortable sedans, executive vehicles, spacious MPVs and minibuses.",
+  ],
+  [
+    CalendarCheck,
+    "Personalised Pickup Arrangements",
+    "Plan your collection around your terminal, luggage and travel requirements.",
+  ],
+  [
+    BriefcaseBusiness,
+    "Business & Executive Travel",
+    "Choose transportation suited to business appointments, conferences and corporate journeys.",
+  ],
+  [
+    Users,
+    "Family & Group Travel",
+    "Compare passenger and luggage capacities to find a suitable vehicle for your group.",
+  ],
+  [
+    Route,
+    "Flexible Airport Journeys",
+    "Plan airport-to-hotel, city centre and onward journeys around your individual requirements.",
+  ],
 ] as const;
 const options = [
   [
@@ -98,7 +121,14 @@ export function ParisAirportPage({ airport }: { airport: Airport }) {
       <SiteHeader homepage={false} />
       <main id="main-content" tabIndex={-1} className={s["page"]}>
         <section className={s["hero"]}>
-          <img className={s["backdrop"]} src={pickup} fetchPriority="high" alt="" />
+          <img
+            className={s["backdrop"]}
+            src={img("arrival-1920")}
+            srcSet={img("arrival-960") + " 960w, " + img("arrival-1920") + " 1920w"}
+            sizes="(max-width: 767px) 150vw, 100vw"
+            fetchPriority="high"
+            alt=""
+          />
           <div className={s["shell"]}>
             <div className="motion-safe:animate-rise">
               <p className={s["kicker"]}>Arrive in Paris. Travel in comfort.</p>
@@ -110,7 +140,7 @@ export function ParisAirportPage({ airport }: { airport: Airport }) {
               <Actions />
             </div>
           </div>
-          <small>Illustrative airport pickup</small>
+          <small>AI illustration · Airport pickup</small>
         </section>
         <div className={s["planner"]}>
           <BookingForm />
@@ -169,7 +199,7 @@ export function ParisAirportPage({ airport }: { airport: Airport }) {
               <article key={title}>
                 <img loading="lazy" src={src} alt="" />
                 <div>
-                  <Icon size={30} />
+                  <Icon size={28} aria-hidden />
                   <h2>{title}</h2>
                   <p>{text}</p>
                 </div>
@@ -230,10 +260,11 @@ export function ParisAirportPage({ airport }: { airport: Airport }) {
           <div className={s["shell"]}>
             <h2>Why Choose Us for Your Paris Airport Journey?</h2>
             <ul>
-              {benefits.map(([Icon, text]) => (
-                <li key={text}>
-                  <Icon size={30} />
-                  {text}
+              {benefits.map(([Icon, title, text]) => (
+                <li key={title}>
+                  <Icon size={28} aria-hidden />
+                  <h3>{title}</h3>
+                  <p>{text}</p>
                 </li>
               ))}
             </ul>
