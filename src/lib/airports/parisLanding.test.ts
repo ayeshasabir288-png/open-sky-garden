@@ -7,16 +7,19 @@ import { parisCredits } from "./parisPhotos";
 describe("Paris CDG landing page", () => {
   it("keeps the public canonical, preview protection and breadcrumb trail", () => {
     const head = airportHead(paris);
+    const title = "Paris Airport Taxi | 24/7 Private CDG Transfers";
+    const description =
+      "Arrange your Paris Airport taxi from Charles de Gaulle (CDG) to hotels, Disneyland Paris and beyond. Enjoy 24/7 private transfers and premium vehicles.";
     const url = "https://europeairporttaxi.com/airports/paris-cdg-airport-transfer/";
     expect(head.links).toContainEqual({ rel: "canonical", href: url });
     expect(head.meta).toEqual(
       expect.arrayContaining([
-        { title: "Paris Airport Taxi | Charles de Gaulle (CDG) Transfers" },
-        {
-          name: "description",
-          content:
-            "Plan your Paris Airport taxi from Charles de Gaulle (CDG) to hotels, Disneyland Paris and business districts. Explore private transfers and premium vehicles.",
-        },
+        { title },
+        { name: "description", content: description },
+        { property: "og:title", content: title },
+        { property: "og:description", content: description },
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: description },
         { name: "robots", content: "noindex, nofollow" },
         { property: "og:url", content: url },
       ]),
@@ -31,7 +34,7 @@ describe("Paris CDG landing page", () => {
         }),
       ]),
     );
-    expect(graph[0]).toMatchObject({ "@type": "WebPage", url });
+    expect(graph[0]).toMatchObject({ "@type": "WebPage", url, name: title, description });
     expect(graph[1]).toMatchObject({
       "@type": "BreadcrumbList",
       itemListElement: [{ position: 1 }, { position: 2 }, { position: 3, item: url }],

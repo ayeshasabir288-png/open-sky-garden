@@ -170,3 +170,7 @@
 - [x] Verify responsive layouts, navigation, validation, demo summary, tests and production build; no deployment.
 
 - Book Now checks passed at 390/768/1280px: empty-field validation, return switch by keyboard, journey demo summary, global desktop/mobile links, supporting links, canonical, WebPage/BreadcrumbList schema, noindex/nofollow and no overflow. All 51 tests and production build pass; scoped lint reports zero errors and one existing warning. Planner unchanged. No media, personal-detail collection or deployment. Hostinger Node output remains unverified; current build emits Cloudflare dist.
+
+## Paris Charles de Gaulle (CDG) availability
+
+The owner confirmed that Europe Airport Taxi accepts private CDG transfer bookings 24 hours a day, seven days a week, subject to advance booking and vehicle availability. This confirmation applies only to CDG. It does not guarantee immediate pickup or establish 24/7 customer support. The website journey planner remains a preview.
