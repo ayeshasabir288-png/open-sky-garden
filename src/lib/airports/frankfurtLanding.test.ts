@@ -36,7 +36,7 @@ describe("Frankfurt service page metadata and preview rules", () => {
     expect(frankfurtFaqs(frankfurt).slice(-frankfurt.faqs.length)).toEqual(frankfurt.faqs);
   });
   it("keeps generic metadata and structured data for guides without dedicated landing pages", () => {
-    for (const airport of AIRPORTS.filter((item) => item.code !== "FRA" && item.code !== "CDG")) {
+    for (const airport of AIRPORTS.filter((item) => !["FRA", "CDG", "AMS"].includes(item.code))) {
       const head = airportHead(airport);
       expect(head.meta[0]).toEqual({
         title: `${airport.shortName} Airport Transfers (${airport.code}) | Europe Airport Taxi`,

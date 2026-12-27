@@ -1,6 +1,13 @@
 import type { Airport } from "./types";
 import { FRANKFURT_TITLE, FRANKFURT_DESCRIPTION, frankfurtFaqs } from "./frankfurtLanding";
 import { parisTitle, parisDescription, parisGraph, parisImageAlt, parisHero } from "./parisSeo";
+import {
+  amsterdamTitle,
+  amsterdamDescription,
+  amsterdamHero,
+  amsterdamImageAlt,
+  amsterdamGraph,
+} from "./amsterdamSeo";
 const SITE = "https://europeairporttaxi.com";
 export function notFoundHead() {
   const title = "Airport guide not found | Europe Airport Taxi";
@@ -23,20 +30,27 @@ export function airportHead(airport?: Airport) {
   const path = airport ? `/airports/${airport.slug}/` : "/airports/";
   const isFrankfurt = airport?.slug === "frankfurt-airport-transfer";
   const isParis = airport?.code === "CDG";
-  const title = isParis
-    ? parisTitle
-    : isFrankfurt
-      ? FRANKFURT_TITLE
-      : airport
-        ? `${airport.shortName} Airport Transfers (${airport.code}) | Europe Airport Taxi`
-        : "European Airports & Transfer Guides | Europe Airport Taxi";
-  const description = isParis
-    ? parisDescription
-    : isFrankfurt
-      ? FRANKFURT_DESCRIPTION
-      : airport
-        ? airport.description
-        : "Explore six European airport guides. Compare official rail, taxi and bus options, find terminal information and preview a transfer enquiry.";
+  const isAmsterdam = airport?.code === "AMS";
+  const hero = isAmsterdam ? amsterdamHero : parisHero;
+  const imageAlt = isAmsterdam ? amsterdamImageAlt : parisImageAlt;
+  const title = isAmsterdam
+    ? amsterdamTitle
+    : isParis
+      ? parisTitle
+      : isFrankfurt
+        ? FRANKFURT_TITLE
+        : airport
+          ? `${airport.shortName} Airport Transfers (${airport.code}) | Europe Airport Taxi`
+          : "European Airports & Transfer Guides | Europe Airport Taxi";
+  const description = isAmsterdam
+    ? amsterdamDescription
+    : isParis
+      ? parisDescription
+      : isFrankfurt
+        ? FRANKFURT_DESCRIPTION
+        : airport
+          ? airport.description
+          : "Explore six European airport guides. Compare official rail, taxi and bus options, find terminal information and preview a transfer enquiry.";
   return {
     meta: [
       { title },
@@ -46,17 +60,17 @@ export function airportHead(airport?: Airport) {
       { property: "og:url", content: SITE + path },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      ...(isParis
+      ...(isAmsterdam || isParis
         ? [
-            { property: "og:image", content: SITE + parisHero },
-            { property: "og:image:alt", content: parisImageAlt },
+            { property: "og:image", content: SITE + hero },
+            { property: "og:image:alt", content: imageAlt },
             { property: "og:locale", content: "en_GB" },
             { property: "og:site_name", content: "Europe Airport Taxi" },
-            { name: "twitter:image", content: SITE + parisHero },
-            { name: "twitter:image:alt", content: parisImageAlt },
+            { name: "twitter:image", content: SITE + hero },
+            { name: "twitter:image:alt", content: imageAlt },
           ]
         : []),
-      ...(isFrankfurt || isParis
+      ...(isAmsterdam || isFrankfurt || isParis
         ? [
             { name: "twitter:title", content: title },
             { name: "twitter:description", content: description },
@@ -71,8 +85,8 @@ export function airportHead(airport?: Airport) {
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@graph":
-            isParis && airport
-              ? parisGraph(SITE, SITE + path, airport.website)
+            (isAmsterdam || isParis) && airport
+              ? (isAmsterdam ? amsterdamGraph : parisGraph)(SITE, SITE + path, airport.website)
               : [
                   { "@type": "WebPage", name: title, description, url: SITE + path },
                   ...(isFrankfurt && airport

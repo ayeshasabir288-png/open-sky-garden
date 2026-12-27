@@ -1,0 +1,33 @@
+.options.options > div > div {
+  padding: 24px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #effbf8, #f9fcfc);
+  border: 1px solid #d8eeea;
+}
+.options.options svg {
+  position: static;
+  margin-bottom: 16px;
+  width: 32px;
+  height: 32px;
+}
+@media (max-width: 900px) {
+  .options.options > div {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .arrival.arrival img {
+    width: 77%;
+    object-position: 26% center;
+  }
+  .arrival.arrival::after {
+    background: linear-gradient(90deg, #081c31 23%, #081c31db 40%, #081c31ac 51%, transparent 65%);
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .arrival.arrival::after {
+    background: linear-gradient(90deg, #081c31 16%, #081c31ed 40%, #081c31c9 52%, transparent 70%);
+  }
+}

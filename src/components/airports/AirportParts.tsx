@@ -338,14 +338,14 @@ export function AirportCard({ airport: a }: { airport: Airport }) {
     </article>
   );
 }
-export function RelatedAirports({ airport: a }: { airport: Airport }) {
+export function RelatedAirports({ airport: a, limit = 3 }: { airport: Airport; limit?: number }) {
   return (
     <section className="bg-pale py-12 md:py-16">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <h2 className="text-3xl font-extrabold text-navy">Explore other European airports</h2>
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {AIRPORTS.filter((b) => b.slug !== a.slug)
-            .slice(0, 3)
+            .slice(0, limit)
             .map((b) => (
               <AirportCard key={b.code} airport={b} />
             ))}
