@@ -1,6 +1,6 @@
-export const parisTitle = "Paris Airport Taxi | Charles de Gaulle (CDG) Transfers";
+export const parisTitle = "Paris Airport Taxi | 24/7 Private CDG Transfers";
 export const parisDescription =
-  "Plan your Paris Airport taxi from Charles de Gaulle (CDG) to hotels, Disneyland Paris and business districts. Explore private transfers and premium vehicles.";
+  "Arrange your Paris Airport taxi from Charles de Gaulle (CDG) to hotels, Disneyland Paris and beyond. Enjoy 24/7 private transfers and premium vehicles.";
 export const parisImageAlt =
   "Illustration of travellers with suitcases meeting a chauffeur outside an airport terminal";
 export const parisHero = "/images/paris-cdg/arrival-1920.webp";
