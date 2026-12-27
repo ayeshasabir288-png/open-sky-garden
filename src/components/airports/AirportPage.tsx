@@ -13,6 +13,7 @@ import {
   Section,
   OfficialLink,
 } from "./AirportParts";
+import { AmsterdamAirportPage } from "./amsterdam/AmsterdamAirportPage";
 import { ParisAirportPage } from "./paris/ParisAirportPage";
 import { FrankfurtAirportPage } from "./frankfurt/FrankfurtAirportPage";
 import { PremiumAirportPage } from "./PremiumAirportPage";
@@ -37,9 +38,10 @@ const contents = [
   ["gallery", "Photos"],
   ["faq", "Questions"],
 ];
-const premiumCodes = new Set(["AMS", "BCN", "FCO", "LHR"]);
+const premiumCodes = new Set(["BCN", "FCO", "LHR"]);
 
 export function AirportPage({ airport: a }: { airport: Airport }) {
+  if (a.code === "AMS") return <AmsterdamAirportPage airport={a} />;
   if (a.code === "CDG") return <ParisAirportPage airport={a} />;
   if (a.code === "FRA") return <FrankfurtAirportPage airport={a} />;
   if (premiumCodes.has(a.code)) return <PremiumAirportPage airport={a} />;
