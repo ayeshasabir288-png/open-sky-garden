@@ -1,3 +1,4 @@
+import { romeCredits } from "./airports/romePhotos";
 import { barcelonaCredits } from "./airports/barcelonaPhotos";
 import { amsterdamCredits } from "./airports/amsterdamPhotos";
 import { parisCredits } from "./airports/parisPhotos";
@@ -118,6 +119,11 @@ export const PHOTO_CREDIT_GROUPS: PhotoCreditGroup[] = [
     ...Object.values(DESTINATION_PHOTOS["FRA"] ?? {}),
   ]),
   group("airport-galleries", "Airport guide gallery photographs", Object.values(GALLERY).flat()),
+  {
+    id: "fco-destinations",
+    title: "Rome airport journeys and destinations",
+    entries: romeCredits,
+  },
   {
     id: "bcn-destinations",
     title: "Barcelona airport journeys and destinations",
