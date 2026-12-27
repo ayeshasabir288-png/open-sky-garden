@@ -1,5 +1,6 @@
 import type { Airport } from "./types";
 import { FRANKFURT_TITLE, FRANKFURT_DESCRIPTION, frankfurtFaqs } from "./frankfurtLanding";
+import { parisTitle, parisDescription, parisGraph, parisImageAlt, parisHero } from "./parisSeo";
 const SITE = "https://europeairporttaxi.com";
 export function notFoundHead() {
   const title = "Airport guide not found | Europe Airport Taxi";
@@ -23,14 +24,14 @@ export function airportHead(airport?: Airport) {
   const isFrankfurt = airport?.slug === "frankfurt-airport-transfer";
   const isParis = airport?.code === "CDG";
   const title = isParis
-    ? "Paris Airport Taxi | CDG Private Chauffeur Service"
+    ? parisTitle
     : isFrankfurt
       ? FRANKFURT_TITLE
       : airport
         ? `${airport.shortName} Airport Transfers (${airport.code}) | Europe Airport Taxi`
         : "European Airports & Transfer Guides | Europe Airport Taxi";
   const description = isParis
-    ? "Plan your Paris Airport taxi from Charles de Gaulle to hotels, Disneyland Paris, business districts and beyond with private chauffeur services."
+    ? parisDescription
     : isFrankfurt
       ? FRANKFURT_DESCRIPTION
       : airport
@@ -47,8 +48,12 @@ export function airportHead(airport?: Airport) {
       { name: "twitter:card", content: "summary_large_image" },
       ...(isParis
         ? [
-            { property: "og:image", content: SITE + "/images/paris-cdg/skyline.webp" },
-            { property: "og:image:alt", content: "Paris skyline with the Eiffel Tower at dusk" },
+            { property: "og:image", content: SITE + parisHero },
+            { property: "og:image:alt", content: parisImageAlt },
+            { property: "og:locale", content: "en_GB" },
+            { property: "og:site_name", content: "Europe Airport Taxi" },
+            { name: "twitter:image", content: SITE + parisHero },
+            { name: "twitter:image:alt", content: parisImageAlt },
           ]
         : []),
       ...(isFrankfurt || isParis
@@ -65,38 +70,46 @@ export function airportHead(airport?: Airport) {
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@graph": [
-            { "@type": "WebPage", name: title, description, url: SITE + path },
-            ...(isFrankfurt && airport
-              ? [
+          "@graph":
+            isParis && airport
+              ? parisGraph(SITE, SITE + path, airport.website)
+              : [
+                  { "@type": "WebPage", name: title, description, url: SITE + path },
+                  ...(isFrankfurt && airport
+                    ? [
+                        {
+                          "@type": "FAQPage",
+                          mainEntity: frankfurtFaqs(airport).map((faq) => ({
+                            "@type": "Question",
+                            name: faq.q,
+                            acceptedAnswer: { "@type": "Answer", text: faq.a },
+                          })),
+                        },
+                      ]
+                    : []),
                   {
-                    "@type": "FAQPage",
-                    mainEntity: frankfurtFaqs(airport).map((faq) => ({
-                      "@type": "Question",
-                      name: faq.q,
-                      acceptedAnswer: { "@type": "Answer", text: faq.a },
-                    })),
-                  },
-                ]
-              : []),
-            {
-              "@type": "BreadcrumbList",
-              itemListElement: [
-                { "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" },
-                { "@type": "ListItem", position: 2, name: "Airports", item: SITE + "/airports/" },
-                ...(airport
-                  ? [
+                    "@type": "BreadcrumbList",
+                    itemListElement: [
+                      { "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" },
                       {
                         "@type": "ListItem",
-                        position: 3,
-                        name: airport.shortName,
-                        item: SITE + path,
+                        position: 2,
+                        name: "Airports",
+                        item: SITE + "/airports/",
                       },
-                    ]
-                  : []),
-              ],
-            },
-          ],
+                      ...(airport
+                        ? [
+                            {
+                              "@type": "ListItem",
+                              position: 3,
+                              name: airport.shortName,
+                              item: SITE + path,
+                            },
+                          ]
+                        : []),
+                    ],
+                  },
+                ],
         }),
       },
     ],
