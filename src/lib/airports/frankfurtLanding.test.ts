@@ -37,7 +37,7 @@ describe("Frankfurt service page metadata and preview rules", () => {
   });
   it("keeps generic metadata and structured data for guides without dedicated landing pages", () => {
     for (const airport of AIRPORTS.filter(
-      (item) => !["FRA", "CDG", "AMS", "BCN"].includes(item.code),
+      (item) => !["FRA", "CDG", "AMS", "BCN", "FCO"].includes(item.code),
     )) {
       const head = airportHead(airport);
       expect(head.meta[0]).toEqual({

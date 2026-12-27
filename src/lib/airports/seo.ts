@@ -15,6 +15,7 @@ import {
   barcelonaHero,
   barcelonaImageAlt,
 } from "./barcelonaSeo";
+import { romeTitle, romeDescription, romeHero, romeImageAlt, romeGraph } from "./romeSeo";
 const SITE = "https://europeairporttaxi.com";
 export function notFoundHead() {
   const title = "Airport guide not found | Europe Airport Taxi";
@@ -37,31 +38,39 @@ export function airportHead(airport?: Airport) {
   const path = airport ? `/airports/${airport.slug}/` : "/airports/";
   const isFrankfurt = airport?.slug === "frankfurt-airport-transfer";
   const landing =
-    airport?.code === "BCN"
+    airport?.code === "FCO"
       ? {
-          title: barcelonaTitle,
-          description: barcelonaDescription,
-          hero: barcelonaHero,
-          alt: barcelonaImageAlt,
-          graph: barcelonaGraph,
+          title: romeTitle,
+          description: romeDescription,
+          hero: romeHero,
+          alt: romeImageAlt,
+          graph: romeGraph,
         }
-      : airport?.code === "AMS"
+      : airport?.code === "BCN"
         ? {
-            title: amsterdamTitle,
-            description: amsterdamDescription,
-            hero: amsterdamHero,
-            alt: amsterdamImageAlt,
-            graph: amsterdamGraph,
+            title: barcelonaTitle,
+            description: barcelonaDescription,
+            hero: barcelonaHero,
+            alt: barcelonaImageAlt,
+            graph: barcelonaGraph,
           }
-        : airport?.code === "CDG"
+        : airport?.code === "AMS"
           ? {
-              title: parisTitle,
-              description: parisDescription,
-              hero: parisHero,
-              alt: parisImageAlt,
-              graph: parisGraph,
+              title: amsterdamTitle,
+              description: amsterdamDescription,
+              hero: amsterdamHero,
+              alt: amsterdamImageAlt,
+              graph: amsterdamGraph,
             }
-          : undefined;
+          : airport?.code === "CDG"
+            ? {
+                title: parisTitle,
+                description: parisDescription,
+                hero: parisHero,
+                alt: parisImageAlt,
+                graph: parisGraph,
+              }
+            : undefined;
   const title = landing
     ? landing.title
     : isFrankfurt
