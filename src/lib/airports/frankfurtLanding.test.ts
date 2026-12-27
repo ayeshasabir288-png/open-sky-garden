@@ -35,8 +35,8 @@ describe("Frankfurt service page metadata and preview rules", () => {
   it("preserves every original Frankfurt FAQ", () => {
     expect(frankfurtFaqs(frankfurt).slice(-frankfurt.faqs.length)).toEqual(frankfurt.faqs);
   });
-  it("leaves other airport metadata and structured data unchanged", () => {
-    for (const airport of AIRPORTS.filter((item) => item.code !== "FRA")) {
+  it("keeps generic metadata and structured data for guides without dedicated landing pages", () => {
+    for (const airport of AIRPORTS.filter((item) => item.code !== "FRA" && item.code !== "CDG")) {
       const head = airportHead(airport);
       expect(head.meta[0]).toEqual({
         title: `${airport.shortName} Airport Transfers (${airport.code}) | Europe Airport Taxi`,

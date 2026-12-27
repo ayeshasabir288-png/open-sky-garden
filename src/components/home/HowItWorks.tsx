@@ -98,7 +98,7 @@ function useJourney() {
   return ref;
 }
 
-export function HowItWorks() {
+export function HowItWorks({ heading, steps = STEPS }: { heading?: string; steps?: typeof STEPS }) {
   const ref = useJourney();
   return (
     <section ref={ref} aria-labelledby="how-title" className="how py-16 md:py-20">
@@ -109,7 +109,11 @@ export function HowItWorks() {
             id="how-title"
             className="mt-4 text-[2rem] font-extrabold leading-[1.12] text-navy sm:text-4xl md:text-5xl"
           >
-            Book Your Private Transfer in <span className="text-primary">4 Simple Steps</span>
+            {heading ?? (
+              <>
+                Book Your Private Transfer in <span className="text-primary">4 Simple Steps</span>
+              </>
+            )}
           </h2>
           <p className="mt-4 text-[15px] leading-6 text-muted-foreground">
             These steps show the planned booking experience. Online booking confirmation and
@@ -131,7 +135,7 @@ export function HowItWorks() {
               </span>
             </span>
           </li>
-          {STEPS.map((s, i) => (
+          {steps.map((s, i) => (
             <li
               key={s.title}
               className="how-step relative text-center"

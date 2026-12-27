@@ -13,6 +13,7 @@ import {
   Section,
   OfficialLink,
 } from "./AirportParts";
+import { ParisAirportPage } from "./paris/ParisAirportPage";
 import { FrankfurtAirportPage } from "./frankfurt/FrankfurtAirportPage";
 import { PremiumAirportPage } from "./PremiumAirportPage";
 import {
@@ -36,10 +37,10 @@ const contents = [
   ["gallery", "Photos"],
   ["faq", "Questions"],
 ];
-const premiumCodes = new Set(["AMS", "CDG", "BCN", "FCO", "LHR"]);
+const premiumCodes = new Set(["AMS", "BCN", "FCO", "LHR"]);
 
 export function AirportPage({ airport: a }: { airport: Airport }) {
-  // Frankfurt keeps its approved dedicated redesign; the five upgraded guides share one premium layout.
+  if (a.code === "CDG") return <ParisAirportPage airport={a} />;
   if (a.code === "FRA") return <FrankfurtAirportPage airport={a} />;
   if (premiumCodes.has(a.code)) return <PremiumAirportPage airport={a} />;
   return (
