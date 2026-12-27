@@ -37,7 +37,7 @@ const photos = [
     "Gare_Du_Nord_Interior%2C_Paris%2C_France_-_Diliff_%28cropped%29.jpg",
   ],
 ] as const;
-export const parisCredits = photos.map(([id, title, credit, licence, file]) => ({
+const destinationCredits = photos.map(([id, title, credit, licence, file]) => ({
   id: "paris-cdg-" + id,
   title,
   credit,
@@ -47,3 +47,37 @@ export const parisCredits = photos.map(([id, title, credit, licence, file]) => (
   changes:
     "Resized and converted to WebP. Responsive cropping. Adaptations retain the stated licence.",
 }));
+// The closing skyline is already credited to Pierre Blaché in the CDG gallery.
+const illustrations = [
+  [
+    "arrival",
+    "Airport pickup under a terminal canopy",
+    "AI illustration created with OpenAI",
+    "Generated for the Paris page and resized to two WebP sizes",
+  ],
+  [
+    "meet",
+    "Chauffeur with a name board",
+    "Existing Europe Airport Taxi illustration",
+    "Reused from arrival-meet-and-greet.webp",
+  ],
+  [
+    "departure",
+    "Black sedan at an airport terminal at sunset",
+    "Existing Europe Airport Taxi illustration",
+    "Resized and converted from hero-slide-sedan-airport.jpg to WebP",
+  ],
+] as const;
+
+export const parisCredits = [
+  ...destinationCredits,
+  ...illustrations.map(([id, title, credit, changes]) => ({
+    id: "paris-cdg-" + id,
+    title,
+    credit,
+    changes,
+    license: "Illustrative scene, not a photograph of CDG operations",
+    source: "https://europeairporttaxi.com/airports/paris-cdg-airport-transfer/",
+    sourceLabel: "Paris airport illustration context",
+  })),
+];
