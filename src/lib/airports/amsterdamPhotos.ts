@@ -23,15 +23,7 @@ const photos = [
     "by-sa/3.0",
     "Lichttoren_Eindhoven_1_-_Cropped.jpg",
   ],
-  [
-    "museum",
-    "Rijksmuseum, Amsterdam",
-    "Trougnouf (Benoit Brummer)",
-    "by/4.0",
-    "South_facade_of_the_Rijksmuseum_Amsterdam_%28DSCF0528%29.jpg",
-  ],
   ["canal", "Amsterdam Canal Tour", "Peter K Burian", "by-sa/4.0", "Amsterdam_Canal_Tour.jpg"],
-  ["plaza", "Schiphol Plaza", "Rob Koster", "by-sa/4.0", "Schiphol_Plaza_Hal.jpg"],
   [
     "airport",
     "Schiphol at dawn",
@@ -51,14 +43,20 @@ export const amsterdamCredits = [
     source: "https://commons.wikimedia.org/wiki/File:" + file,
     changes: "Resized, cropped and converted to WebP. Adaptations retain the stated licence.",
   })),
-  {
-    id: "amsterdam-ams-arrival",
-    title: "Chauffeur welcoming passengers at the airport",
+  ...(
+    [
+      ["executive", "Chauffeur and Mercedes S-Class at a glass terminal at dusk"],
+      ["hotel", "Hotel guest and chauffeur at an Amsterdam canal house"],
+      ["welcome", "Chauffeur greeting travellers in arrivals"],
+      ["departure", "Chauffeur unloading luggage at departures"],
+    ] as const
+  ).map(([id, title]) => ({
+    id: "amsterdam-ams-" + id,
+    title,
     credit: "AI illustration created with OpenAI for Europe Airport Taxi",
-    changes: "Resized and converted to responsive WebP images",
-    license:
-      "Schiphol-inspired illustration. This scene does not depict an actual Schiphol pickup.",
+    changes: "Resized and converted to WebP",
+    license: "Illustrative scene. No actual Schiphol or hotel operations are depicted.",
     source: "https://europeairporttaxi.com/airports/amsterdam-schiphol-airport-transfer/",
     sourceLabel: "Amsterdam airport illustration context",
-  },
+  })),
 ];
