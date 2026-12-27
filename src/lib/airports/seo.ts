@@ -21,16 +21,21 @@ export function notFoundHead() {
 export function airportHead(airport?: Airport) {
   const path = airport ? `/airports/${airport.slug}/` : "/airports/";
   const isFrankfurt = airport?.slug === "frankfurt-airport-transfer";
-  const title = isFrankfurt
-    ? FRANKFURT_TITLE
-    : airport
-      ? `${airport.shortName} Airport Transfers (${airport.code}) | Europe Airport Taxi`
-      : "European Airports & Transfer Guides | Europe Airport Taxi";
-  const description = isFrankfurt
-    ? FRANKFURT_DESCRIPTION
-    : airport
-      ? airport.description
-      : "Explore six European airport guides. Compare official rail, taxi and bus options, find terminal information and preview a transfer enquiry.";
+  const isParis = airport?.code === "CDG";
+  const title = isParis
+    ? "Paris Airport Taxi | CDG Private Chauffeur Service"
+    : isFrankfurt
+      ? FRANKFURT_TITLE
+      : airport
+        ? `${airport.shortName} Airport Transfers (${airport.code}) | Europe Airport Taxi`
+        : "European Airports & Transfer Guides | Europe Airport Taxi";
+  const description = isParis
+    ? "Plan your Paris Airport taxi from Charles de Gaulle to hotels, Disneyland Paris, business districts and beyond with private chauffeur services."
+    : isFrankfurt
+      ? FRANKFURT_DESCRIPTION
+      : airport
+        ? airport.description
+        : "Explore six European airport guides. Compare official rail, taxi and bus options, find terminal information and preview a transfer enquiry.";
   return {
     meta: [
       { title },
@@ -40,7 +45,13 @@ export function airportHead(airport?: Airport) {
       { property: "og:url", content: SITE + path },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      ...(isFrankfurt
+      ...(isParis
+        ? [
+            { property: "og:image", content: SITE + "/images/paris-cdg/skyline.webp" },
+            { property: "og:image:alt", content: "Paris skyline with the Eiffel Tower at dusk" },
+          ]
+        : []),
+      ...(isFrankfurt || isParis
         ? [
             { name: "twitter:title", content: title },
             { name: "twitter:description", content: description },

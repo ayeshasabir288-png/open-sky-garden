@@ -65,7 +65,15 @@ const ctrl =
  * Homepage fleet carousel. All five cards are real list items in the server HTML inside a
  * natively scrollable, snap-aligned row (no clones), so they stay reachable without scripts.
  */
-export function Fleet() {
+export function Fleet({
+  heading,
+  caption,
+  categoryLabels,
+}: {
+  heading?: string;
+  caption?: string;
+  categoryLabels?: Record<string, string>;
+}) {
   const scroller = useRef<HTMLDivElement>(null);
   const section = useRef<HTMLElement>(null);
   const [index, setIndex] = useState(0);
@@ -205,17 +213,25 @@ export function Fleet() {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal className="mx-auto flex max-w-[50rem] flex-col items-center text-center">
-          <Eyebrow className="text-primary-bright">Our premium fleet</Eyebrow>
+          {!heading && <Eyebrow className="text-primary-bright">Our premium fleet</Eyebrow>}
           <h2
             id="fleet-title"
             className="mt-4 text-[2rem] font-extrabold leading-[1.12] sm:text-4xl md:text-5xl"
           >
-            A Vehicle for <span className="text-primary-bright">Every Journey</span>
+            {heading ?? (
+              <>
+                A Vehicle for <span className="text-primary-bright">Every Journey</span>
+              </>
+            )}
           </h2>
           <p className="mt-5 leading-7 text-navy-foreground/75">
-            From everyday airport transfers to executive travel and group journeys, choose the right
-            vehicle for your next trip with Europe Airport Taxi. Our fleet includes standard,
-            executive and luxury vehicles, spacious MPVs and minibuses.
+            {caption ?? (
+              <>
+                From everyday airport transfers to executive travel and group journeys, choose the
+                right vehicle for your next trip with Europe Airport Taxi. Our fleet includes
+                standard, executive and luxury vehicles, spacious MPVs and minibuses.
+              </>
+            )}
           </p>
         </Reveal>
 
@@ -267,7 +283,7 @@ export function Fleet() {
                       />
                     </div>
                     <div className="flex flex-1 flex-col p-5 pt-4">
-                      <h3 className="text-xl font-bold">{v.name}</h3>
+                      <h3 className="text-xl font-bold">{categoryLabels?.[v.name] ?? v.name}</h3>
                       <p className="mt-0.5 text-sm font-semibold text-primary-bright">{v.model}</p>
                       <p className="mt-2 text-[15px] leading-6 text-navy-foreground/75">{v.text}</p>
                       <div className="mt-auto pt-4">
