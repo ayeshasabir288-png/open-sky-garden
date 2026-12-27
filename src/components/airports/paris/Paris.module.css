@@ -80,16 +80,6 @@
     transform: scale(1.035);
   }
 }
-.hero small,
-.panels small {
-  position: absolute;
-  right: 16px;
-  bottom: 60px;
-  font-size: 11px;
-  background: #091e34c9;
-  padding: 3px 9px;
-  border-radius: 12px;
-}
 .kicker {
   display: flex;
   align-items: center;
@@ -316,10 +306,6 @@
   background: #052036cd;
   color: white;
 }
-.panels small {
-  bottom: auto;
-  top: 14px;
-}
 .pickup {
   margin-bottom: var(--gap);
 }
@@ -514,9 +500,6 @@
   .benefits ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .hero small {
-    bottom: 55px;
-  }
   .hero:after {
     background: linear-gradient(90deg, #081c31 16%, #081c31dc 38%, #081c31b5 50%, transparent 69%);
   }
@@ -548,11 +531,6 @@
   }
   .hero .lead {
     font-size: 0.96rem;
-  }
-  .hero small {
-    bottom: 42px;
-    right: 5%;
-    font-size: 10px;
   }
   .planner {
     margin-top: -32px;
