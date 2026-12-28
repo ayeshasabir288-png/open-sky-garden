@@ -266,4 +266,35 @@ export const PHOTO_CREDIT_GROUPS: PhotoCreditGroup[] = [
       ...chauffeurPhotos.map((entry) => ({ ...entry, id: "business-" + entry.id })),
     ],
   },
+  {
+    id: "family-group-transfers",
+    title: "Family & Group Transfers",
+    entries: [
+      {
+        id: "family-arrivals",
+        title: "Resort pickup, chauffeur welcome, folded pushchair and evening arrival",
+        credit: "AI illustrations created with OpenAI for Europe Airport Taxi",
+        source: "https://europeairporttaxi.com/services/family-group-transfers/",
+        sourceLabel: "Family transfer illustrations",
+        license:
+          "Illustrative scenes only. No actual passengers, staff or resort partnerships are depicted.",
+        changes: "Cropped and resized for responsive WebP display.",
+      },
+      {
+        id: "family-services",
+        title: "Airport, holiday, hotel, minivan, minibus and Alpine road journeys",
+        credit: "AI illustrations created with OpenAI for Europe Airport Taxi",
+        source: "https://europeairporttaxi.com/services/family-group-transfers/",
+        sourceLabel: "Family and group service cards",
+        license:
+          "Illustrations only. Vehicle layouts and destinations do not establish availability.",
+        changes: "Individual scenes cropped, resized and converted to WebP.",
+      },
+      { ...chauffeurFleet, id: "family-fleet" },
+      attribution(DESTINATION_PHOTOS["FRA"]!["Frankfurt city centre"]!, "family-frankfurt"),
+      ...chauffeurPhotos
+        .filter((entry) => entry.id !== "heathrow-lhr-westminster")
+        .map((entry) => ({ ...entry, id: "family-" + entry.id })),
+    ],
+  },
 ];

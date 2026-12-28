@@ -21,6 +21,7 @@ import { Route as CountriesIndexRouteImport } from './routes/countries.index'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesBusinessExecutiveTransfersRouteImport } from './routes/services.business-executive-transfers'
 import { Route as ServicesCityToCityTransfersRouteImport } from './routes/services.city-to-city-transfers'
+import { Route as ServicesFamilyGroupTransfersRouteImport } from './routes/services.family-group-transfers'
 import { Route as ServicesHourlyChauffeurRouteImport } from './routes/services.hourly-chauffeur'
 import { Route as ServicesPrivateChauffeurRouteImport } from './routes/services.private-chauffeur'
 
@@ -86,6 +87,12 @@ const ServicesCityToCityTransfersRoute =
     path: '/services/city-to-city-transfers',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ServicesFamilyGroupTransfersRoute =
+  ServicesFamilyGroupTransfersRouteImport.update({
+    id: '/services/family-group-transfers',
+    path: '/services/family-group-transfers',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ServicesHourlyChauffeurRoute = ServicesHourlyChauffeurRouteImport.update({
   id: '/services/hourly-chauffeur',
   path: '/services/hourly-chauffeur',
@@ -108,6 +115,7 @@ export interface FileRoutesByFullPath {
   '/airports/$slug': typeof AirportsSlugRoute
   '/services/business-executive-transfers': typeof ServicesBusinessExecutiveTransfersRoute
   '/services/city-to-city-transfers': typeof ServicesCityToCityTransfersRoute
+  '/services/family-group-transfers': typeof ServicesFamilyGroupTransfersRoute
   '/services/hourly-chauffeur': typeof ServicesHourlyChauffeurRoute
   '/services/private-chauffeur': typeof ServicesPrivateChauffeurRoute
   '/airports/': typeof AirportsIndexRoute
@@ -124,6 +132,7 @@ export interface FileRoutesByTo {
   '/airports/$slug': typeof AirportsSlugRoute
   '/services/business-executive-transfers': typeof ServicesBusinessExecutiveTransfersRoute
   '/services/city-to-city-transfers': typeof ServicesCityToCityTransfersRoute
+  '/services/family-group-transfers': typeof ServicesFamilyGroupTransfersRoute
   '/services/hourly-chauffeur': typeof ServicesHourlyChauffeurRoute
   '/services/private-chauffeur': typeof ServicesPrivateChauffeurRoute
   '/airports': typeof AirportsIndexRoute
@@ -141,6 +150,7 @@ export interface FileRoutesById {
   '/airports/$slug': typeof AirportsSlugRoute
   '/services/business-executive-transfers': typeof ServicesBusinessExecutiveTransfersRoute
   '/services/city-to-city-transfers': typeof ServicesCityToCityTransfersRoute
+  '/services/family-group-transfers': typeof ServicesFamilyGroupTransfersRoute
   '/services/hourly-chauffeur': typeof ServicesHourlyChauffeurRoute
   '/services/private-chauffeur': typeof ServicesPrivateChauffeurRoute
   '/airports/': typeof AirportsIndexRoute
@@ -159,6 +169,7 @@ export interface FileRouteTypes {
     | '/airports/$slug'
     | '/services/business-executive-transfers'
     | '/services/city-to-city-transfers'
+    | '/services/family-group-transfers'
     | '/services/hourly-chauffeur'
     | '/services/private-chauffeur'
     | '/airports/'
@@ -175,6 +186,7 @@ export interface FileRouteTypes {
     | '/airports/$slug'
     | '/services/business-executive-transfers'
     | '/services/city-to-city-transfers'
+    | '/services/family-group-transfers'
     | '/services/hourly-chauffeur'
     | '/services/private-chauffeur'
     | '/airports'
@@ -191,6 +203,7 @@ export interface FileRouteTypes {
     | '/airports/$slug'
     | '/services/business-executive-transfers'
     | '/services/city-to-city-transfers'
+    | '/services/family-group-transfers'
     | '/services/hourly-chauffeur'
     | '/services/private-chauffeur'
     | '/airports/'
@@ -208,6 +221,7 @@ export interface RootRouteChildren {
   AirportsSlugRoute: typeof AirportsSlugRoute
   ServicesBusinessExecutiveTransfersRoute: typeof ServicesBusinessExecutiveTransfersRoute
   ServicesCityToCityTransfersRoute: typeof ServicesCityToCityTransfersRoute
+  ServicesFamilyGroupTransfersRoute: typeof ServicesFamilyGroupTransfersRoute
   ServicesHourlyChauffeurRoute: typeof ServicesHourlyChauffeurRoute
   ServicesPrivateChauffeurRoute: typeof ServicesPrivateChauffeurRoute
   AirportsIndexRoute: typeof AirportsIndexRoute
@@ -301,6 +315,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesCityToCityTransfersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/family-group-transfers': {
+      id: '/services/family-group-transfers'
+      path: '/services/family-group-transfers'
+      fullPath: '/services/family-group-transfers'
+      preLoaderRoute: typeof ServicesFamilyGroupTransfersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/hourly-chauffeur': {
       id: '/services/hourly-chauffeur'
       path: '/services/hourly-chauffeur'
@@ -329,6 +350,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesBusinessExecutiveTransfersRoute:
     ServicesBusinessExecutiveTransfersRoute,
   ServicesCityToCityTransfersRoute: ServicesCityToCityTransfersRoute,
+  ServicesFamilyGroupTransfersRoute: ServicesFamilyGroupTransfersRoute,
   ServicesHourlyChauffeurRoute: ServicesHourlyChauffeurRoute,
   ServicesPrivateChauffeurRoute: ServicesPrivateChauffeurRoute,
   AirportsIndexRoute: AirportsIndexRoute,
