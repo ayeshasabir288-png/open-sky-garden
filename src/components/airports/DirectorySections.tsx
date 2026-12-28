@@ -181,9 +181,6 @@ export function DirectoryServices() {
               loading="lazy"
               className="aspect-[4/5] w-full object-cover object-[60%_center]"
             />
-            <figcaption className="absolute top-3 right-3 left-3 rounded-xl bg-overlay/85 px-3 py-2 text-xs leading-5 text-navy-foreground">
-              Illustrative image — not a photograph of our staff or operations.
-            </figcaption>
           </figure>
           <figure className="absolute right-0 bottom-0 w-3/5 overflow-hidden rounded-2xl border-4 border-card bg-card shadow-soft">
             <img
@@ -194,9 +191,6 @@ export function DirectoryServices() {
               loading="lazy"
               className="aspect-[3/2] w-full object-cover"
             />
-            <figcaption className="px-3 py-2 text-xs text-muted-foreground">
-              Illustrative greeting experience
-            </figcaption>
           </figure>
         </Reveal>
         <div>
@@ -334,9 +328,6 @@ export function DirectoryPickup() {
                     loading="lazy"
                     className="aspect-[16/10] w-full object-cover"
                   />
-                  <span className="absolute bottom-3 right-3 rounded-full bg-overlay/80 px-3 py-1 text-xs text-navy-foreground">
-                    Illustrative image
-                  </span>
                 </div>
                 <div className="relative mx-4 -mt-5 flex-1 rounded-t-2xl bg-card p-5 sm:mx-6 sm:p-6">
                   <h3 className="text-2xl font-extrabold text-navy">{o.title}</h3>
@@ -493,9 +484,9 @@ export function DirectoryFleet() {
           ))}
         </ul>
         <p className="mx-auto mt-6 max-w-3xl text-center text-sm leading-6 text-navy-foreground/75">
-          Illustrative vehicles, not photographs of a confirmed fleet. Models are examples or
-          equivalents; availability and luggage space must be confirmed for your journey. Oversized
-          items, child seats and mobility equipment may affect the category you need.
+          Models are examples or equivalents; availability and luggage space must be confirmed for
+          your journey. Oversized items, child seats and mobility equipment may affect the category
+          you need.
         </p>
       </div>
     </section>
@@ -680,16 +671,23 @@ export function DirectoryFaq() {
             </details>
           ))}
         </div>
-        <p className="mt-5 text-center text-sm text-muted-foreground">
-          Photograph sources and licences are preserved on the{" "}
-          <Link
-            to="/photo-credits/"
-            className="font-semibold text-primary underline underline-offset-4"
-          >
-            Photo Credits page
-          </Link>
-          .
-        </p>
+        <div className="mx-auto mt-5 max-w-3xl text-center text-sm leading-6 text-muted-foreground">
+          <p>
+            The airport panorama, animation, chauffeur scenes, pickup images and fleet vehicles are
+            AI-generated illustrations. They do not depict our staff, confirmed vehicles or actual
+            airport operations.
+          </p>
+          <p>
+            Photograph sources and licences are preserved on the{" "}
+            <Link
+              to="/photo-credits/"
+              className="font-semibold text-primary underline underline-offset-4"
+            >
+              Photo Credits page
+            </Link>
+            .
+          </p>
+        </div>
       </div>
     </section>
   );
@@ -735,9 +733,6 @@ export function DirectoryFinalCta() {
           Journey preview only — online confirmation and payments are not yet available.
         </p>
       </div>
-      <p className="absolute right-4 bottom-3 rounded-full bg-overlay/80 px-3 py-1 text-xs text-navy-foreground">
-        Illustrative image
-      </p>
     </section>
   );
 }
