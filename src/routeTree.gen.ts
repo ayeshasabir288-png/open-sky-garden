@@ -20,6 +20,7 @@ import { Route as AirportsSlugRouteImport } from './routes/airports.$slug'
 import { Route as CountriesIndexRouteImport } from './routes/countries.index'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesCityToCityTransfersRouteImport } from './routes/services.city-to-city-transfers'
+import { Route as ServicesHourlyChauffeurRouteImport } from './routes/services.hourly-chauffeur'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -77,6 +78,11 @@ const ServicesCityToCityTransfersRoute =
     path: '/services/city-to-city-transfers',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ServicesHourlyChauffeurRoute = ServicesHourlyChauffeurRouteImport.update({
+  id: '/services/hourly-chauffeur',
+  path: '/services/hourly-chauffeur',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -87,6 +93,7 @@ export interface FileRoutesByFullPath {
   '/photo-credits': typeof PhotoCreditsRoute
   '/airports/$slug': typeof AirportsSlugRoute
   '/services/city-to-city-transfers': typeof ServicesCityToCityTransfersRoute
+  '/services/hourly-chauffeur': typeof ServicesHourlyChauffeurRoute
   '/airports/': typeof AirportsIndexRoute
   '/countries/': typeof CountriesIndexRoute
   '/services/': typeof ServicesIndexRoute
@@ -100,6 +107,7 @@ export interface FileRoutesByTo {
   '/photo-credits': typeof PhotoCreditsRoute
   '/airports/$slug': typeof AirportsSlugRoute
   '/services/city-to-city-transfers': typeof ServicesCityToCityTransfersRoute
+  '/services/hourly-chauffeur': typeof ServicesHourlyChauffeurRoute
   '/airports': typeof AirportsIndexRoute
   '/countries': typeof CountriesIndexRoute
   '/services': typeof ServicesIndexRoute
@@ -114,6 +122,7 @@ export interface FileRoutesById {
   '/photo-credits': typeof PhotoCreditsRoute
   '/airports/$slug': typeof AirportsSlugRoute
   '/services/city-to-city-transfers': typeof ServicesCityToCityTransfersRoute
+  '/services/hourly-chauffeur': typeof ServicesHourlyChauffeurRoute
   '/airports/': typeof AirportsIndexRoute
   '/countries/': typeof CountriesIndexRoute
   '/services/': typeof ServicesIndexRoute
@@ -129,6 +138,7 @@ export interface FileRouteTypes {
     | '/photo-credits'
     | '/airports/$slug'
     | '/services/city-to-city-transfers'
+    | '/services/hourly-chauffeur'
     | '/airports/'
     | '/countries/'
     | '/services/'
@@ -142,6 +152,7 @@ export interface FileRouteTypes {
     | '/photo-credits'
     | '/airports/$slug'
     | '/services/city-to-city-transfers'
+    | '/services/hourly-chauffeur'
     | '/airports'
     | '/countries'
     | '/services'
@@ -155,6 +166,7 @@ export interface FileRouteTypes {
     | '/photo-credits'
     | '/airports/$slug'
     | '/services/city-to-city-transfers'
+    | '/services/hourly-chauffeur'
     | '/airports/'
     | '/countries/'
     | '/services/'
@@ -169,6 +181,7 @@ export interface RootRouteChildren {
   PhotoCreditsRoute: typeof PhotoCreditsRoute
   AirportsSlugRoute: typeof AirportsSlugRoute
   ServicesCityToCityTransfersRoute: typeof ServicesCityToCityTransfersRoute
+  ServicesHourlyChauffeurRoute: typeof ServicesHourlyChauffeurRoute
   AirportsIndexRoute: typeof AirportsIndexRoute
   CountriesIndexRoute: typeof CountriesIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
@@ -253,6 +266,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesCityToCityTransfersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/hourly-chauffeur': {
+      id: '/services/hourly-chauffeur'
+      path: '/services/hourly-chauffeur'
+      fullPath: '/services/hourly-chauffeur'
+      preLoaderRoute: typeof ServicesHourlyChauffeurRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -265,6 +285,7 @@ const rootRouteChildren: RootRouteChildren = {
   PhotoCreditsRoute: PhotoCreditsRoute,
   AirportsSlugRoute: AirportsSlugRoute,
   ServicesCityToCityTransfersRoute: ServicesCityToCityTransfersRoute,
+  ServicesHourlyChauffeurRoute: ServicesHourlyChauffeurRoute,
   AirportsIndexRoute: AirportsIndexRoute,
   CountriesIndexRoute: CountriesIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,

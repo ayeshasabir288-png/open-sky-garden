@@ -1,0 +1,147 @@
+@reference "../../../styles.css";
+.page {
+  @apply text-navy;
+}
+.hero {
+  @apply relative isolate overflow-hidden bg-navy text-white;
+  padding: 10rem 0 8rem;
+}
+.hero img,
+.hero::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 65% center;
+  z-index: -2;
+}
+.hero::before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(90deg, #06182afc, #06182ae6 32%, #06182ab0 52%, #06182a08 76%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero img {
+    animation: arrive 4.8s ease-out both;
+  }
+}
+@keyframes arrive {
+  from {
+    transform: scale(1.035);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@media (max-width: 1023px) {
+  .hero {
+    padding: 8rem 0 48vw;
+  }
+  .hero img,
+  .hero::before {
+    top: auto;
+    height: 56vw;
+    object-position: right;
+  }
+  .hero::before {
+    background: linear-gradient(var(--navy), transparent 38%, #06182a26);
+  }
+}
+.button {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-center font-semibold text-white transition-colors hover:bg-primary/90;
+}
+.wrap {
+  @apply mx-auto max-w-6xl px-5 py-16 sm:px-6 lg:py-24;
+}
+.title {
+  @apply mb-10 text-center text-3xl font-bold tracking-tight text-balance sm:text-4xl;
+}
+.form {
+  @apply mt-6 grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-4;
+}
+.form label {
+  @apply min-w-0 text-sm font-semibold;
+}
+.form :is(input, select, textarea) {
+  @apply mt-2 block h-12 w-full min-w-0 rounded-xl border bg-white px-3 py-3 text-base font-normal focus:outline-primary;
+}
+.form button {
+  @apply self-center text-sm;
+}
+.link {
+  @apply font-semibold text-primary underline underline-offset-4;
+}
+.grid {
+  @apply grid gap-6 sm:grid-cols-2 lg:grid-cols-3;
+}
+.card {
+  @apply flex flex-col overflow-hidden rounded-3xl border bg-white shadow-sm;
+}
+.card h3,
+.timeline h3 {
+  @apply text-xl font-bold;
+}
+.card p {
+  @apply mt-3 leading-7 text-muted-foreground;
+}
+.timeline {
+  @apply relative grid gap-9 lg:grid-cols-5 lg:gap-4 lg:text-center;
+}
+.timeline::before {
+  content: "";
+  @apply absolute top-7 bottom-12 left-7 border-l border-white/30 lg:right-[10%] lg:bottom-auto lg:left-[10%] lg:border-t;
+}
+.timeline li {
+  @apply relative pl-20 lg:pl-0;
+}
+.timeline span {
+  @apply absolute top-0 left-0 mx-auto mb-5 grid size-14 place-items-center rounded-full border border-primary-bright bg-navy text-primary-bright lg:static;
+}
+.timeline time {
+  @apply mb-2 block text-2xl font-bold text-primary-bright;
+}
+.timeline p {
+  @apply mt-2 text-white/75;
+}
+.table {
+  @apply w-full table-fixed overflow-hidden rounded-2xl text-left;
+}
+.table :is(th, td) {
+  @apply border-b bg-slate-50 p-4 align-top;
+}
+.table td:first-of-type {
+  @apply bg-[#effbf8];
+}
+.table thead th {
+  @apply bg-navy text-white;
+}
+@media (max-width: 767px) {
+  .table,
+  .table tbody,
+  .table tr,
+  .table :is(th, td) {
+    display: block;
+  }
+  .table thead {
+    @apply sr-only;
+  }
+  .table tbody th {
+    @apply bg-navy text-white;
+  }
+}
+.page :global(.fleet-pending .fleet-card),
+.page :global(.fleet-pending .fleet-card .fleet-img) {
+  opacity: 1;
+}
+@media (max-width: 380px) {
+  .page :global(.fleet-scroller) + div {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .page :global(.fleet-scroller) + div > div:first-of-type {
+    order: 1;
+    flex-basis: 100%;
+    justify-content: center;
+  }
+}
