@@ -19,6 +19,7 @@ import { Route as AirportsIndexRouteImport } from './routes/airports.index'
 import { Route as AirportsSlugRouteImport } from './routes/airports.$slug'
 import { Route as CountriesIndexRouteImport } from './routes/countries.index'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
+import { Route as ServicesBusinessExecutiveTransfersRouteImport } from './routes/services.business-executive-transfers'
 import { Route as ServicesCityToCityTransfersRouteImport } from './routes/services.city-to-city-transfers'
 import { Route as ServicesHourlyChauffeurRouteImport } from './routes/services.hourly-chauffeur'
 import { Route as ServicesPrivateChauffeurRouteImport } from './routes/services.private-chauffeur'
@@ -73,6 +74,12 @@ const ServicesIndexRoute = ServicesIndexRouteImport.update({
   path: '/services/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesBusinessExecutiveTransfersRoute =
+  ServicesBusinessExecutiveTransfersRouteImport.update({
+    id: '/services/business-executive-transfers',
+    path: '/services/business-executive-transfers',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ServicesCityToCityTransfersRoute =
   ServicesCityToCityTransfersRouteImport.update({
     id: '/services/city-to-city-transfers',
@@ -99,6 +106,7 @@ export interface FileRoutesByFullPath {
   '/fleet': typeof FleetRoute
   '/photo-credits': typeof PhotoCreditsRoute
   '/airports/$slug': typeof AirportsSlugRoute
+  '/services/business-executive-transfers': typeof ServicesBusinessExecutiveTransfersRoute
   '/services/city-to-city-transfers': typeof ServicesCityToCityTransfersRoute
   '/services/hourly-chauffeur': typeof ServicesHourlyChauffeurRoute
   '/services/private-chauffeur': typeof ServicesPrivateChauffeurRoute
@@ -114,6 +122,7 @@ export interface FileRoutesByTo {
   '/fleet': typeof FleetRoute
   '/photo-credits': typeof PhotoCreditsRoute
   '/airports/$slug': typeof AirportsSlugRoute
+  '/services/business-executive-transfers': typeof ServicesBusinessExecutiveTransfersRoute
   '/services/city-to-city-transfers': typeof ServicesCityToCityTransfersRoute
   '/services/hourly-chauffeur': typeof ServicesHourlyChauffeurRoute
   '/services/private-chauffeur': typeof ServicesPrivateChauffeurRoute
@@ -130,6 +139,7 @@ export interface FileRoutesById {
   '/fleet': typeof FleetRoute
   '/photo-credits': typeof PhotoCreditsRoute
   '/airports/$slug': typeof AirportsSlugRoute
+  '/services/business-executive-transfers': typeof ServicesBusinessExecutiveTransfersRoute
   '/services/city-to-city-transfers': typeof ServicesCityToCityTransfersRoute
   '/services/hourly-chauffeur': typeof ServicesHourlyChauffeurRoute
   '/services/private-chauffeur': typeof ServicesPrivateChauffeurRoute
@@ -147,6 +157,7 @@ export interface FileRouteTypes {
     | '/fleet'
     | '/photo-credits'
     | '/airports/$slug'
+    | '/services/business-executive-transfers'
     | '/services/city-to-city-transfers'
     | '/services/hourly-chauffeur'
     | '/services/private-chauffeur'
@@ -162,6 +173,7 @@ export interface FileRouteTypes {
     | '/fleet'
     | '/photo-credits'
     | '/airports/$slug'
+    | '/services/business-executive-transfers'
     | '/services/city-to-city-transfers'
     | '/services/hourly-chauffeur'
     | '/services/private-chauffeur'
@@ -177,6 +189,7 @@ export interface FileRouteTypes {
     | '/fleet'
     | '/photo-credits'
     | '/airports/$slug'
+    | '/services/business-executive-transfers'
     | '/services/city-to-city-transfers'
     | '/services/hourly-chauffeur'
     | '/services/private-chauffeur'
@@ -193,6 +206,7 @@ export interface RootRouteChildren {
   FleetRoute: typeof FleetRoute
   PhotoCreditsRoute: typeof PhotoCreditsRoute
   AirportsSlugRoute: typeof AirportsSlugRoute
+  ServicesBusinessExecutiveTransfersRoute: typeof ServicesBusinessExecutiveTransfersRoute
   ServicesCityToCityTransfersRoute: typeof ServicesCityToCityTransfersRoute
   ServicesHourlyChauffeurRoute: typeof ServicesHourlyChauffeurRoute
   ServicesPrivateChauffeurRoute: typeof ServicesPrivateChauffeurRoute
@@ -273,6 +287,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/business-executive-transfers': {
+      id: '/services/business-executive-transfers'
+      path: '/services/business-executive-transfers'
+      fullPath: '/services/business-executive-transfers'
+      preLoaderRoute: typeof ServicesBusinessExecutiveTransfersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/city-to-city-transfers': {
       id: '/services/city-to-city-transfers'
       path: '/services/city-to-city-transfers'
@@ -305,6 +326,8 @@ const rootRouteChildren: RootRouteChildren = {
   FleetRoute: FleetRoute,
   PhotoCreditsRoute: PhotoCreditsRoute,
   AirportsSlugRoute: AirportsSlugRoute,
+  ServicesBusinessExecutiveTransfersRoute:
+    ServicesBusinessExecutiveTransfersRoute,
   ServicesCityToCityTransfersRoute: ServicesCityToCityTransfersRoute,
   ServicesHourlyChauffeurRoute: ServicesHourlyChauffeurRoute,
   ServicesPrivateChauffeurRoute: ServicesPrivateChauffeurRoute,
