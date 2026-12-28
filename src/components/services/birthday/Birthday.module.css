@@ -1,0 +1,194 @@
+@reference "../../../styles.css";
+.page {
+  @apply text-navy;
+}
+.hero {
+  @apply relative isolate overflow-hidden bg-navy text-white;
+  padding: 9rem 0 7rem;
+}
+.hero img,
+.hero::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 78% center;
+  z-index: -2;
+}
+.hero::before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(90deg, #06182afc, #06182ae6 32%, #06182ac9 46%, #06182a08 69%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero img {
+    animation: arrive 4.8s ease-out both;
+  }
+}
+@keyframes arrive {
+  from {
+    transform: scale(1.035);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@media (max-width: 1023px) {
+  .hero {
+    padding: 8rem 0 55vw;
+  }
+  .hero img,
+  .hero::before {
+    top: auto;
+    height: 61vw;
+    object-position: 100% center;
+  }
+  .hero::before {
+    background: linear-gradient(var(--navy), transparent 27%, #06182a26);
+  }
+}
+.button {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-center font-semibold text-white transition-colors hover:bg-primary/90;
+}
+.wrap {
+  @apply mx-auto max-w-6xl px-5 py-16 sm:px-6 lg:py-24;
+}
+.title {
+  @apply mb-10 text-center text-3xl font-bold tracking-tight text-balance sm:text-4xl;
+}
+.fields {
+  @apply mt-6 grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-4;
+}
+.fields label svg {
+  @apply text-primary;
+}
+.fields label {
+  @apply flex items-center gap-2 min-w-0 text-sm font-semibold;
+}
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .fields label {
+    min-height: 2.5rem;
+    align-items: flex-end;
+  }
+}
+.fields :is(input, select, textarea) {
+  @apply mt-2 block h-12 w-full min-w-0 rounded-xl border bg-white px-3 py-3 text-base font-normal focus:outline-primary;
+}
+
+.link {
+  @apply font-semibold text-primary underline underline-offset-4;
+}
+.table {
+  @apply w-full table-fixed [overflow-wrap:anywhere] overflow-hidden rounded-2xl text-left;
+}
+.table :is(th, td) {
+  @apply border-b bg-slate-50 p-4 align-top;
+}
+.table td:first-of-type {
+  @apply bg-[#effbf8];
+}
+.table thead th {
+  @apply bg-navy text-white;
+}
+@media (max-width: 1023px) {
+  .table,
+  .table tbody,
+  .table tr,
+  .table :is(th, td) {
+    display: block;
+  }
+  .table thead {
+    @apply sr-only;
+  }
+  .table tbody th {
+    @apply bg-navy text-white;
+  }
+}
+.page :global(.fleet-pending .fleet-card),
+.page :global(.fleet-pending .fleet-card .fleet-img) {
+  opacity: 1;
+  translate: none;
+}
+@media (max-width: 380px) {
+  .page :global(.fleet-scroller) + div {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .page :global(.fleet-scroller) + div > div:first-of-type {
+    order: 1;
+    flex-basis: 100%;
+    justify-content: center;
+  }
+}
+
+.title::before {
+  content: "";
+  display: block;
+  width: 4rem;
+  height: 2px;
+  background: linear-gradient(90deg, #df8877 42%, transparent 42% 48%, #be9958 48%);
+  margin: 0 auto 1.25rem;
+}
+.occasion {
+  @apply flex flex-col overflow-hidden rounded-3xl border bg-white shadow-sm;
+}
+@media (min-width: 1024px) {
+  .occasion:first-child,
+  .occasion:nth-child(4),
+  .occasion:nth-child(5) {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .occasion:nth-child(4) > div:first-child {
+    order: 2;
+  }
+  .occasion:nth-child(1) > div:last-child,
+  .occasion:nth-child(4) > div:last-child,
+  .occasion:nth-child(5) > div:last-child {
+    justify-content: center;
+    padding: 2rem;
+  }
+  .occasion p {
+    flex: initial;
+  }
+  .occasion:nth-child(5) img {
+    object-position: 75% center;
+  }
+}
+.line {
+  @apply grid gap-5 md:grid-cols-2 lg:grid-cols-3;
+  counter-reset: stop;
+}
+.line li {
+  @apply rounded-3xl bg-white p-6 shadow-sm border-t-2 border-[#d6b071];
+  counter-increment: stop;
+}
+.line li::before {
+  content: "0" counter(stop);
+  @apply float-right text-4xl font-bold text-[#ffe0d6];
+}
+.line svg {
+  @apply mb-5 size-12 rounded-full bg-[#ffede6] p-3 text-[#a24335];
+}
+.line li:last-child {
+  @apply bg-[#e6f9f5] border-primary;
+}
+.line li:last-child::before {
+  @apply text-[#bce6de];
+}
+.city {
+  @apply relative isolate flex min-h-72 flex-col justify-end overflow-hidden rounded-3xl bg-navy p-6 text-white;
+}
+.city img {
+  height: 184px;
+}
+.city h3 {
+  margin-top: 9rem;
+}
+.city::before {
+  content: "";
+  @apply absolute inset-0 -z-10;
+  background: linear-gradient(transparent 94px, var(--navy) 184px);
+}

@@ -412,6 +412,38 @@ export const PHOTO_CREDIT_GROUPS: PhotoCreditGroup[] = [
     ],
   },
   {
+    id: "birthday-taxi-service",
+    title: "Birthday Taxi Service",
+    entries: [
+      {
+        id: "birthday-arrivals",
+        title:
+          "Birthday guests, chauffeur welcome, celebration sedan, family arrival and evening departure",
+        credit: "AI illustrations created with OpenAI for Europe Airport Taxi",
+        source: "https://europeairporttaxi.com/services/birthday-taxi-service/",
+        sourceLabel: "Private transfer illustrations",
+        license:
+          "Illustrative scenes only. No actual staff, passengers or venue partnerships are depicted.",
+        changes: "Cropped, resized and converted to responsive WebP.",
+      },
+      {
+        id: "birthday-cards",
+        title:
+          "Children’s party, adult birthday, milestone, group, chauffeur and return collection",
+        credit: "AI illustrations created with OpenAI for Europe Airport Taxi",
+        source: "https://europeairporttaxi.com/services/birthday-taxi-service/",
+        sourceLabel: "Passenger transport cards",
+        license: "Illustrations only. Vehicles, decorations and venues are examples only.",
+        changes: "Individual scenes cropped, resized and converted to WebP.",
+      },
+      { ...chauffeurFleet, id: "birthday-fleet" },
+      attribution(DESTINATION_PHOTOS["FRA"]!["Frankfurt city centre"]!, "birthday-frankfurt"),
+      ...chauffeurPhotos
+        .filter((entry) => entry.id !== "heathrow-lhr-westminster")
+        .map((entry) => ({ ...entry, id: "birthday-" + entry.id })),
+    ],
+  },
+  {
     id: "casino-taxi-service",
     title: "Casino Taxi Service",
     entries: [
