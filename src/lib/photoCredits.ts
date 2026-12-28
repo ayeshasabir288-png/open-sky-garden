@@ -100,7 +100,7 @@ const premiumGroups = [
   ["heathrow", "London Heathrow Airport guide", "LHR"],
 ] as const;
 
-const hourlyPhotos = [
+const chauffeurPhotos = [
   ...parisCredits,
   ...amsterdamCredits,
   ...barcelonaCredits,
@@ -117,6 +117,14 @@ const hourlyPhotos = [
   ].includes(id),
 );
 
+const chauffeurFleet = {
+  title: "Five chauffeur vehicle categories",
+  credit: "AI-generated fleet illustrations",
+  source: "https://europeairporttaxi.com/photo-credits/#fleet-illustrations-title",
+  sourceLabel: "Individual fleet illustration credits",
+  license: "Illustrative examples only. Actual vehicles are subject to confirmation.",
+  changes: "Reused without modification.",
+};
 const hourlyCredits: PhotoCreditGroup = {
   id: "hourly-chauffeur",
   title: "Hourly Chauffeur Service",
@@ -143,17 +151,9 @@ const hourlyCredits: PhotoCreditGroup = {
       changes:
         "Cropped and resized from the original Services illustrations for responsive WebP display.",
     },
-    {
-      id: "hourly-fleet",
-      title: "Five chauffeur vehicle categories",
-      credit: "AI-generated fleet illustrations",
-      source: "https://europeairporttaxi.com/photo-credits/#fleet-illustrations-title",
-      sourceLabel: "Individual fleet illustration credits",
-      license: "Illustrative examples only. Actual vehicles are subject to confirmation.",
-      changes: "Reused without modification.",
-    },
+    { ...chauffeurFleet, id: "hourly-fleet" },
     attribution(DESTINATION_PHOTOS["FRA"]!["Frankfurt city centre"]!, "hourly-frankfurt"),
-    ...hourlyPhotos.map((entry) => ({ ...entry, id: "hourly-" + entry.id })),
+    ...chauffeurPhotos.map((entry) => ({ ...entry, id: "hourly-" + entry.id })),
   ],
 };
 
@@ -205,4 +205,34 @@ export const PHOTO_CREDIT_GROUPS: PhotoCreditGroup[] = [
     entries: SERVICES_GENERATED_CREDITS,
   },
   hourlyCredits,
+  {
+    id: "private-chauffeur",
+    title: "Private Chauffeur Service",
+    entries: [
+      {
+        id: "private-journey-scenes",
+        title: "Hotel arrival, chauffeur welcome, passenger cabin and evening at the opera house",
+        credit: "AI illustrations created with OpenAI for Europe Airport Taxi",
+        source: "https://europeairporttaxi.com/services/private-chauffeur/",
+        sourceLabel: "Private Chauffeur Service illustrations",
+        license:
+          "Illustrative scenes only. No actual customers, staff, hotel partnerships or vehicle interiors are represented.",
+        changes: "Composed for this page, cropped and resized into responsive WebP files.",
+      },
+      {
+        id: "private-occasion-scenes",
+        title:
+          "Airport meeting, executive guests, city journeys, hourly hire, alpine road and wedding",
+        credit: "AI illustrations created with OpenAI for Europe Airport Taxi",
+        source: "https://europeairporttaxi.com/services/private-chauffeur/",
+        sourceLabel: "Private chauffeur service cards",
+        license:
+          "Illustrative scenes only. These images do not establish service coverage or vehicle availability.",
+        changes: "Individual scenes cropped, resized and converted to WebP.",
+      },
+      { ...chauffeurFleet, id: "private-fleet" },
+      attribution(DESTINATION_PHOTOS["FRA"]!["Frankfurt city centre"]!, "private-frankfurt"),
+      ...chauffeurPhotos.map((entry) => ({ ...entry, id: "private-" + entry.id })),
+    ],
+  },
 ];

@@ -231,14 +231,17 @@ function ServiceCard({
         </p>
         {service.id === "airport-transfers" ||
         service.id === "city-to-city-transfers" ||
-        service.id === "hourly-chauffeur" ? (
+        service.id === "hourly-chauffeur" ||
+        service.id === "private-chauffeur" ? (
           <Link
             to={
               service.id === "airport-transfers"
                 ? "/airports/"
                 : service.id === "hourly-chauffeur"
                   ? "/services/hourly-chauffeur/"
-                  : "/services/city-to-city-transfers/"
+                  : service.id === "private-chauffeur"
+                    ? "/services/private-chauffeur/"
+                    : "/services/city-to-city-transfers/"
             }
             aria-label={`Explore ${service.name}`}
             className={`mt-6 inline-flex min-h-11 items-center justify-between gap-3 border-t pt-4 font-semibold ${occasion ? "border-navy-foreground/15 text-primary-bright" : "border-border text-primary"}`}
