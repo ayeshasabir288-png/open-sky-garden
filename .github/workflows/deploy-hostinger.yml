@@ -1,11 +1,6 @@
-name: Deploy to Hostinger temporary site
+name: Deploy to Hostinger production
 
-# Deploy on pushes to main and on manual Run workflow requests.
-# Rollback: if a deployment fails or the site is unhealthy, use hPanel → Websites →
-# Manage → Deployments → select the last Completed deployment → Redeploy →
-# Deployment settings → Use previous files → Save and redeploy. Verify the
-# X-Robots-Tag: noindex, nofollow header after rollback. Do not change DNS or
-# touch the production WordPress site.
+# A merge to main publishes immediately. See deployment/hostinger-production.md.
 
 on:
   push:
@@ -17,17 +12,18 @@ permissions:
   contents: read
 
 concurrency:
-  group: hostinger-temporary-deploy
+  group: hostinger-production-deploy
   cancel-in-progress: false
 
 env:
   HOSTINGER_API_BASE: https://developers.hostinger.com
   HOSTINGER_USERNAME: u384843201
-  HOSTINGER_DOMAIN: mannered-mediumblue-dolphin-07.hostingersite.com
-  ARCHIVE_PATH: open-sky-garden-main.zip
+  HOSTINGER_DOMAIN: europeairporttaxi.com
+  ARCHIVE_PATH: open-sky-garden-${{ github.sha }}.zip
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -43,25 +39,29 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p build-artifact
-          zip -q -r "build-artifact/${ARCHIVE_PATH}" . \
-            -x 'node_modules/*' \
-            '.output/*' \
-            '.git/*' \
-            '.github/workflows/*' \
-            'build-artifact/*' \
-            '*.log' \
-            '*.tmp' \
-            '*.temp' \
-            '*.bak' \
-            '.env' \
-            '.env.*' \
-            '*.pem' \
-            '*.key' \
-            '*.pfx' \
-            '*.p12' \
-            '.DS_Store' \
-            'Thumbs.db'
-          test -s "build-artifact/${ARCHIVE_PATH}"
+          archive="build-artifact/${ARCHIVE_PATH}"
+          git archive --format=zip --output="$archive" "$GITHUB_SHA" -- \
+            src public package.json bun.lock bunfig.toml components.json tsconfig.json vite.config.ts
+          unzip -tq "$archive"
+          unzip -Z1 "$archive" > "$RUNNER_TEMP/manifest"
+          if grep -Ei '(^|/)(\.htaccess|\.env|\.git|node_modules|\.output|deployment)([./]|$)|\.(pem|key|pfx|p12|bak|zip)$' "$RUNNER_TEMP/manifest"; then
+            echo "Unexpected hosting configuration or sensitive file in archive" >&2
+            exit 1
+          fi
+          for airport in frankfurt paris amsterdam barcelona rome heathrow; do
+            grep -Fxq "src/lib/airports/${airport}Landing.ts" "$RUNNER_TEMP/manifest"
+          done
+          sha256sum "$archive"
+
+      - name: Verify live protection and current main before upload
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$HOSTINGER_DOMAIN" = europeairporttaxi.com
+          bash deployment/check-hostinger.sh before
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
 
       - name: Generate Hostinger upload credentials
         shell: bash
@@ -169,8 +169,7 @@ jobs:
         run: |
           set -euo pipefail
           status_file="$(mktemp)"
-          log_file="$(mktemp)"
-          trap 'rm -f "$status_file" "$log_file"' EXIT
+          trap 'rm -f "$status_file"' EXIT
           build_state="unknown"
 
           for attempt in $(seq 1 40); do
@@ -187,11 +186,6 @@ jobs:
             fi
 
             if [ "$build_state" = "failed" ]; then
-              curl --silent --show-error --fail \
-                --header "Authorization: Bearer ${HOSTINGER_API_TOKEN}" \
-                --output "$log_file" \
-                "${HOSTINGER_API_BASE}/api/hosting/v1/accounts/${HOSTINGER_USERNAME}/websites/${HOSTINGER_DOMAIN}/nodejs/builds/${BUILD_UUID}/logs" || true
-              jq -r '.logs // .message // .' "$log_file" 2>/dev/null | tail -n 80 || true
               echo "Hostinger build ${BUILD_UUID} failed" >&2
               exit 1
             fi
@@ -204,69 +198,10 @@ jobs:
             exit 1
           fi
 
-      - name: Restore temporary-site noindex headers
+      # Hostinger owns Passenger. Never upload or replace public_html/.htaccess.
+      - name: Verify live pages and indexing protection
         shell: bash
-        run: |
-          set -euo pipefail
-          cp deployment/hostinger-temporary/.htaccess.example "$RUNNER_TEMP/.htaccess"
-
-          size="$(wc -c < "$RUNNER_TEMP/.htaccess" | tr -d ' ')"
-
-          curl --silent --show-error --fail \
-            --request POST \
-            --header "Tus-Resumable: 1.0.0" \
-            --header "Upload-Length: ${size}" \
-            --header "Upload-Offset: 0" \
-            --header "X-Auth: ${UPLOAD_AUTH_KEY}" \
-            --header "X-Auth-Rest: ${UPLOAD_REST_AUTH_KEY}" \
-            --output /dev/null \
-            "${UPLOAD_URL}/.htaccess?override=true"
-
-          curl --silent --show-error --fail \
-            --request PATCH \
-            --header "Tus-Resumable: 1.0.0" \
-            --header "Content-Type: application/offset+octet-stream" \
-            --header "Upload-Offset: 0" \
-            --header "X-Auth: ${UPLOAD_AUTH_KEY}" \
-            --header "X-Auth-Rest: ${UPLOAD_REST_AUTH_KEY}" \
-            --data-binary "@${RUNNER_TEMP}/.htaccess" \
-            --output /dev/null \
-            "${UPLOAD_URL}/.htaccess?override=true"
-
-          echo "Restored temporary-site .htaccess with noindex header"
-
-      - name: Verify noindex protection
-        shell: bash
-        run: |
-          set -euo pipefail
-          header_file="$(mktemp)"
-          trap 'rm -f "$header_file"' EXIT
-          found="false"
-
-          for attempt in 1 2 3; do
-            : > "$header_file"
-            curl --silent --show-error --fail --location \
-              --max-time 30 \
-              --header "Cache-Control: no-cache" \
-              --dump-header "$header_file" \
-              --output /dev/null \
-              "https://${HOSTINGER_DOMAIN}/"
-
-            if grep -qi '^x-robots-tag:[[:space:]]*noindex,[[:space:]]*nofollow' "$header_file"; then
-              found="true"
-              break
-            fi
-
-            echo "Noindex header not visible yet (attempt ${attempt})"
-            sleep 10
-          done
-
-          if [ "$found" != "true" ]; then
-            echo "X-Robots-Tag noindex protection was not visible after deployment" >&2
-            exit 1
-          fi
-
-          echo "Verified X-Robots-Tag: noindex, nofollow on ${HOSTINGER_DOMAIN}"
+        run: bash deployment/check-hostinger.sh after
 
       - name: Deployment summary
         shell: bash
@@ -279,19 +214,7 @@ jobs:
             echo "- Noindex protection: verified"
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Document rollback on failure
+      - name: Report recovery instructions
         if: failure()
-        shell: bash
         run: |
-          cat <<'EOF'
-          Deployment failed or verification did not pass.
-
-          Rollback procedure:
-          1. Open hPanel, then Websites, then Manage for the temporary site.
-          2. Open Deployments and select the most recent Completed deployment.
-          3. Choose Redeploy, then Deployment settings.
-          4. Select Use previous files and choose Save and redeploy.
-          5. Confirm the site loads and X-Robots-Tag: noindex, nofollow is present.
-
-          Do not change DNS and do not touch the production WordPress site.
-          EOF
+          echo "::error::Check hPanel deployment status first. If production changed, follow deployment/hostinger-production.md. Never restore the temporary template."
