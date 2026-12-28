@@ -64,9 +64,6 @@ export function AirportsDirectory() {
               </a>
             </Button>
           </div>
-          <p className="absolute right-4 bottom-3 rounded-full bg-overlay/70 px-2.5 py-1 text-[11px] font-medium text-navy-foreground sm:right-6">
-            Illustrative airport panorama
-          </p>
         </section>
         <section
           id="airport-list"
