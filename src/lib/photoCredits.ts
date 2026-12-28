@@ -297,4 +297,36 @@ export const PHOTO_CREDIT_GROUPS: PhotoCreditGroup[] = [
         .map((entry) => ({ ...entry, id: "family-" + entry.id })),
     ],
   },
+  {
+    id: "wedding-taxi-service",
+    title: "Wedding Taxi Service",
+    entries: [
+      {
+        id: "wedding-arrivals",
+        title: "Château hero, bridal welcome, wedding sedan, guest minivan and evening farewell",
+        credit: "AI illustrations created with OpenAI for Europe Airport Taxi",
+        source: "https://europeairporttaxi.com/services/wedding-taxi-service/",
+        sourceLabel: "Wedding transfer illustrations",
+        license:
+          "Illustrative scenes only. No actual passengers, staff or venue partnerships are depicted.",
+        changes: "Cropped and resized for responsive WebP display.",
+      },
+      {
+        id: "wedding-services",
+        title:
+          "Bridal car, groomsmen, guests, chapel departure, airport arrivals and reception departure",
+        credit: "AI illustrations created with OpenAI for Europe Airport Taxi",
+        source: "https://europeairporttaxi.com/services/wedding-taxi-service/",
+        sourceLabel: "Wedding service cards",
+        license:
+          "Illustrations only. Vehicle layouts and destinations do not establish availability.",
+        changes: "Individual scenes cropped, resized and converted to WebP.",
+      },
+      { ...chauffeurFleet, id: "wedding-fleet" },
+      attribution(DESTINATION_PHOTOS["FRA"]!["Frankfurt city centre"]!, "wedding-frankfurt"),
+      ...chauffeurPhotos
+        .filter((entry) => entry.id !== "heathrow-lhr-westminster")
+        .map((entry) => ({ ...entry, id: "wedding-" + entry.id })),
+    ],
+  },
 ];

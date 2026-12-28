@@ -180,6 +180,7 @@ function ServiceCard({
   occasion?: boolean;
   featured?: boolean;
 }) {
+  const displayName = service.id === "wedding-chauffeur" ? "Wedding Taxi Service" : service.name;
   const Icon = SERVICE_ICONS[service.id] ?? CarFront;
   return (
     <article
@@ -222,7 +223,7 @@ function ServiceCard({
         <h3
           className={`${featured ? "text-2xl lg:text-3xl" : "text-xl"} font-extrabold leading-snug ${occasion ? "text-navy-foreground" : "text-navy"}`}
         >
-          {service.name}
+          {displayName}
         </h3>
         <p
           className={`mt-3 flex-1 text-[15px] leading-6 ${occasion ? "text-navy-foreground/70" : "text-muted-foreground"}`}
@@ -234,7 +235,8 @@ function ServiceCard({
         service.id === "hourly-chauffeur" ||
         service.id === "private-chauffeur" ||
         service.id === "business-travel" ||
-        service.id === "group-transportation" ? (
+        service.id === "group-transportation" ||
+        service.id === "wedding-chauffeur" ? (
           <Link
             to={
               service.id === "airport-transfers"
@@ -245,11 +247,13 @@ function ServiceCard({
                     ? "/services/private-chauffeur/"
                     : service.id === "business-travel"
                       ? "/services/business-executive-transfers/"
-                      : service.id === "group-transportation"
-                        ? "/services/family-group-transfers/"
-                        : "/services/city-to-city-transfers/"
+                      : service.id === "wedding-chauffeur"
+                        ? "/services/wedding-taxi-service/"
+                        : service.id === "group-transportation"
+                          ? "/services/family-group-transfers/"
+                          : "/services/city-to-city-transfers/"
             }
-            aria-label={`Explore ${service.name}`}
+            aria-label={`Explore ${displayName}`}
             className={`mt-6 inline-flex min-h-11 items-center justify-between gap-3 border-t pt-4 font-semibold ${occasion ? "border-navy-foreground/15 text-primary-bright" : "border-border text-primary"}`}
           >
             Explore Service <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
@@ -257,7 +261,7 @@ function ServiceCard({
         ) : (
           <a
             href="#book"
-            aria-label={`Explore ${service.name}: go to the journey planner`}
+            aria-label={`Explore ${displayName}: go to the journey planner`}
             className={`mt-6 inline-flex min-h-11 items-center justify-between gap-3 border-t pt-4 font-semibold ${occasion ? "border-navy-foreground/15 text-primary-bright" : "border-border text-primary"}`}
           >
             Explore Service{" "}
