@@ -16,6 +16,13 @@ import {
   barcelonaImageAlt,
 } from "./barcelonaSeo";
 import { romeTitle, romeDescription, romeHero, romeImageAlt, romeGraph } from "./romeSeo";
+import {
+  heathrowTitle,
+  heathrowDescription,
+  heathrowHero,
+  heathrowImageAlt,
+  heathrowGraph,
+} from "./heathrowSeo";
 const SITE = "https://europeairporttaxi.com";
 export function notFoundHead() {
   const title = "Airport guide not found | Europe Airport Taxi";
@@ -70,7 +77,15 @@ export function airportHead(airport?: Airport) {
                 alt: parisImageAlt,
                 graph: parisGraph,
               }
-            : undefined;
+            : airport?.code === "LHR"
+              ? {
+                  title: heathrowTitle,
+                  description: heathrowDescription,
+                  hero: heathrowHero,
+                  alt: heathrowImageAlt,
+                  graph: heathrowGraph,
+                }
+              : undefined;
   const title = landing
     ? landing.title
     : isFrankfurt

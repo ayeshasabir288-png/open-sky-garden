@@ -18,7 +18,7 @@ import { BarcelonaAirportPage } from "./barcelona/BarcelonaAirportPage";
 import { AmsterdamAirportPage } from "./amsterdam/AmsterdamAirportPage";
 import { ParisAirportPage } from "./paris/ParisAirportPage";
 import { FrankfurtAirportPage } from "./frankfurt/FrankfurtAirportPage";
-import { PremiumAirportPage } from "./PremiumAirportPage";
+import { HeathrowAirportPage } from "./heathrow/HeathrowAirportPage";
 import {
   Bullets,
   Callout,
@@ -40,7 +40,6 @@ const contents = [
   ["gallery", "Photos"],
   ["faq", "Questions"],
 ];
-const premiumCodes = new Set(["LHR"]);
 
 export function AirportPage({ airport: a }: { airport: Airport }) {
   if (a.code === "FCO") return <RomeAirportPage airport={a} />;
@@ -48,7 +47,7 @@ export function AirportPage({ airport: a }: { airport: Airport }) {
   if (a.code === "AMS") return <AmsterdamAirportPage airport={a} />;
   if (a.code === "CDG") return <ParisAirportPage airport={a} />;
   if (a.code === "FRA") return <FrankfurtAirportPage airport={a} />;
-  if (premiumCodes.has(a.code)) return <PremiumAirportPage airport={a} />;
+  if (a.code === "LHR") return <HeathrowAirportPage airport={a} />;
   return (
     <>
       <SiteHeader homepage={false} />

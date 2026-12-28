@@ -1,0 +1,86 @@
+.options.options > div > div {
+  padding: 24px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #eefbf8, #fffbf4);
+  border: 1px solid #d8eeea;
+}
+.options.options svg {
+  position: static;
+  margin-bottom: 16px;
+  width: 32px;
+  height: 32px;
+}
+@media (max-width: 900px) {
+  .options.options > div {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .arrival.arrival img {
+    width: min(92%, 1330px);
+    object-position: 63% top;
+  }
+  .arrival.arrival::after {
+    background: linear-gradient(90deg, #081c31 23%, #081c31db 40%, #081c31cf 52%, transparent 69%);
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .arrival.arrival img {
+    object-position: 66% center;
+  }
+  .arrival.arrival::after {
+    background: linear-gradient(90deg, #081c31 16%, #081c31ed 40%, #081c31c9 52%, transparent 70%);
+  }
+}
+
+@media (min-width: 768px) {
+  .arrival.arrival img {
+    top: 44px;
+    height: calc(100% - 44px);
+    mask-image:
+      linear-gradient(to bottom, transparent, black 42px),
+      linear-gradient(to right, transparent, black 22%);
+    mask-composite: intersect;
+    transform-origin: 70% 10%;
+  }
+  .transport.transport th,
+  .transport.transport td {
+    padding: clamp(7px, 0.84vw, 13px);
+    overflow-wrap: anywhere;
+  }
+}
+
+/* The shared observer waits for 25% visibility. Keep its staggered movement
+   without hiding the first part of the fleet during a slow scroll. */
+.heathrow :global(.fleet-pending .fleet-card),
+.heathrow :global(.fleet-pending .fleet-card .fleet-img) {
+  opacity: 1;
+}
+
+.terminals {
+  margin: 1.25rem 0;
+  border-left: 3px solid #00978b;
+  padding: 1rem 1.25rem;
+  background: #effbf9;
+  border-radius: 0 1rem 1rem 0;
+}
+.terminals dt {
+  font-weight: 800;
+  color: #07334b;
+}
+.terminals dd {
+  margin: 0.3rem 0 0;
+  line-height: 1.6;
+  color: #41576b;
+}
+.terminals dt:not(:first-child) {
+  margin-top: 1rem;
+}
+@media (max-width: 767px) {
+  .arrival.arrival img {
+    object-position: 79% center;
+    height: calc(58vw + 38px);
+  }
+}
