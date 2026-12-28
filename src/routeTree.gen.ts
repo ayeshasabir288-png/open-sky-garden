@@ -21,6 +21,7 @@ import { Route as CountriesIndexRouteImport } from './routes/countries.index'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesCityToCityTransfersRouteImport } from './routes/services.city-to-city-transfers'
 import { Route as ServicesHourlyChauffeurRouteImport } from './routes/services.hourly-chauffeur'
+import { Route as ServicesPrivateChauffeurRouteImport } from './routes/services.private-chauffeur'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -83,6 +84,12 @@ const ServicesHourlyChauffeurRoute = ServicesHourlyChauffeurRouteImport.update({
   path: '/services/hourly-chauffeur',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesPrivateChauffeurRoute =
+  ServicesPrivateChauffeurRouteImport.update({
+    id: '/services/private-chauffeur',
+    path: '/services/private-chauffeur',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -94,6 +101,7 @@ export interface FileRoutesByFullPath {
   '/airports/$slug': typeof AirportsSlugRoute
   '/services/city-to-city-transfers': typeof ServicesCityToCityTransfersRoute
   '/services/hourly-chauffeur': typeof ServicesHourlyChauffeurRoute
+  '/services/private-chauffeur': typeof ServicesPrivateChauffeurRoute
   '/airports/': typeof AirportsIndexRoute
   '/countries/': typeof CountriesIndexRoute
   '/services/': typeof ServicesIndexRoute
@@ -108,6 +116,7 @@ export interface FileRoutesByTo {
   '/airports/$slug': typeof AirportsSlugRoute
   '/services/city-to-city-transfers': typeof ServicesCityToCityTransfersRoute
   '/services/hourly-chauffeur': typeof ServicesHourlyChauffeurRoute
+  '/services/private-chauffeur': typeof ServicesPrivateChauffeurRoute
   '/airports': typeof AirportsIndexRoute
   '/countries': typeof CountriesIndexRoute
   '/services': typeof ServicesIndexRoute
@@ -123,6 +132,7 @@ export interface FileRoutesById {
   '/airports/$slug': typeof AirportsSlugRoute
   '/services/city-to-city-transfers': typeof ServicesCityToCityTransfersRoute
   '/services/hourly-chauffeur': typeof ServicesHourlyChauffeurRoute
+  '/services/private-chauffeur': typeof ServicesPrivateChauffeurRoute
   '/airports/': typeof AirportsIndexRoute
   '/countries/': typeof CountriesIndexRoute
   '/services/': typeof ServicesIndexRoute
@@ -139,6 +149,7 @@ export interface FileRouteTypes {
     | '/airports/$slug'
     | '/services/city-to-city-transfers'
     | '/services/hourly-chauffeur'
+    | '/services/private-chauffeur'
     | '/airports/'
     | '/countries/'
     | '/services/'
@@ -153,6 +164,7 @@ export interface FileRouteTypes {
     | '/airports/$slug'
     | '/services/city-to-city-transfers'
     | '/services/hourly-chauffeur'
+    | '/services/private-chauffeur'
     | '/airports'
     | '/countries'
     | '/services'
@@ -167,6 +179,7 @@ export interface FileRouteTypes {
     | '/airports/$slug'
     | '/services/city-to-city-transfers'
     | '/services/hourly-chauffeur'
+    | '/services/private-chauffeur'
     | '/airports/'
     | '/countries/'
     | '/services/'
@@ -182,6 +195,7 @@ export interface RootRouteChildren {
   AirportsSlugRoute: typeof AirportsSlugRoute
   ServicesCityToCityTransfersRoute: typeof ServicesCityToCityTransfersRoute
   ServicesHourlyChauffeurRoute: typeof ServicesHourlyChauffeurRoute
+  ServicesPrivateChauffeurRoute: typeof ServicesPrivateChauffeurRoute
   AirportsIndexRoute: typeof AirportsIndexRoute
   CountriesIndexRoute: typeof CountriesIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
@@ -273,6 +287,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesHourlyChauffeurRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/private-chauffeur': {
+      id: '/services/private-chauffeur'
+      path: '/services/private-chauffeur'
+      fullPath: '/services/private-chauffeur'
+      preLoaderRoute: typeof ServicesPrivateChauffeurRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -286,6 +307,7 @@ const rootRouteChildren: RootRouteChildren = {
   AirportsSlugRoute: AirportsSlugRoute,
   ServicesCityToCityTransfersRoute: ServicesCityToCityTransfersRoute,
   ServicesHourlyChauffeurRoute: ServicesHourlyChauffeurRoute,
+  ServicesPrivateChauffeurRoute: ServicesPrivateChauffeurRoute,
   AirportsIndexRoute: AirportsIndexRoute,
   CountriesIndexRoute: CountriesIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,
