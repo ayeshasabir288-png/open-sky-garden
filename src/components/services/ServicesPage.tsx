@@ -181,11 +181,13 @@ function ServiceCard({
   featured?: boolean;
 }) {
   const displayName =
-    service.id === "night-party-transportation"
-      ? "Night Party Taxi Service"
-      : service.id === "wedding-chauffeur"
-        ? "Wedding Taxi Service"
-        : service.name;
+    service.id === "casino-transportation"
+      ? "Casino Taxi Service"
+      : service.id === "night-party-transportation"
+        ? "Night Party Taxi Service"
+        : service.id === "wedding-chauffeur"
+          ? "Wedding Taxi Service"
+          : service.name;
   const Icon = SERVICE_ICONS[service.id] ?? CarFront;
   return (
     <article
@@ -241,6 +243,7 @@ function ServiceCard({
         service.id === "private-chauffeur" ||
         service.id === "business-travel" ||
         service.id === "group-transportation" ||
+        service.id === "casino-transportation" ||
         service.id === "night-party-transportation" ||
         service.id === "wedding-chauffeur" ? (
           <Link
@@ -253,13 +256,15 @@ function ServiceCard({
                     ? "/services/private-chauffeur/"
                     : service.id === "business-travel"
                       ? "/services/business-executive-transfers/"
-                      : service.id === "night-party-transportation"
-                        ? "/services/night-party-taxi-service/"
-                        : service.id === "wedding-chauffeur"
-                          ? "/services/wedding-taxi-service/"
-                          : service.id === "group-transportation"
-                            ? "/services/family-group-transfers/"
-                            : "/services/city-to-city-transfers/"
+                      : service.id === "casino-transportation"
+                        ? "/services/casino-taxi-service/"
+                        : service.id === "night-party-transportation"
+                          ? "/services/night-party-taxi-service/"
+                          : service.id === "wedding-chauffeur"
+                            ? "/services/wedding-taxi-service/"
+                            : service.id === "group-transportation"
+                              ? "/services/family-group-transfers/"
+                              : "/services/city-to-city-transfers/"
             }
             aria-label={`Explore ${displayName}`}
             className={`mt-6 inline-flex min-h-11 items-center justify-between gap-3 border-t pt-4 font-semibold ${occasion ? "border-navy-foreground/15 text-primary-bright" : "border-border text-primary"}`}
