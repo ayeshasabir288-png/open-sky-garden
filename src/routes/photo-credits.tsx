@@ -45,7 +45,7 @@ function PhotoCreditsPage() {
           </h1>
           <p className="mt-5 max-w-3xl text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
             Creator, original source, licence and change information for the photographs used across
-            Europe Airport Taxi. Illustrative-image disclosures remain with the relevant images.
+            Europe Airport Taxi. This register also includes AI illustration disclosures.
           </p>
 
           <div className="mt-12 space-y-12">
@@ -53,7 +53,7 @@ function PhotoCreditsPage() {
               <section key={creditGroup.id} aria-labelledby={`${creditGroup.id}-title`}>
                 <h2
                   id={`${creditGroup.id}-title`}
-                  className="font-display text-2xl font-extrabold text-navy sm:text-3xl"
+                  className="scroll-mt-28 font-display text-2xl font-extrabold text-navy sm:text-3xl"
                 >
                   {creditGroup.title}
                 </h2>
