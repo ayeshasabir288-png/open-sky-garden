@@ -235,4 +235,35 @@ export const PHOTO_CREDIT_GROUPS: PhotoCreditGroup[] = [
       ...chauffeurPhotos.map((entry) => ({ ...entry, id: "private-" + entry.id })),
     ],
   },
+  {
+    id: "business-executive-transfers",
+    title: "Business Chauffeur Service",
+    entries: [
+      {
+        id: "business-journey-scenes",
+        title:
+          "Headquarters arrival, chauffeur welcome, executive passenger cabin and evening office transfer",
+        credit: "AI illustrations created with OpenAI for Europe Airport Taxi",
+        source: "https://europeairporttaxi.com/services/business-executive-transfers/",
+        sourceLabel: "Business Chauffeur Service illustrations",
+        license:
+          "Illustrative scenes only. No actual customers, staff, corporate partnerships or vehicle interiors are represented.",
+        changes: "Composed for this page, cropped and resized into responsive WebP files.",
+      },
+      {
+        id: "business-occasion-scenes",
+        title:
+          "Airport pickup, office meeting, roadshow, conference, executive passenger and visiting delegation",
+        credit: "AI illustrations created with OpenAI for Europe Airport Taxi",
+        source: "https://europeairporttaxi.com/services/business-executive-transfers/",
+        sourceLabel: "Corporate transportation cards",
+        license:
+          "Illustrative scenes only. These images do not establish service coverage or vehicle availability.",
+        changes: "Individual scenes cropped, resized and converted to WebP.",
+      },
+      { ...chauffeurFleet, id: "business-fleet" },
+      attribution(DESTINATION_PHOTOS["FRA"]!["Frankfurt city centre"]!, "business-frankfurt"),
+      ...chauffeurPhotos.map((entry) => ({ ...entry, id: "business-" + entry.id })),
+    ],
+  },
 ];
