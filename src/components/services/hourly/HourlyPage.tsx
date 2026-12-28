@@ -8,7 +8,7 @@ import { Reveal } from "@/components/home/primitives";
 import { hero, heroAlt } from "@/lib/hourly";
 import { Planner } from "./Planner";
 import { labels } from "./content";
-import { Comparison, Credits } from "./Details";
+import { Comparison } from "./Details";
 import { Faq } from "./Faq";
 import { occasions, cities, benefits, schedule, steps } from "./content";
 import styles from "./Hourly.module.css";
@@ -246,8 +246,13 @@ export function HourlyPage() {
             requirements.
           </p>
           <PlanLink />
+          <a
+            href="/photo-credits/#hourly-chauffeur-title"
+            className="absolute bottom-3 right-4 px-2 py-2 text-xs text-white/85 underline underline-offset-4 hover:text-white sm:right-6"
+          >
+            Photo credits
+          </a>
         </section>
-        <Credits />
       </main>
       <SiteFooter homepage={false} />
     </>

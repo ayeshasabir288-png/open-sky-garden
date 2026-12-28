@@ -74,16 +74,13 @@ export const schedule = [
     note: "Finish at the original entrance.",
   },
 ];
-export const cities: [string, string, string, string, string, string, string, string][] = [
+export const cities: [string, string, string, string, string][] = [
   [
     "Frankfurt",
     "Combine a morning in the banking district with an afternoon at Messe Frankfurt. Check the hall number before setting the drop-off time.",
     "frankfurt",
     frankfurt.url,
     "Frankfurt skyline above the river Main",
-    "Norbert Nagel",
-    "by-sa/4.0",
-    "Frankfurt_Skyline_with_river_Main_2014.jpg",
   ],
   [
     "Paris",
@@ -91,9 +88,6 @@ export const cities: [string, string, string, string, string, string, string, st
     "paris-cdg",
     "/images/paris-cdg/seine.webp",
     "Eiffel Tower and Seine seen from Tour Saint-Jacques",
-    "Yann Caradec",
-    "by-sa/2.0",
-    "La_Tour_Eiffel_vue_de_la_Tour_Saint-Jacques%2C_Paris_ao%C3%BBt_2014_%282%29.jpg",
   ],
   [
     "Amsterdam",
@@ -101,9 +95,6 @@ export const cities: [string, string, string, string, string, string, string, st
     "amsterdam-schiphol",
     "/images/amsterdam-ams/canal.webp",
     "Boat passing beneath a bridge on an Amsterdam canal",
-    "Peter K Burian",
-    "by-sa/4.0",
-    "Amsterdam_Canal_Tour.jpg",
   ],
   [
     "Barcelona",
@@ -111,9 +102,6 @@ export const cities: [string, string, string, string, string, string, string, st
     "barcelona",
     "/images/barcelona-bcn/centre.webp",
     "Fountains and buildings around Plaça de Catalunya",
-    "Rauenstein",
-    "by-sa/3.0",
-    "Barcelona-Pla%C3%A7a_de_Catalunya.jpg",
   ],
   [
     "Rome",
@@ -121,9 +109,6 @@ export const cities: [string, string, string, string, string, string, string, st
     "rome-fiumicino",
     "/images/rome-fco/centre.webp",
     "Rome skyline with the Vittoriano above the rooftops",
-    "Nicholas Hartmann",
-    "by-sa/4.0",
-    "Rome_skyline_panorama.jpg",
   ],
   [
     "London",
@@ -131,9 +116,6 @@ export const cities: [string, string, string, string, string, string, string, st
     "london-heathrow",
     "/images/heathrow-lhr/centre.webp",
     "Nelson’s Column in Trafalgar Square, London",
-    "The wub",
-    "by-sa/4.0",
-    "Trafalgar_Square_panorama_2026-04-25.jpg",
   ],
 ];
 export const benefits = [

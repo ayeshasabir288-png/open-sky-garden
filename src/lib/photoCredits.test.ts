@@ -23,6 +23,25 @@ describe("photo attribution register", () => {
     }
   });
 
+  it("preserves hourly chauffeur licences and illustration disclosures", () => {
+    const entries =
+      PHOTO_CREDIT_GROUPS.find((group) => group.id === "hourly-chauffeur")?.entries ?? [];
+    const photos = entries.filter((entry) => entry.licenseUrl);
+    expect(photos.map((entry) => entry.credit)).toEqual(
+      expect.arrayContaining([
+        "Norbert Nagel",
+        "Yann Caradec from Paris, France",
+        "Peter K Burian",
+        "Rauenstein",
+        "Nicholas Hartmann",
+        "The wub",
+        "William Warby",
+      ]),
+    );
+    expect(photos).toHaveLength(7);
+    expect(entries.filter((entry) => entry.credit.includes("AI"))).toHaveLength(3);
+  });
+
   it("retains the named homepage and Frankfurt attribution details", () => {
     const entries = PHOTO_CREDIT_GROUPS.flatMap((creditGroup) => creditGroup.entries);
     expect(entries.some((entry) => entry.credit === "Amin")).toBe(true);

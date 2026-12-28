@@ -100,6 +100,63 @@ const premiumGroups = [
   ["heathrow", "London Heathrow Airport guide", "LHR"],
 ] as const;
 
+const hourlyPhotos = [
+  ...parisCredits,
+  ...amsterdamCredits,
+  ...barcelonaCredits,
+  ...romeCredits,
+  ...heathrowCredits,
+].filter(({ id }) =>
+  [
+    "paris-cdg-seine",
+    "amsterdam-ams-canal",
+    "barcelona-bcn-centre",
+    "rome-fco-centre",
+    "heathrow-lhr-centre",
+    "heathrow-lhr-westminster",
+  ].includes(id),
+);
+
+const hourlyCredits: PhotoCreditGroup = {
+  id: "hourly-chauffeur",
+  title: "Hourly Chauffeur Service",
+  entries: [
+    {
+      id: "hourly-scenes",
+      title:
+        "Hotel entrance, itinerary planning, shopping, sightseeing, corporate events and family travel",
+      credit: "AI illustrations created with OpenAI for Europe Airport Taxi",
+      source: "https://europeairporttaxi.com/services/hourly-chauffeur/",
+      sourceLabel: "Hourly Chauffeur Service illustrations",
+      license:
+        "Illustrative scenes only. They do not depict actual staff, passengers or guaranteed vehicles.",
+      changes: "Cropped, resized and converted to responsive WebP images.",
+    },
+    {
+      id: "hourly-services",
+      title: "Business meetings and weddings",
+      credit: "Lovable AI illustrations for Europe Airport Taxi",
+      source: "https://europeairporttaxi.com/services/",
+      sourceLabel: "Original Services directory illustrations",
+      license:
+        "Illustrative scenes only. They do not depict actual staff, passengers or guaranteed vehicles.",
+      changes:
+        "Cropped and resized from the original Services illustrations for responsive WebP display.",
+    },
+    {
+      id: "hourly-fleet",
+      title: "Five chauffeur vehicle categories",
+      credit: "AI-generated fleet illustrations",
+      source: "https://europeairporttaxi.com/photo-credits/#fleet-illustrations-title",
+      sourceLabel: "Individual fleet illustration credits",
+      license: "Illustrative examples only. Actual vehicles are subject to confirmation.",
+      changes: "Reused without modification.",
+    },
+    attribution(DESTINATION_PHOTOS["FRA"]!["Frankfurt city centre"]!, "hourly-frankfurt"),
+    ...hourlyPhotos.map((entry) => ({ ...entry, id: "hourly-" + entry.id })),
+  ],
+};
+
 export const PHOTO_CREDIT_GROUPS: PhotoCreditGroup[] = [
   {
     id: "fleet-illustrations",
@@ -147,4 +204,5 @@ export const PHOTO_CREDIT_GROUPS: PhotoCreditGroup[] = [
     title: "Services page generated illustrations",
     entries: SERVICES_GENERATED_CREDITS,
   },
+  hourlyCredits,
 ];
