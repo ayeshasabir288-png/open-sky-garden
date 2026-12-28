@@ -411,4 +411,36 @@ export const PHOTO_CREDIT_GROUPS: PhotoCreditGroup[] = [
       },
     ],
   },
+  {
+    id: "casino-taxi-service",
+    title: "Casino Taxi Service",
+    entries: [
+      {
+        id: "casino-arrivals",
+        title:
+          "Chauffeur arrival, passenger welcome, hotel sedan, group minivan and evening departure",
+        credit: "AI illustrations created with OpenAI for Europe Airport Taxi",
+        source: "https://europeairporttaxi.com/services/casino-taxi-service/",
+        sourceLabel: "Private transfer illustrations",
+        license:
+          "Illustrative scenes only. No actual staff, passengers or venue partnerships are depicted.",
+        changes: "Cropped, resized and converted to responsive WebP.",
+      },
+      {
+        id: "casino-cards",
+        title: "Riverside transfer, sedan interior, hotel, airport, boarding and return collection",
+        credit: "AI illustrations created with OpenAI for Europe Airport Taxi",
+        source: "https://europeairporttaxi.com/services/casino-taxi-service/",
+        sourceLabel: "Passenger transport cards",
+        license:
+          "Illustrations only. Vehicle interiors and locations do not establish availability.",
+        changes: "Individual scenes cropped, resized and converted to WebP.",
+      },
+      { ...chauffeurFleet, id: "casino-fleet" },
+      attribution(DESTINATION_PHOTOS["FRA"]!["Frankfurt city centre"]!, "casino-frankfurt"),
+      ...chauffeurPhotos
+        .filter((entry) => entry.id !== "heathrow-lhr-westminster")
+        .map((entry) => ({ ...entry, id: "casino-" + entry.id })),
+    ],
+  },
 ];
