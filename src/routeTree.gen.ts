@@ -24,6 +24,7 @@ import { Route as ServicesCityToCityTransfersRouteImport } from './routes/servic
 import { Route as ServicesFamilyGroupTransfersRouteImport } from './routes/services.family-group-transfers'
 import { Route as ServicesHourlyChauffeurRouteImport } from './routes/services.hourly-chauffeur'
 import { Route as ServicesPrivateChauffeurRouteImport } from './routes/services.private-chauffeur'
+import { Route as ServicesWeddingTaxiServiceRouteImport } from './routes/services.wedding-taxi-service'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -104,6 +105,12 @@ const ServicesPrivateChauffeurRoute =
     path: '/services/private-chauffeur',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ServicesWeddingTaxiServiceRoute =
+  ServicesWeddingTaxiServiceRouteImport.update({
+    id: '/services/wedding-taxi-service',
+    path: '/services/wedding-taxi-service',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -118,6 +125,7 @@ export interface FileRoutesByFullPath {
   '/services/family-group-transfers': typeof ServicesFamilyGroupTransfersRoute
   '/services/hourly-chauffeur': typeof ServicesHourlyChauffeurRoute
   '/services/private-chauffeur': typeof ServicesPrivateChauffeurRoute
+  '/services/wedding-taxi-service': typeof ServicesWeddingTaxiServiceRoute
   '/airports/': typeof AirportsIndexRoute
   '/countries/': typeof CountriesIndexRoute
   '/services/': typeof ServicesIndexRoute
@@ -135,6 +143,7 @@ export interface FileRoutesByTo {
   '/services/family-group-transfers': typeof ServicesFamilyGroupTransfersRoute
   '/services/hourly-chauffeur': typeof ServicesHourlyChauffeurRoute
   '/services/private-chauffeur': typeof ServicesPrivateChauffeurRoute
+  '/services/wedding-taxi-service': typeof ServicesWeddingTaxiServiceRoute
   '/airports': typeof AirportsIndexRoute
   '/countries': typeof CountriesIndexRoute
   '/services': typeof ServicesIndexRoute
@@ -153,6 +162,7 @@ export interface FileRoutesById {
   '/services/family-group-transfers': typeof ServicesFamilyGroupTransfersRoute
   '/services/hourly-chauffeur': typeof ServicesHourlyChauffeurRoute
   '/services/private-chauffeur': typeof ServicesPrivateChauffeurRoute
+  '/services/wedding-taxi-service': typeof ServicesWeddingTaxiServiceRoute
   '/airports/': typeof AirportsIndexRoute
   '/countries/': typeof CountriesIndexRoute
   '/services/': typeof ServicesIndexRoute
@@ -172,6 +182,7 @@ export interface FileRouteTypes {
     | '/services/family-group-transfers'
     | '/services/hourly-chauffeur'
     | '/services/private-chauffeur'
+    | '/services/wedding-taxi-service'
     | '/airports/'
     | '/countries/'
     | '/services/'
@@ -189,6 +200,7 @@ export interface FileRouteTypes {
     | '/services/family-group-transfers'
     | '/services/hourly-chauffeur'
     | '/services/private-chauffeur'
+    | '/services/wedding-taxi-service'
     | '/airports'
     | '/countries'
     | '/services'
@@ -206,6 +218,7 @@ export interface FileRouteTypes {
     | '/services/family-group-transfers'
     | '/services/hourly-chauffeur'
     | '/services/private-chauffeur'
+    | '/services/wedding-taxi-service'
     | '/airports/'
     | '/countries/'
     | '/services/'
@@ -224,6 +237,7 @@ export interface RootRouteChildren {
   ServicesFamilyGroupTransfersRoute: typeof ServicesFamilyGroupTransfersRoute
   ServicesHourlyChauffeurRoute: typeof ServicesHourlyChauffeurRoute
   ServicesPrivateChauffeurRoute: typeof ServicesPrivateChauffeurRoute
+  ServicesWeddingTaxiServiceRoute: typeof ServicesWeddingTaxiServiceRoute
   AirportsIndexRoute: typeof AirportsIndexRoute
   CountriesIndexRoute: typeof CountriesIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
@@ -336,6 +350,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesPrivateChauffeurRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/wedding-taxi-service': {
+      id: '/services/wedding-taxi-service'
+      path: '/services/wedding-taxi-service'
+      fullPath: '/services/wedding-taxi-service'
+      preLoaderRoute: typeof ServicesWeddingTaxiServiceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -353,6 +374,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesFamilyGroupTransfersRoute: ServicesFamilyGroupTransfersRoute,
   ServicesHourlyChauffeurRoute: ServicesHourlyChauffeurRoute,
   ServicesPrivateChauffeurRoute: ServicesPrivateChauffeurRoute,
+  ServicesWeddingTaxiServiceRoute: ServicesWeddingTaxiServiceRoute,
   AirportsIndexRoute: AirportsIndexRoute,
   CountriesIndexRoute: CountriesIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,
