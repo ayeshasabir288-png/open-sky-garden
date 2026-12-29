@@ -126,16 +126,16 @@ const chauffeurFleet = {
   changes: "Reused without modification.",
 };
 const hourlyCredits: PhotoCreditGroup = {
-  id: "hourly-chauffeur",
-  title: "Hourly Chauffeur Service",
+  id: "hourly-taxi-service",
+  title: "Hourly Taxi Service",
   entries: [
     {
       id: "hourly-scenes",
       title:
         "Hotel entrance, itinerary planning, shopping, sightseeing, corporate events and family travel",
       credit: "AI illustrations created with OpenAI for Europe Airport Taxi",
-      source: "https://europeairporttaxi.com/services/hourly-chauffeur/",
-      sourceLabel: "Hourly Chauffeur Service illustrations",
+      source: "https://europeairporttaxi.com/services/hourly-taxi-service/",
+      sourceLabel: "Hourly Taxi Service illustrations",
       license:
         "Illustrative scenes only. They do not depict actual staff, passengers or guaranteed vehicles.",
       changes: "Cropped, resized and converted to responsive WebP images.",

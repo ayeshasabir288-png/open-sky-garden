@@ -1,8 +1,8 @@
 const root = "https://europeairporttaxi.com/";
-const url = root + "services/hourly-chauffeur/";
-const title = "Hourly Chauffeur Service | Private Driver Hire";
+const url = root + "services/hourly-taxi-service/";
+const title = "Hourly Taxi Service | Private Taxi Hire by the Hour";
 const description =
-  "Hire a private chauffeur by the hour across Europe for business meetings, shopping, sightseeing and special occasions. Travel with premium vehicles.";
+  "Arrange a private hourly taxi service across Europe for business meetings, sightseeing, shopping and flexible journeys with professional chauffeurs.";
 export const hero = "/images/hourly/hero-1920.webp";
 export const heroAlt =
   "Chauffeur in a black suit beside a black Mercedes S-Class at a sunlit hotel entrance";
@@ -56,8 +56,8 @@ export function hourlyHead() {
             {
               "@type": "Service",
               ...service,
-              name: "Hourly Chauffeur Service",
-              serviceType: "Private chauffeur hire by the hour",
+              name: "Hourly Taxi Service",
+              serviceType: "Private Hourly Taxi and Driver Hire",
               description,
               provider,
               url,
@@ -66,7 +66,7 @@ export function hourlyHead() {
             {
               "@type": "BreadcrumbList",
               ...breadcrumb,
-              itemListElement: ["Home", "Services", "Hourly Chauffeur Service"].map((label, i) => ({
+              itemListElement: ["Home", "Services", "Hourly Taxi Service"].map((label, i) => ({
                 "@type": "ListItem",
                 name: label,
                 position: i + 1,

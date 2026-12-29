@@ -427,10 +427,10 @@ const occasions = [
     to: "/services/city-to-city-taxi/",
   },
   {
-    title: "Hourly Chauffeur Service",
+    title: "Hourly Taxi Service",
     text: "Compare Executive Sedan and Luxury VIP for a private schedule of appointments.",
     photo: GENERATED_SERVICE_IMAGES.hourly,
-    to: "/services/hourly-chauffeur/",
+    to: "/services/hourly-taxi-service/",
   },
   {
     title: "Business & Executive Taxi",

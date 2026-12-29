@@ -36,14 +36,14 @@ const SLIDES = [
   {
     img: slideParis,
     alt: "Chauffeur holding a black sedan door for a couple with suitcases on a Paris riverside street, with the Eiffel Tower lit at dusk",
-    label: "Hourly chauffeur service",
+    label: "Hourly Taxi Service",
     eyebrow: "Your journey, your schedule",
     title: (
       <>
-        Your <span className="text-primary-bright">Private Chauffeur</span>, Your Schedule
+        Your <span className="text-primary-bright">Hourly Taxi</span>, Your Schedule
       </>
     ),
-    text: "Arrange hourly chauffeur hire for business meetings, sightseeing, special occasions and flexible journeys across European destinations.",
+    text: "Arrange hourly taxi hire for business meetings, sightseeing, special occasions and flexible journeys across European destinations.",
   },
   {
     img: slideMarina,

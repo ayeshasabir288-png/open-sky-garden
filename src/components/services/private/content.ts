@@ -32,11 +32,11 @@ export const services = [
     text: "Plan a private car and driver for the trip from your hotel to a personal appointment or dinner. If shopping comes first, include space for your purchases on the return.",
   },
   {
-    title: "Hourly Chauffeur Hire",
+    title: "Hourly Taxi Hire",
     image: "hour",
     alt: "Passenger checking his watch beside an open diary in the rear seat",
     text: "For several appointments, set out the order of stops and the time you expect to spend at each. Agree on the duration and how waiting or changes would be charged.",
-    href: "/services/hourly-chauffeur/",
+    href: "/services/hourly-taxi-service/",
     link: "Plan hire by the hour",
   },
   {

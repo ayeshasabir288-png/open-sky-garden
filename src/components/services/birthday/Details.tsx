@@ -5,7 +5,7 @@ const types = [
   "Luxury birthday sedan",
   "Premium birthday minivan",
   "Private birthday minibus",
-  "Hourly chauffeur hire",
+  "Hourly taxi hire",
 ];
 export function Comparison() {
   return (
@@ -40,8 +40,8 @@ export function Comparison() {
       <p className="mt-6 text-center text-muted-foreground">
         Capacity figures refer to our fleet categories. Compare the full cost for your party,
         including any connections and extra stops. For an evening with several stops, consider{" "}
-        <a className={styles["link"]} href="/services/hourly-chauffeur/">
-          hourly chauffeur hire
+        <a className={styles["link"]} href="/services/hourly-taxi-service/">
+          hourly taxi hire
         </a>
         .
       </p>

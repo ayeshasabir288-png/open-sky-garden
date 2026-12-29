@@ -24,7 +24,7 @@ import { Route as ServicesBusinessExecutiveTaxiRouteImport } from './routes/serv
 import { Route as ServicesCasinoTaxiServiceRouteImport } from './routes/services.casino-taxi-service'
 import { Route as ServicesCityToCityTaxiRouteImport } from './routes/services.city-to-city-taxi'
 import { Route as ServicesFamilyGroupTaxiRouteImport } from './routes/services.family-group-taxi'
-import { Route as ServicesHourlyChauffeurRouteImport } from './routes/services.hourly-chauffeur'
+import { Route as ServicesHourlyTaxiServiceRouteImport } from './routes/services.hourly-taxi-service'
 import { Route as ServicesNightPartyTaxiServiceRouteImport } from './routes/services.night-party-taxi-service'
 import { Route as ServicesPrivateChauffeurRouteImport } from './routes/services.private-chauffeur'
 import { Route as ServicesWeddingTaxiServiceRouteImport } from './routes/services.wedding-taxi-service'
@@ -107,11 +107,12 @@ const ServicesFamilyGroupTaxiRoute = ServicesFamilyGroupTaxiRouteImport.update({
   path: '/services/family-group-taxi',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ServicesHourlyChauffeurRoute = ServicesHourlyChauffeurRouteImport.update({
-  id: '/services/hourly-chauffeur',
-  path: '/services/hourly-chauffeur',
-  getParentRoute: () => rootRouteImport,
-} as any)
+const ServicesHourlyTaxiServiceRoute =
+  ServicesHourlyTaxiServiceRouteImport.update({
+    id: '/services/hourly-taxi-service',
+    path: '/services/hourly-taxi-service',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ServicesNightPartyTaxiServiceRoute =
   ServicesNightPartyTaxiServiceRouteImport.update({
     id: '/services/night-party-taxi-service',
@@ -144,7 +145,7 @@ export interface FileRoutesByFullPath {
   '/services/casino-taxi-service': typeof ServicesCasinoTaxiServiceRoute
   '/services/city-to-city-taxi': typeof ServicesCityToCityTaxiRoute
   '/services/family-group-taxi': typeof ServicesFamilyGroupTaxiRoute
-  '/services/hourly-chauffeur': typeof ServicesHourlyChauffeurRoute
+  '/services/hourly-taxi-service': typeof ServicesHourlyTaxiServiceRoute
   '/services/night-party-taxi-service': typeof ServicesNightPartyTaxiServiceRoute
   '/services/private-chauffeur': typeof ServicesPrivateChauffeurRoute
   '/services/wedding-taxi-service': typeof ServicesWeddingTaxiServiceRoute
@@ -165,7 +166,7 @@ export interface FileRoutesByTo {
   '/services/casino-taxi-service': typeof ServicesCasinoTaxiServiceRoute
   '/services/city-to-city-taxi': typeof ServicesCityToCityTaxiRoute
   '/services/family-group-taxi': typeof ServicesFamilyGroupTaxiRoute
-  '/services/hourly-chauffeur': typeof ServicesHourlyChauffeurRoute
+  '/services/hourly-taxi-service': typeof ServicesHourlyTaxiServiceRoute
   '/services/night-party-taxi-service': typeof ServicesNightPartyTaxiServiceRoute
   '/services/private-chauffeur': typeof ServicesPrivateChauffeurRoute
   '/services/wedding-taxi-service': typeof ServicesWeddingTaxiServiceRoute
@@ -187,7 +188,7 @@ export interface FileRoutesById {
   '/services/casino-taxi-service': typeof ServicesCasinoTaxiServiceRoute
   '/services/city-to-city-taxi': typeof ServicesCityToCityTaxiRoute
   '/services/family-group-taxi': typeof ServicesFamilyGroupTaxiRoute
-  '/services/hourly-chauffeur': typeof ServicesHourlyChauffeurRoute
+  '/services/hourly-taxi-service': typeof ServicesHourlyTaxiServiceRoute
   '/services/night-party-taxi-service': typeof ServicesNightPartyTaxiServiceRoute
   '/services/private-chauffeur': typeof ServicesPrivateChauffeurRoute
   '/services/wedding-taxi-service': typeof ServicesWeddingTaxiServiceRoute
@@ -210,7 +211,7 @@ export interface FileRouteTypes {
     | '/services/casino-taxi-service'
     | '/services/city-to-city-taxi'
     | '/services/family-group-taxi'
-    | '/services/hourly-chauffeur'
+    | '/services/hourly-taxi-service'
     | '/services/night-party-taxi-service'
     | '/services/private-chauffeur'
     | '/services/wedding-taxi-service'
@@ -231,7 +232,7 @@ export interface FileRouteTypes {
     | '/services/casino-taxi-service'
     | '/services/city-to-city-taxi'
     | '/services/family-group-taxi'
-    | '/services/hourly-chauffeur'
+    | '/services/hourly-taxi-service'
     | '/services/night-party-taxi-service'
     | '/services/private-chauffeur'
     | '/services/wedding-taxi-service'
@@ -252,7 +253,7 @@ export interface FileRouteTypes {
     | '/services/casino-taxi-service'
     | '/services/city-to-city-taxi'
     | '/services/family-group-taxi'
-    | '/services/hourly-chauffeur'
+    | '/services/hourly-taxi-service'
     | '/services/night-party-taxi-service'
     | '/services/private-chauffeur'
     | '/services/wedding-taxi-service'
@@ -274,7 +275,7 @@ export interface RootRouteChildren {
   ServicesCasinoTaxiServiceRoute: typeof ServicesCasinoTaxiServiceRoute
   ServicesCityToCityTaxiRoute: typeof ServicesCityToCityTaxiRoute
   ServicesFamilyGroupTaxiRoute: typeof ServicesFamilyGroupTaxiRoute
-  ServicesHourlyChauffeurRoute: typeof ServicesHourlyChauffeurRoute
+  ServicesHourlyTaxiServiceRoute: typeof ServicesHourlyTaxiServiceRoute
   ServicesNightPartyTaxiServiceRoute: typeof ServicesNightPartyTaxiServiceRoute
   ServicesPrivateChauffeurRoute: typeof ServicesPrivateChauffeurRoute
   ServicesWeddingTaxiServiceRoute: typeof ServicesWeddingTaxiServiceRoute
@@ -390,11 +391,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesFamilyGroupTaxiRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/services/hourly-chauffeur': {
-      id: '/services/hourly-chauffeur'
-      path: '/services/hourly-chauffeur'
-      fullPath: '/services/hourly-chauffeur'
-      preLoaderRoute: typeof ServicesHourlyChauffeurRouteImport
+    '/services/hourly-taxi-service': {
+      id: '/services/hourly-taxi-service'
+      path: '/services/hourly-taxi-service'
+      fullPath: '/services/hourly-taxi-service'
+      preLoaderRoute: typeof ServicesHourlyTaxiServiceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/night-party-taxi-service': {
@@ -434,7 +435,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesCasinoTaxiServiceRoute: ServicesCasinoTaxiServiceRoute,
   ServicesCityToCityTaxiRoute: ServicesCityToCityTaxiRoute,
   ServicesFamilyGroupTaxiRoute: ServicesFamilyGroupTaxiRoute,
-  ServicesHourlyChauffeurRoute: ServicesHourlyChauffeurRoute,
+  ServicesHourlyTaxiServiceRoute: ServicesHourlyTaxiServiceRoute,
   ServicesNightPartyTaxiServiceRoute: ServicesNightPartyTaxiServiceRoute,
   ServicesPrivateChauffeurRoute: ServicesPrivateChauffeurRoute,
   ServicesWeddingTaxiServiceRoute: ServicesWeddingTaxiServiceRoute,

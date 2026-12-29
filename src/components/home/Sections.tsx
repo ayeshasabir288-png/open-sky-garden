@@ -191,7 +191,7 @@ const BENEFITS = [
   {
     icon: CalendarCheck,
     title: "Flexible Booking Options",
-    text: "Plan one-way transfers, return journeys, hourly chauffeur hire or personalised multi-stop journeys.",
+    text: "Plan one-way transfers, return journeys, hourly taxi hire or personalised multi-stop journeys.",
   },
   {
     icon: Globe,
@@ -1030,9 +1030,9 @@ const SERVICES = [
   },
   {
     icon: Clock,
-    title: "Hourly Chauffeur Service",
-    text: "Flexible private chauffeur hire for meetings, sightseeing and personalised itineraries.",
-    link: "/services/hourly-chauffeur/" as const,
+    title: "Hourly Taxi Service",
+    text: "Plan a taxi by the hour for meetings, shopping or sightseeing, with stops agreed in advance.",
+    link: "/services/hourly-taxi-service/" as const,
   },
   {
     icon: Briefcase,

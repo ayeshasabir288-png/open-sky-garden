@@ -44,6 +44,13 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+const serviceRedirects = new Map([
+  ["/services/city-to-city-transfers", "/services/city-to-city-taxi/"],
+  ["/services/business-executive-transfers", "/services/business-executive-taxi/"],
+  ["/services/family-group-transfers", "/services/family-group-taxi/"],
+  ["/services/hourly-chauffeur", "/services/hourly-taxi-service/"],
+]);
+
 // Hosting compresses every response at the edge. Never compress a body (gzip, brotli,
 // CompressionStream) or set content-encoding here or in a server route: the body gets encoded
 // twice and renders garbled.
@@ -52,13 +59,12 @@ export default {
     try {
       // Handle both legacy spellings before the router normalises trailing slashes.
       const { pathname, search } = new URL(request.url);
-      const legacy =
-        /^\/services\/(city-to-city|business-executive|family-group)-transfers\/?$/.exec(pathname);
-      if (legacy) {
+      const destination = serviceRedirects.get(pathname.replace(/\/$/, ""));
+      if (destination) {
         return new Response(null, {
           status: 308,
           headers: {
-            Location: `/services/${legacy[1]}-taxi/${search}`,
+            Location: destination + search,
             "X-Robots-Tag": "noindex, nofollow",
           },
         });

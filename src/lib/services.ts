@@ -12,7 +12,7 @@ export type ServiceRecord = {
   path?:
     | "/airports/"
     | "/services/city-to-city-taxi/"
-    | "/services/hourly-chauffeur/"
+    | "/services/hourly-taxi-service/"
     | "/services/private-chauffeur/"
     | "/services/business-executive-taxi/"
     | "/services/family-group-taxi/"
@@ -54,11 +54,11 @@ export const MAIN_SERVICES: ServiceRecord[] = [
     illustrative: true,
   },
   {
-    id: "hourly-chauffeur",
-    path: "/services/hourly-chauffeur/",
-    name: "Hourly Chauffeur Service",
+    id: "hourly-taxi-service",
+    path: "/services/hourly-taxi-service/",
+    name: "Hourly Taxi Service",
     description:
-      "Arrange flexible private chauffeur transportation for meetings, sightseeing, shopping and personalised itineraries.",
+      "Choose a start time, hire duration and stops for meetings, shopping or sightseeing. Agree waiting time and costs before travelling.",
     image: GENERATED_SERVICE_IMAGES.hourly,
     illustrative: true,
   },
@@ -157,8 +157,8 @@ export const SERVICE_FAQS = [
     a: "Private city-to-city transportation is one of the stated service options. Enter both addresses in the planner to review your intended journey; route and vehicle availability still require confirmation.",
   },
   {
-    q: "Can I arrange a chauffeur by the hour?",
-    a: "Hourly chauffeur transportation can be planned for meetings, sightseeing, shopping and personalised itineraries. The current journey planner does not calculate hourly prices or confirm a chauffeur.",
+    q: "Can I hire a taxi by the hour?",
+    a: "Request a taxi for an agreed period, including stops for meetings, sightseeing or shopping. The hourly planner previews your itinerary. Confirm availability, waiting time and charges separately.",
   },
   {
     q: "Do you provide transportation for business travellers?",

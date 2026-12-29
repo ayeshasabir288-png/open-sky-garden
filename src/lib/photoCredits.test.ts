@@ -25,7 +25,7 @@ describe("photo attribution register", () => {
 
   it("preserves hourly chauffeur licences and illustration disclosures", () => {
     const entries =
-      PHOTO_CREDIT_GROUPS.find((group) => group.id === "hourly-chauffeur")?.entries ?? [];
+      PHOTO_CREDIT_GROUPS.find((group) => group.id === "hourly-taxi-service")?.entries ?? [];
     const photos = entries.filter((entry) => entry.licenseUrl);
     expect(photos.map((entry) => entry.credit)).toEqual(
       expect.arrayContaining([
