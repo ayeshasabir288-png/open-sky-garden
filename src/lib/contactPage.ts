@@ -4,7 +4,7 @@ export const CONTACT_CLOSING = ABOUT_CLOSING;
 export const CONTACT_URL = "https://europeairporttaxi.com/contact/";
 export const CONTACT_TITLE = "Contact Us | Europe Airport Taxi";
 export const CONTACT_DESCRIPTION =
-  "Contact Europe Airport Taxi for private airport journeys, chauffeur services, city-to-city transfers and personalised transportation enquiries.";
+  "Contact Europe Airport Taxi for private airport journeys, chauffeur services, city-to-city taxis and personalised transportation enquiries.";
 export const CONTACT_FAQS = [
   {
     q: "How can I contact Europe Airport Taxi?",

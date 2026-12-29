@@ -78,7 +78,7 @@ function Introduction() {
     <section className={s["wrap"] + " grid items-center gap-10 lg:grid-cols-2 lg:gap-16"}>
       <Reveal className="space-y-5 leading-7 text-muted-foreground">
         <h2 className="text-3xl font-bold leading-tight tracking-tight text-navy sm:text-4xl">
-          Premium Private Chauffeur Services for Every Journey
+          Premium Private Chauffeur Service for Every Journey
         </h2>
         <p>
           A private chauffeur service pairs your party with a driver and a vehicle for a journey you
@@ -115,7 +115,7 @@ function Occasions() {
   return (
     <section className="bg-[#effaf8]">
       <div className={s["wrap"]}>
-        <h2 className={s["title"]}>Private Chauffeur Services Tailored to Your Needs</h2>
+        <h2 className={s["title"]}>Private Chauffeur Service Tailored to Your Needs</h2>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {services.map(({ title, image, alt, text, href, link }, i) => (
             <Reveal
@@ -192,7 +192,7 @@ function Destinations() {
       <h2 className={s["title"]}>Plan Private Chauffeur Journeys Across Europe</h2>
       <p className="mx-auto -mt-4 mb-10 max-w-2xl text-center text-muted-foreground">
         These ideas illustrate journeys in six cities. Confirm local chauffeur coverage and vehicle
-        availability for your dates. Each link opens the airport transfer guide.
+        availability for your dates. Each link opens the airport taxi guide.
       </p>
       <div className="grid gap-6 lg:grid-cols-2">
         {cities.map(({ city, slug, alt, src, text }) => (

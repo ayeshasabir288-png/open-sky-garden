@@ -236,16 +236,16 @@ export const PHOTO_CREDIT_GROUPS: PhotoCreditGroup[] = [
     ],
   },
   {
-    id: "business-executive-transfers",
-    title: "Business Chauffeur Service",
+    id: "business-executive-taxi",
+    title: "Business & Executive Taxi",
     entries: [
       {
         id: "business-journey-scenes",
         title:
           "Headquarters arrival, chauffeur welcome, executive passenger cabin and evening office transfer",
         credit: "AI illustrations created with OpenAI for Europe Airport Taxi",
-        source: "https://europeairporttaxi.com/services/business-executive-transfers/",
-        sourceLabel: "Business Chauffeur Service illustrations",
+        source: "https://europeairporttaxi.com/services/business-executive-taxi/",
+        sourceLabel: "Business & Executive Taxi illustrations",
         license:
           "Illustrative scenes only. No actual customers, staff, corporate partnerships or vehicle interiors are represented.",
         changes: "Composed for this page, cropped and resized into responsive WebP files.",
@@ -255,7 +255,7 @@ export const PHOTO_CREDIT_GROUPS: PhotoCreditGroup[] = [
         title:
           "Airport pickup, office meeting, roadshow, conference, executive passenger and visiting delegation",
         credit: "AI illustrations created with OpenAI for Europe Airport Taxi",
-        source: "https://europeairporttaxi.com/services/business-executive-transfers/",
+        source: "https://europeairporttaxi.com/services/business-executive-taxi/",
         sourceLabel: "Corporate transportation cards",
         license:
           "Illustrative scenes only. These images do not establish service coverage or vehicle availability.",
@@ -267,15 +267,15 @@ export const PHOTO_CREDIT_GROUPS: PhotoCreditGroup[] = [
     ],
   },
   {
-    id: "family-group-transfers",
-    title: "Family & Group Transfers",
+    id: "family-group-taxi",
+    title: "Family & Group Taxi",
     entries: [
       {
         id: "family-arrivals",
         title: "Resort pickup, chauffeur welcome, folded pushchair and evening arrival",
         credit: "AI illustrations created with OpenAI for Europe Airport Taxi",
-        source: "https://europeairporttaxi.com/services/family-group-transfers/",
-        sourceLabel: "Family transfer illustrations",
+        source: "https://europeairporttaxi.com/services/family-group-taxi/",
+        sourceLabel: "Family taxi illustrations",
         license:
           "Illustrative scenes only. No actual passengers, staff or resort partnerships are depicted.",
         changes: "Cropped and resized for responsive WebP display.",
@@ -284,7 +284,7 @@ export const PHOTO_CREDIT_GROUPS: PhotoCreditGroup[] = [
         id: "family-services",
         title: "Airport, holiday, hotel, minivan, minibus and Alpine road journeys",
         credit: "AI illustrations created with OpenAI for Europe Airport Taxi",
-        source: "https://europeairporttaxi.com/services/family-group-transfers/",
+        source: "https://europeairporttaxi.com/services/family-group-taxi/",
         sourceLabel: "Family and group service cards",
         license:
           "Illustrations only. Vehicle layouts and destinations do not establish availability.",

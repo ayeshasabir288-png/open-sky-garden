@@ -16,11 +16,11 @@ import {
 import skyline from "@/assets/photos/dest-frankfurt.webp.asset.json";
 export const services = [
   {
-    title: "Children's Birthday Party Transfers",
+    title: "Children's Birthday Party Taxis",
     image: "children",
     alt: "Mother and daughter walking past a black van and balloons at a garden party",
     text: "Count every child and adult joining at each family pickup. Ask about restraints before choosing a vehicle and give the entrance nearest the party room.",
-    href: "/services/family-group-transfers/",
+    href: "/services/family-group-taxi/",
     link: "Family travel advice",
   },
   {
@@ -56,7 +56,7 @@ export const services = [
     link: "Private chauffeur service",
   },
   {
-    title: "Birthday Evening and Return Transfers",
+    title: "Evening Pickups and Rides Home",
     image: "return",
     alt: "Couple carrying gifts to a waiting car under evening lanterns",
     text: "Agree a meeting point away from the departing crowd. List hotel drop-offs in order and use the following date if collection falls after midnight.",

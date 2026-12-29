@@ -24,7 +24,7 @@ export const services = [
     link: "Explore bridal cars",
   },
   {
-    title: "Groom and Groomsmen Transfers",
+    title: "Taxis for the Groom and Groomsmen",
     image: "groom",
     alt: "Groom and groomsmen in dark suits beside a hotel minivan",
     text: "Work back from the moment the groom needs to greet guests. Meet in one hotel lobby and check whether the groomsmen, garment bags and any overnight cases fit in one vehicle.",
@@ -52,11 +52,11 @@ export const services = [
     image: "airport",
     alt: "Two travellers with suitcases and a garment bag in an airport terminal",
     text: "Share flight numbers and hotel details for guests arriving from abroad. For venues in another city, check onward travel and luggage space before grouping arrivals.",
-    href: "/services/city-to-city-transfers/",
+    href: "/services/city-to-city-taxi/",
     link: "Plan travel between cities",
   },
   {
-    title: "Wedding Evening and Return Transfers",
+    title: "Evening Taxis for Wedding Guests",
     image: "return",
     alt: "Chauffeur welcoming evening guests outside a softly lit reception",
     text: "Offer an earlier collection for relatives leaving after dinner and a later one for guests staying to dance. Confirm both departure times, the meeting point and each hotel stop in advance.",

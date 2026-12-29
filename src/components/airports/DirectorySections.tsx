@@ -196,13 +196,12 @@ export function DirectoryServices() {
         <div>
           <Eyebrow>Beyond the terminal</Eyebrow>
           <h2 className="mt-3 text-3xl font-extrabold leading-tight text-navy sm:text-4xl">
-            Private Airport Taxi Services Across Europe
+            From Your Terminal to Your Destination
           </h2>
           <p className="mt-5 leading-7 text-muted-foreground">
-            A private airport taxi can connect your arrival or departure with the place you actually
-            need to reach: a hotel, business location or private address. Start with the whole
-            itinerary, not just the airport name. Comparing airport transportation options is easier
-            when terminal access, luggage and the last part of the journey are considered together.
+            Start with your arrival terminal and the entrance closest to your hotel, office or home.
+            Compare the walk to the taxi rank with the meeting point for a pre-booked car. If you
+            have several cases or a pushchair, check the luggage space before choosing a vehicle.
           </p>
           <ul className="mt-6 grid gap-x-6 gap-y-5 sm:grid-cols-2">
             {items.map(({ icon: Icon, title, text }) => (

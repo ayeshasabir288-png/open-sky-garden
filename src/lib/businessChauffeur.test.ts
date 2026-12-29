@@ -10,11 +10,11 @@ describe("Business chauffeur service", () => {
     graph.find((item: Record<string, string>) => item["@type"] === type);
   it("keeps social cards and schema aligned with the canonical page", () => {
     const page = node("WebPage");
-    expect(page.name).toBe("Business Chauffeur Service | Executive Transfers");
+    expect(page.name).toBe("Business Taxi Service | Executive Taxi Europe");
     expect(page.description).toBe(
-      "Arrange executive chauffeur services across Europe for corporate travel, business meetings, conferences and roadshows with premium vehicles.",
+      "Arrange business and executive taxi services across Europe for corporate travel, meetings, conferences and roadshows with premium vehicles.",
     );
-    expect(page.url).toBe("https://europeairporttaxi.com/services/business-executive-transfers/");
+    expect(page.url).toBe("https://europeairporttaxi.com/services/business-executive-taxi/");
     expect(links).toContainEqual({ rel: "canonical", href: page.url });
     expect(meta).toContainEqual({ title: page.name });
     expect(meta).toContainEqual({ name: "description", content: page.description });
@@ -34,7 +34,7 @@ describe("Business chauffeur service", () => {
   });
   it("links all city licences and central AI disclosures", () => {
     const entries =
-      PHOTO_CREDIT_GROUPS.find((g) => g.id === "business-executive-transfers")?.entries ?? [];
+      PHOTO_CREDIT_GROUPS.find((g) => g.id === "business-executive-taxi")?.entries ?? [];
     expect(entries.filter((e) => e.licenseUrl)).toHaveLength(7);
     expect(entries.filter((e) => e.credit.includes("AI"))).toHaveLength(3);
   });

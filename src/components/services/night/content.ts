@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 export const services = [
   {
-    title: "Nightclub Taxi Transfers",
+    title: "Nightclub Taxis",
     image: "club",
     alt: "Friends walking beside a nightclub entrance lit by violet arches",
     text: "Share the club address and check which entrance admits cars. For your return, agree on a nearby pickup point you can find even if the queue has spread along the pavement.",
@@ -27,7 +27,7 @@ export const services = [
     image: "concert",
     alt: "An outdoor audience facing a stage lit by blue spotlights",
     text: "For concert taxi transfers, use the gate on your ticket for arrival. For festival transportation, check the organiser’s collection map and allow time to walk from the last stage to the pickup zone.",
-    href: "/services/city-to-city-transfers/",
+    href: "/services/city-to-city-taxi/",
     link: "Travel between cities",
   },
   {
@@ -55,7 +55,7 @@ export const services = [
     link: "Coordinate your group",
   },
   {
-    title: "Late-Night Return Transfers",
+    title: "Late-Night Return Taxis",
     image: "return",
     alt: "Passenger looking through a rain-speckled car window at city lights",
     text: "Arrange late-night taxi transfers before you set out. Give the actual collection date after midnight, the last venue and the order of hotel drop-offs. Check availability for that time.",

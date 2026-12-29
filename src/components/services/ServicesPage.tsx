@@ -164,9 +164,7 @@ function Hero() {
           </div>
         </div>
       </div>
-      <p className="absolute bottom-4 right-4 rounded-full bg-navy/60 px-3 py-1 text-[11px] text-navy-foreground/80 sm:right-6">
-        Illustrative image
-      </p>
+      <p className="sr-only">Illustrative image</p>
     </section>
   );
 }
@@ -180,16 +178,7 @@ function ServiceCard({
   occasion?: boolean;
   featured?: boolean;
 }) {
-  const displayName =
-    service.id === "birthday-transportation"
-      ? "Birthday Taxi Service"
-      : service.id === "casino-transportation"
-        ? "Casino Taxi Service"
-        : service.id === "night-party-transportation"
-          ? "Night Party Taxi Service"
-          : service.id === "wedding-chauffeur"
-            ? "Wedding Taxi Service"
-            : service.name;
+  const displayName = service.name;
   const Icon = SERVICE_ICONS[service.id] ?? CarFront;
   return (
     <article
@@ -217,13 +206,7 @@ function ServiceCard({
         >
           <Icon className="h-5 w-5" aria-hidden />
         </span>
-        {service.illustrative && (
-          <figcaption
-            className={`absolute bottom-3 left-4 rounded-full px-2.5 py-1 text-[10px] ${occasion ? "bg-navy/75 text-navy-foreground/85" : "bg-navy/65 text-navy-foreground"}`}
-          >
-            Illustrative image
-          </figcaption>
-        )}
+        {service.illustrative && <figcaption className="sr-only">Illustrative image</figcaption>}
         <PhotoCredit photo={service.photo} />
       </figure>
       <div
@@ -239,38 +222,9 @@ function ServiceCard({
         >
           {service.description}
         </p>
-        {service.id === "airport-transfers" ||
-        service.id === "city-to-city-transfers" ||
-        service.id === "hourly-chauffeur" ||
-        service.id === "private-chauffeur" ||
-        service.id === "business-travel" ||
-        service.id === "group-transportation" ||
-        service.id === "birthday-transportation" ||
-        service.id === "casino-transportation" ||
-        service.id === "night-party-transportation" ||
-        service.id === "wedding-chauffeur" ? (
+        {service.path ? (
           <Link
-            to={
-              service.id === "airport-transfers"
-                ? "/airports/"
-                : service.id === "hourly-chauffeur"
-                  ? "/services/hourly-chauffeur/"
-                  : service.id === "private-chauffeur"
-                    ? "/services/private-chauffeur/"
-                    : service.id === "business-travel"
-                      ? "/services/business-executive-transfers/"
-                      : service.id === "birthday-transportation"
-                        ? "/services/birthday-taxi-service/"
-                        : service.id === "casino-transportation"
-                          ? "/services/casino-taxi-service/"
-                          : service.id === "night-party-transportation"
-                            ? "/services/night-party-taxi-service/"
-                            : service.id === "wedding-chauffeur"
-                              ? "/services/wedding-taxi-service/"
-                              : service.id === "group-transportation"
-                                ? "/services/family-group-transfers/"
-                                : "/services/city-to-city-transfers/"
-            }
+            to={service.path}
             aria-label={`Explore ${displayName}`}
             className={`mt-6 inline-flex min-h-11 items-center justify-between gap-3 border-t pt-4 font-semibold ${occasion ? "border-navy-foreground/15 text-primary-bright" : "border-border text-primary"}`}
           >
@@ -308,7 +262,7 @@ function ServicesCollections() {
             animated={false}
             id="services-intro-title"
             eyebrow="Travel your way"
-            title="Professional Transportation for Every Occasion"
+            title="Private Taxis for Everyday Journeys and Special Occasions"
             intro="Explore private transportation for airport arrivals, business schedules, city journeys, family travel and personal celebrations. Choose according to your destination, occasion, passenger and luggage requirements and preferred vehicle category; exact availability is confirmed for each journey."
           />
         </div>
@@ -319,7 +273,7 @@ function ServicesCollections() {
             compact
             animated={false}
             id="private-services-title"
-            title="Airport & Private Transportation Services"
+            title="Airport Taxi and Chauffeur Services"
             intro="From a single airport pickup to a personalised multi-stop itinerary, compare the service options for your travel plans."
           />
           <ul className="mt-8 grid items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -345,7 +299,7 @@ function ServicesCollections() {
             dark
             id="occasion-services-title"
             eyebrow="Make every occasion special"
-            title="Events & Special Occasion Transportation"
+            title="Taxi Services for Special Occasions"
             intro="Plan private travel around your event, with vehicle categories for individuals, couples, families and groups. Transportation remains subject to journey and vehicle confirmation."
           />
           <ul className="mt-10 grid items-stretch gap-6 md:grid-cols-2">
@@ -425,9 +379,7 @@ function EuropeEditorial() {
               decoding="async"
               className="aspect-[4/3] h-full w-full object-cover"
             />
-            <figcaption className="absolute bottom-2 left-2 rounded-full bg-navy/70 px-2 py-1 text-[9px] text-navy-foreground">
-              Illustrative image
-            </figcaption>
+            <figcaption className="sr-only">Illustrative image</figcaption>
           </figure>
         </Reveal>
         <div>
@@ -717,7 +669,7 @@ function Coverage() {
           >
             <Plane className="h-7 w-7 text-primary" aria-hidden />
             <h3 className="mt-5 text-2xl font-extrabold text-navy">
-              Airport arrival and transfer guides
+              Airport taxi and arrival guides
             </h3>
             <p className="mb-6 mt-3 flex-1 leading-7 text-muted-foreground">
               Explore terminal information and onward transport options for the airports currently
@@ -792,7 +744,7 @@ function ServicesFaq() {
         <SectionHeading
           id="services-faq-title"
           eyebrow="Your questions, answered"
-          title="Frequently Asked Questions About Our Transportation Services"
+          title="Frequently Asked Questions About Taxis and Chauffeurs"
           intro="Clear answers about the service range, vehicle categories and what the current journey planner can and cannot do."
         />
         <div className={`${styles["faq"]} mt-10 space-y-4`}>
@@ -873,9 +825,7 @@ function ClosingCta() {
               Contact Us
             </a>
           </div>
-          <p className="absolute bottom-4 right-4 rounded-full bg-navy/60 px-3 py-1 text-[10px] text-navy-foreground/75">
-            Illustrative image
-          </p>
+          <p className="sr-only">Illustrative image</p>
         </div>
       </Reveal>
     </section>

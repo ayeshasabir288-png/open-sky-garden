@@ -14,7 +14,7 @@ import {
 import skyline from "@/assets/photos/dest-frankfurt.webp.asset.json";
 export const services = [
   {
-    title: "Family Airport Transfers",
+    title: "Family Airport Taxi",
     image: "airport",
     alt: "Parents and two children wheeling cases through an airport terminal",
     text: "Include everyone arriving on your flight, even the youngest passenger. Agree where to meet after baggage reclaim and mention if you need to collect a pushchair.",
@@ -22,7 +22,7 @@ export const services = [
     link: "Find your airport",
   },
   {
-    title: "Group Holiday Transfers",
+    title: "Group Taxis for Holidays",
     image: "holiday",
     alt: "Friends with suitcases in a whitewashed coastal village",
     text: "For friends sharing a villa, give one person the final guest list. Compare a single pickup with separate collections if flights arrive hours apart.",
@@ -36,7 +36,7 @@ export const services = [
     link: "Explore private chauffeur journeys",
   },
   {
-    title: "Private Minivan Transfers",
+    title: "Private Minivan Taxi",
     image: "minivan",
     alt: "Rear passenger seats seen through the sliding door of a black minivan",
     text: "A minivan airport transfer can keep a smaller party together. Check the seat layout against the number of child seats and the space needed for folded equipment.",
@@ -48,12 +48,12 @@ export const services = [
     text: "For a reunion or wedding, group guests by hotel. Before arranging private minibus hire, check the luggage compartment and access at each collection point.",
   },
   {
-    title: "Long-Distance Family Transfers",
+    title: "Long-Distance Family Taxis",
     image: "alpine",
     alt: "Black minivan on a winding road beside an Alpine lake",
     text: "Plan the longer drive around your family’s routine. Discuss stops for meals and breaks, and check whether your destination involves a border crossing.",
-    href: "/services/city-to-city-transfers/",
-    link: "Plan an intercity transfer",
+    href: "/services/city-to-city-taxi/",
+    link: "Plan a City-to-City Taxi",
   },
 ];
 export const cities = [

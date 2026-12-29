@@ -45,12 +45,12 @@ const benefits = [
   [
     CarFront,
     "Comfortable vehicle options",
-    "Compare approved sedan, MPV and minibus categories against your needs.",
+    "Count seats and cases together. A bulky pushchair can change which vehicle fits.",
   ],
   [
     Briefcase,
     "Business and leisure travel",
-    "Bring hotel, meeting and holiday plans together in a considered itinerary.",
+    "Work back from your meeting time or the earliest check-in at your next hotel.",
   ],
   [
     UsersRound,
@@ -132,17 +132,17 @@ function Hero() {
             id="city-title"
             className={`${styles["heroTitle"]} mt-5 text-4xl font-extrabold leading-[1.06] sm:text-5xl lg:text-6xl`}
           >
-            Private City-to-City Transfers Across Europe
+            Private City-to-City Taxi Service Across Europe
           </h1>
           <p
             className={`${styles["heroDescription"]} mt-6 max-w-xl leading-7 text-navy-foreground/85 sm:text-lg sm:leading-8`}
           >
-            Travel between European cities in comfort with private door-to-door transportation,
-            premium vehicle options and journeys planned around your travel requirements.
+            Plan a private taxi between European cities, from your first hotel to your next address.
+            Choose a vehicle to suit your passengers, bags and planned stops.
           </p>
           <div className={`${styles["heroActions"]} mt-8 flex flex-col gap-3 min-[420px]:flex-row`}>
             <a href="#book" className={primary}>
-              Plan Your Journey <ArrowRight className="h-4 w-4" aria-hidden />
+              Plan Your Taxi <ArrowRight className="h-4 w-4" aria-hidden />
             </a>
             <a
               href="#popular-routes"
@@ -154,7 +154,7 @@ function Hero() {
         </div>
       </div>
       <div className="absolute bottom-14 right-4 flex items-center gap-3 sm:right-6">
-        <span className="rounded-full bg-navy/70 px-3 py-1 text-[11px]">Illustrative image</span>
+        <span className="sr-only">Illustrative image</span>
         <button
           type="button"
           onClick={() => setPaused(!paused)}
@@ -184,9 +184,7 @@ function Introduction() {
             loading="lazy"
             className="aspect-[4/3] w-full object-cover"
           />
-          <figcaption className="absolute bottom-4 left-4 rounded-full bg-navy/70 px-3 py-1 text-xs text-navy-foreground">
-            Illustrative European scenery
-          </figcaption>
+          <figcaption className="sr-only">Illustrative European scenery</figcaption>
         </figure>
         <div>
           <Eyebrow>Between cities. Around you.</Eyebrow>
@@ -197,22 +195,21 @@ function Introduction() {
             Comfortable Private Travel Between European Cities
           </h2>
           <p className="mt-5 leading-7 text-muted-foreground">
-            A city-to-city journey starts with the addresses that matter to you. Plan private
-            door-to-door travel from a hotel, home or business destination to your next city, with a
-            vehicle category suited to your passengers and luggage.
+            A private intercity taxi collects you at an agreed address and takes you to another
+            city. Give both postcodes and the correct hotel entrances. Ask where a larger vehicle
+            can stop if either address is on a pedestrian street.
           </p>
           <p className="mt-4 leading-7 text-muted-foreground">
-            Bring hotel-to-hotel travel, family holidays and business appointments into one
-            itinerary. Prepare your preferred departure time, and confirm the route, practical
-            pickup arrangements and vehicle availability before relying on a transfer.
+            On a longer drive, agree breaks before you leave. For a cross-border taxi, check that
+            the provider can operate the full route. Ask whether the quote includes tolls, waiting
+            time and extra stops, and check travel documents separately.
           </p>
           <p className="mt-4 leading-7 text-muted-foreground">
-            Trains and coaches can also suit intercity journeys. Compare the whole trip—including
-            station access, connections, luggage and group requirements—rather than assuming a
-            private vehicle is always faster, cheaper or better.
+            Compare the complete trip. A direct train can suit a solo traveller with a light bag. A
+            family with several cases may prefer one car to two station taxis and a change of train.
           </p>
           <a href="#book" className={`${primary} mt-7`}>
-            Plan Your City-to-City Journey <ArrowRight className="h-4 w-4" aria-hidden />
+            Plan Your City-to-City Taxi <ArrowRight className="h-4 w-4" aria-hidden />
           </a>
         </div>
       </div>
@@ -230,8 +227,8 @@ function PopularRoutes() {
         <Heading
           id="city-routes-title"
           eyebrow="Ideas for your next journey"
-          title="Explore Popular City-to-City Routes Across Europe"
-          intro="These six itineraries are illustrative journey examples, not confirmed available routes. Check private-transfer availability separately and compare current rail options using the official sources below."
+          title="Six European Routes to Compare by Taxi and Train"
+          intro="These six itineraries are illustrative journey examples, not confirmed available routes. Confirm the route with a taxi provider and compare current rail options using the official sources below."
         />
         <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {CITY_ROUTES.map((route) => (
@@ -306,7 +303,7 @@ function DoorToDoor() {
       <div className={container}>
         <Heading
           id="city-door-title"
-          eyebrow="One considered itinerary"
+          eyebrow="Planning a long-distance taxi"
           title="From Your Pickup Address to Your Final Destination"
           intro="Combine the practical details of door-to-door transportation with the purpose of your journey, whether you are travelling for work, a holiday or time with family."
         />
@@ -346,12 +343,12 @@ function DoorToDoor() {
           {[
             {
               service: business,
-              title: "Business Travel",
+              title: "Business & Executive Taxi",
               text: "Plan transportation between offices, hotels, conferences and exhibitions. Share appointment times and allow for road conditions; connected corporate accounts and guaranteed arrival times are not offered by the current planner.",
             },
             {
               service: family,
-              title: "Leisure and Family Travel",
+              title: "Family & Group Taxi",
               text: "Bring holiday destinations, accommodation and family plans together. Compare passenger and luggage capacities, and discuss child-seat or accessibility requirements with the provider before confirming a vehicle.",
             },
           ].map((panel) => (
@@ -365,9 +362,7 @@ function DoorToDoor() {
                   loading="lazy"
                   className="h-full w-full object-cover"
                 />
-                <figcaption className="absolute bottom-4 left-4 rounded-full bg-navy/70 px-3 py-1 text-xs text-navy-foreground">
-                  Illustrative image
-                </figcaption>
+                <figcaption className="sr-only">Illustrative image</figcaption>
               </figure>
               <div className="p-6 sm:p-8">
                 <h3 className="text-2xl font-extrabold text-navy">{panel.title}</h3>
@@ -387,7 +382,7 @@ function Benefits() {
         <Heading
           id="city-benefits-title"
           eyebrow="Why choose us"
-          title="Why Choose Private City-to-City Transportation?"
+          title="When Does a Long-Distance Taxi Make Sense?"
           intro="A useful way to plan around your itinerary—not a promise of confirmed availability. Choose the arrangements that fit your journey."
         />
         <div className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
@@ -414,7 +409,7 @@ function Faq() {
         <Heading
           id="city-faq-title"
           eyebrow="Your questions, answered"
-          title="Frequently Asked Questions About City-to-City Transfers"
+          title="Frequently Asked Questions About City-to-City Taxi"
           intro="Practical answers about planning, vehicle suitability and the limitations of this website’s demo journey preview."
         />
         <div className={`${styles["faq"]} mt-10 space-y-4`}>
@@ -470,12 +465,12 @@ function Closing() {
           Your Next European Destination Awaits
         </h2>
         <p className="mx-auto mt-5 max-w-2xl leading-7 text-navy-foreground/85">
-          Plan your private journey between European cities and discover transportation suited to
-          your destination, schedule and passenger requirements.
+          For a private intercity taxi quote, share both addresses, your travel date, passenger
+          count and any stops you need along the way.
         </p>
         <div className="mt-8 flex flex-col justify-center gap-3 min-[420px]:flex-row">
           <a href="#book" className={primary}>
-            Plan Your Journey <ArrowRight className="h-4 w-4" aria-hidden />
+            Plan Your Taxi <ArrowRight className="h-4 w-4" aria-hidden />
           </a>
           <a
             href="#contact"
@@ -494,15 +489,15 @@ function Closing() {
               to="/airports/"
               className="inline-flex min-h-11 items-center text-sm underline underline-offset-4"
             >
-              Airport Transfers
+              Airport Taxi Service
             </Link>
             {MAIN_SERVICES.filter(
               (service) => !["airport-transfers", "city-to-city-transfers"].includes(service.id),
             ).map((service) => (
               <Link
                 key={service.id}
-                to="/services/"
-                hash={service.id}
+                to={service.path ?? "/services/"}
+                {...(service.path ? {} : { hash: service.id })}
                 className="inline-flex min-h-11 items-center text-sm underline underline-offset-4"
               >
                 {service.name}
@@ -541,7 +536,7 @@ export function CityToCityPage() {
         <DoorToDoor />
         <Fleet />
         <Benefits />
-        <ServicesJourney title="Plan Your City-to-City Journey in Four Simple Steps" />
+        <ServicesJourney title="Plan Your City-to-City Taxi in Four Simple Steps" />
         <Faq />
         <Closing />
       </main>

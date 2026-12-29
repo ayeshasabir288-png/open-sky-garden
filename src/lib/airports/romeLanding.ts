@@ -127,6 +127,6 @@ export const romeFaqs = [
   },
   {
     q: "Does the journey planner confirm my booking?",
-    a: "No. Search Transfer previews your journey only. It does not send an enquiry, take payment or reserve a vehicle. Obtain a separate confirmation with the pickup details and agreed fare.",
+    a: "No. Preview Taxi lists the details of your planned ride from Fiumicino. It does not send an enquiry, take payment or reserve a vehicle. Obtain a separate confirmation with the pickup details and agreed fare.",
   },
 ];

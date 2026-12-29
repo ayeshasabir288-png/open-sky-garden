@@ -133,6 +133,6 @@ export const heathrowFaqs = [
   },
   {
     q: "Does the journey planner confirm my booking?",
-    a: "No. Search Transfer only previews your journey details. It does not send an enquiry, collect payment or reserve a vehicle. Obtain separate confirmation before travelling.",
+    a: "No. Use Preview Taxi to review the Heathrow journey you entered before contacting a provider. It does not send an enquiry, collect payment or reserve a vehicle. Obtain separate confirmation before travelling.",
   },
 ];

@@ -1,8 +1,8 @@
 const root = "https://europeairporttaxi.com/";
-const url = root + "services/business-executive-transfers/";
-const title = "Business Chauffeur Service | Executive Transfers";
+const url = root + "services/business-executive-taxi/";
+const title = "Business Taxi Service | Executive Taxi Europe";
 const description =
-  "Arrange executive chauffeur services across Europe for corporate travel, business meetings, conferences and roadshows with premium vehicles.";
+  "Arrange business and executive taxi services across Europe for corporate travel, meetings, conferences and roadshows with premium vehicles.";
 export const hero = "/images/business/hero-1920.webp";
 export const heroAlt =
   "Chauffeur and executive beside a black Mercedes S-Class outside glass office headquarters";
@@ -56,8 +56,8 @@ export function businessHead() {
             {
               "@type": "Service",
               ...service,
-              name: "Business Chauffeur Service",
-              serviceType: "Executive transfers and corporate chauffeur transportation",
+              name: "Business & Executive Taxi",
+              serviceType: "Business taxi service and executive chauffeur travel",
               description,
               provider,
               url,
@@ -66,7 +66,7 @@ export function businessHead() {
             {
               "@type": "BreadcrumbList",
               ...breadcrumb,
-              itemListElement: ["Home", "Services", "Business Chauffeur Service"].map(
+              itemListElement: ["Home", "Services", "Business & Executive Taxi"].map(
                 (label, i) => ({
                   "@type": "ListItem",
                   name: label,

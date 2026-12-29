@@ -52,7 +52,7 @@ export function AirportsDirectory() {
               European airport guides
             </p>
             <h1 className="mt-4 max-w-3xl text-4xl font-extrabold leading-tight sm:text-5xl">
-              Private Airport Taxi Services Across Europe
+              Private Airport Taxi Service Across Europe
             </h1>
             <p className="mt-5 max-w-xl text-lg leading-7">
               Discover major European airports, explore private taxi and chauffeur services, and

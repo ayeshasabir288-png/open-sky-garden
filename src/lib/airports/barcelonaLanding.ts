@@ -127,6 +127,6 @@ export const barcelonaFaqs = [
   },
   {
     q: "Does the journey planner confirm my booking?",
-    a: "No. Search Transfer only previews your details. It does not send an enquiry, accept payment or reserve a vehicle. Contact a provider separately and obtain confirmation before you travel.",
+    a: "No. The Barcelona taxi planner only shows a summary of the trip you entered. It does not send an enquiry, accept payment or reserve a vehicle. Contact a provider separately and obtain confirmation before you travel.",
   },
 ];

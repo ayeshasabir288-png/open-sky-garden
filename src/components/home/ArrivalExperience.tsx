@@ -116,9 +116,7 @@ export function ArrivalExperience() {
                     decoding="async"
                     className="h-full w-full object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-105"
                   />
-                  <figcaption className="absolute bottom-3 right-3 rounded-full bg-overlay/60 px-2.5 py-1 text-[11px] font-medium text-navy-foreground">
-                    Illustrative image
-                  </figcaption>
+                  <figcaption className="sr-only">Illustrative image</figcaption>
                 </figure>
                 <div className="flex flex-1 flex-col p-6 sm:p-8">
                   <div className="flex items-center gap-4">

@@ -118,7 +118,7 @@ function Actions() {
   return (
     <div className={s["actions"]}>
       <a href="#book">
-        Plan Your Journey <ArrowRight size={17} />
+        Plan Your Taxi <ArrowRight size={17} />
       </a>
       <a href="#fleet">Explore Our Fleet</a>
     </div>
@@ -146,8 +146,8 @@ export function RomeAirportPage({ airport }: { airport: Airport }) {
               <p className={s["kicker"]}>Arrive in Rome. Travel in comfort.</p>
               <h1>Rome Airport Taxi &amp; Chauffeur Service</h1>
               <p className={s["lead"]}>
-                Plan comfortable private transportation from Rome Fiumicino Airport (FCO) to your
-                hotel, business destination, cruise port or onward journey across Italy.
+                Taking a Rome Fiumicino Airport taxi to a hotel or cruise port? Share your flight
+                details and the entrance or pier where you need to arrive.
               </p>
               <Actions />
             </div>
@@ -175,7 +175,7 @@ export function RomeAirportPage({ airport }: { airport: Airport }) {
               loading="lazy"
             />
             <div>
-              <p className={s["kicker"]}>Private transfers</p>
+              <p className={s["kicker"]}>Private airport taxis</p>
               <h2>Private Airport Taxi Services in Rome</h2>
               <p>
                 A Rome Airport taxi can take you from arrivals to a hotel, meeting or cruise
@@ -184,8 +184,8 @@ export function RomeAirportPage({ airport }: { airport: Airport }) {
               </p>
               <p>
                 Use <a href="/">Europe Airport Taxi</a> to compare{" "}
-                <a href="/services/">chauffeur and transfer services</a> for your party. Continuing
-                across Italy? Our <a href="/services/city-to-city-transfers/">city-to-city guide</a>{" "}
+                <a href="/services/">taxi and chauffeur services</a> for your party. Continuing
+                across Italy? Our <a href="/services/city-to-city-taxi/">city-to-city taxi guide</a>{" "}
                 helps you plan onward travel without a change in Rome.
               </p>
               <ul>
@@ -267,8 +267,8 @@ export function RomeAirportPage({ airport }: { airport: Airport }) {
                     />
                     <h3>{title}</h3>
                     <p>{text}</p>
-                    <a href="#book" aria-label={"Plan Your Journey to " + title}>
-                      Plan Your Journey <ArrowRight size={16} />
+                    <a href="#book" aria-label={"Plan Your Taxi to " + title}>
+                      Plan Your Taxi <ArrowRight size={16} />
                     </a>
                   </article>
                 </Reveal>
@@ -454,7 +454,7 @@ export function RomeAirportPage({ airport }: { airport: Airport }) {
               className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-6 py-4 font-bold text-navy"
               href="#book"
             >
-              Plan Your Journey <ArrowRight size={17} />
+              Plan Your Taxi <ArrowRight size={17} />
             </a>
           </div>
         </section>

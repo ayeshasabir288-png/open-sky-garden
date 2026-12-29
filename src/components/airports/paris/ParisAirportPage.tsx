@@ -55,7 +55,7 @@ const steps = [
   {
     icon: ClipboardCheck,
     title: "Review Your Journey",
-    text: "Use Search Transfer to preview your route and travel details.",
+    text: "Select Preview Taxi to review your route, date and passenger count.",
   },
 ];
 const benefits = [
@@ -76,7 +76,7 @@ const benefits = [
   ],
   [
     BriefcaseBusiness,
-    "Business & Executive Travel",
+    "Business & Executive Taxi",
     "Choose transportation suited to business appointments, conferences and corporate journeys.",
   ],
   [
@@ -108,7 +108,7 @@ function Actions() {
   return (
     <div className={s["actions"]}>
       <a href="#book">
-        Plan Your Journey <ArrowRight size={17} />
+        Plan Your Taxi <ArrowRight size={17} />
       </a>
       <a href="#fleet">Explore Our Fleet</a>
     </div>
@@ -135,8 +135,8 @@ export function ParisAirportPage({ airport }: { airport: Airport }) {
               <p className={s["kicker"]}>Arrive in Paris. Travel in comfort.</p>
               <h1>Paris Airport Taxi &amp; Chauffeur Service</h1>
               <p className={s["lead"]}>
-                Plan comfortable private transportation from Paris Charles de Gaulle Airport (CDG)
-                to your hotel, business destination, Disneyland Paris or another agreed destination.
+                Plan a Paris Charles de Gaulle Airport taxi from CDG to your hotel, office or
+                Disneyland Paris. Include your terminal and any child seats you need.
               </p>
               <Actions />
             </div>
@@ -161,7 +161,7 @@ export function ParisAirportPage({ airport }: { airport: Airport }) {
               loading="lazy"
             />
             <div>
-              <p className={s["kicker"]}>Private transfers</p>
+              <p className={s["kicker"]}>Private airport taxis</p>
               <h2>Private Airport Taxi Services in Paris</h2>
               <p>
                 <a href="/">Europe Airport Taxi</a> helps you plan a private Paris airport taxi from
@@ -171,8 +171,8 @@ export function ParisAirportPage({ airport }: { airport: Airport }) {
               <p>
                 Compare our <a href="/services/">transport services</a> for business trips, family
                 holidays and group travel. Going beyond Paris? Check the{" "}
-                <a href="/services/city-to-city-transfers/">city-to-city transfer guide</a> before
-                choosing a vehicle.
+                <a href="/services/city-to-city-taxi/">city-to-city taxi guide</a> before choosing a
+                vehicle.
               </p>
               <ul>
                 {[
@@ -243,8 +243,8 @@ export function ParisAirportPage({ airport }: { airport: Airport }) {
                     <img loading="lazy" src={img(id)} alt={alt} />
                     <h3>{title}</h3>
                     <p>{text}</p>
-                    <a href="#book" aria-label={"Plan Your Journey to " + title}>
-                      Plan Your Journey <ArrowRight size={16} />
+                    <a href="#book" aria-label={"Plan Your Taxi to " + title}>
+                      Plan Your Taxi <ArrowRight size={16} />
                     </a>
                   </article>
                 </Reveal>

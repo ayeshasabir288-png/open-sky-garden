@@ -128,7 +128,7 @@ function Occasions() {
   return (
     <section className="bg-[#f1f5ff]">
       <div className={s["wrap"]}>
-        <h2 className={s["title"]}>Private Party Transfers for Every Night Out</h2>
+        <h2 className={s["title"]}>Private Party Taxis for Every Night Out</h2>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {services.map(({ title, image, alt, text, href, link }, i) => (
             <Reveal
@@ -272,8 +272,8 @@ function Guests() {
         </p>
         <p>
           Check seats, luggage and equipment against the{" "}
-          <a className={s["link"]} href="/services/family-group-transfers/">
-            Family &amp; Group Transfers
+          <a className={s["link"]} href="/services/family-group-taxi/">
+            Family &amp; Group Taxi
           </a>{" "}
           guide. If some friends plan to leave early, arrange their departure separately.
         </p>

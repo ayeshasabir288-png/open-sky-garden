@@ -50,6 +50,19 @@ function isH3SwallowedErrorBody(body: string): boolean {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      // Handle both legacy spellings before the router normalises trailing slashes.
+      const { pathname, search } = new URL(request.url);
+      const legacy =
+        /^\/services\/(city-to-city|business-executive|family-group)-transfers\/?$/.exec(pathname);
+      if (legacy) {
+        return new Response(null, {
+          status: 308,
+          headers: {
+            Location: `/services/${legacy[1]}-taxi/${search}`,
+            "X-Robots-Tag": "noindex, nofollow",
+          },
+        });
+      }
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);

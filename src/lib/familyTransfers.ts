@@ -1,8 +1,8 @@
 const root = "https://europeairporttaxi.com/";
-const url = root + "services/family-group-transfers/";
-const title = "Family & Group Transfers Europe | Private Minivans";
+const url = root + "services/family-group-taxi/";
+const title = "Family & Group Taxi Service | Private Minivans";
 const description =
-  "Plan private family and group transfers across Europe with spacious minivans and minibuses for airport journeys, holidays and special occasions.";
+  "Plan private family and group taxi journeys across Europe with spacious minivans and minibuses for airport pickups, holidays and special occasions.";
 export const hero = "/images/family/hero-1920.webp";
 export const heroAlt =
   "Chauffeur helping a family with luggage beside a black Mercedes V-Class at a resort";
@@ -56,8 +56,8 @@ export function familyHead() {
             {
               "@type": "Service",
               ...service,
-              name: "Family and Group Transfers",
-              serviceType: "Private family and group passenger transfers",
+              name: "Family & Group Taxi",
+              serviceType: "Private family and group taxi service",
               description,
               provider,
               url,
@@ -66,14 +66,12 @@ export function familyHead() {
             {
               "@type": "BreadcrumbList",
               ...breadcrumb,
-              itemListElement: ["Home", "Services", "Family and Group Transfers"].map(
-                (label, i) => ({
-                  "@type": "ListItem",
-                  name: label,
-                  position: i + 1,
-                  item: [root, root + "services/", url][i],
-                }),
-              ),
+              itemListElement: ["Home", "Services", "Family & Group Taxi"].map((label, i) => ({
+                "@type": "ListItem",
+                name: label,
+                position: i + 1,
+                item: [root, root + "services/", url][i],
+              })),
             },
             {
               "@type": "ImageObject",

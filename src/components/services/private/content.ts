@@ -17,7 +17,7 @@ export const services = [
     alt: "Chauffeur greeting a passenger with a suitcase in an airport terminal",
     text: "For an airport pickup, share your flight details and hotel entrance. For departures, work back from check-in and allow time to load suitcases and any bulky luggage.",
     href: "/airports/",
-    link: "Explore airport transfers",
+    link: "Explore Airport Taxi Service",
   },
   {
     title: "Business and Executive Travel",
@@ -44,8 +44,8 @@ export const services = [
     image: "alpine",
     alt: "Black sedan on a lakeside road beneath the Alps",
     text: "For travel between European cities, compare a direct drive with a journey that includes a break. Confirm the route, any border crossings and your final arrival time.",
-    href: "/services/city-to-city-transfers/",
-    link: "Explore city-to-city transfers",
+    href: "/services/city-to-city-taxi/",
+    link: "Explore City-to-City Taxi",
   },
   {
     title: "Special Occasions",

@@ -88,7 +88,7 @@ export function AirportHero({ airport }: { airport: Airport }) {
             {airport.code} · {airport.city}, {airport.country}
           </p>
           <h1 className="mt-4 max-w-3xl font-display text-4xl font-extrabold leading-tight sm:text-5xl">
-            {airport.shortName} Airport Transfers ({airport.code})
+            {airport.shortName} Airport Taxis ({airport.code})
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-7 text-navy-foreground/90 sm:text-lg">
             {airport.description}
@@ -331,7 +331,7 @@ export function AirportCard({ airport: a }: { airport: Airport }) {
         <PhotoCredit photo={a.photo} />
         <Button asChild variant="link" className="mt-auto justify-start px-0 pt-4">
           <Link to="/airports/$slug/" params={{ slug: a.slug }}>
-            Airport transfer guide <ArrowRight />
+            Airport taxi guide <ArrowRight />
           </Link>
         </Button>
       </div>

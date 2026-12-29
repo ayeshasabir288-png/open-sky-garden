@@ -87,7 +87,7 @@ function Illustration({
         loading="lazy"
         className="aspect-[16/10] w-full object-cover"
       />
-      <figcaption className="absolute bottom-4 left-4 rounded-full bg-navy/85 px-3 py-1.5 text-xs text-navy-foreground">
+      <figcaption className="sr-only">
         Illustrative image — not actual staff or customers
       </figcaption>
     </figure>
@@ -132,7 +132,7 @@ function Hero() {
             height={750}
             fetchPriority="high"
           />
-          <figcaption className="absolute inset-x-0 bottom-0 bg-navy/85 px-5 py-4 text-xs leading-5 text-navy-foreground/90">
+          <figcaption className="sr-only">
             Illustrative scene — not a photograph of our employees, customers or fleet.
           </figcaption>
         </figure>
@@ -246,13 +246,7 @@ function Services() {
                   {group.services.map((service) => (
                     <li key={service.id}>
                       <Link
-                        to={
-                          service.id === "airport-transfers"
-                            ? "/airports/"
-                            : service.id === "city-to-city-transfers"
-                              ? "/services/city-to-city-transfers/"
-                              : "/services/"
-                        }
+                        to={service.path ?? "/services/"}
                         className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary"
                       >
                         {service.name}
@@ -392,8 +386,8 @@ function Destinations() {
           <Link to="/countries/" className={outlined}>
             Explore European Countries
           </Link>
-          <Link to="/services/city-to-city-transfers/" className={outlined}>
-            City-to-City Travel
+          <Link to="/services/city-to-city-taxi/" className={outlined}>
+            City-to-City Taxi
           </Link>
         </div>
       </div>
@@ -473,11 +467,7 @@ const benefits = [
     "Business and leisure travel",
     "Plan around meetings, holidays and your onward destinations.",
   ],
-  [
-    Users,
-    "Family and group transportation",
-    "Account for everyone travelling and the luggage they bring.",
-  ],
+  [Users, "Family & Group Taxi", "Account for everyone travelling and the luggage they bring."],
   [
     Sparkles,
     "Special-occasion journeys",

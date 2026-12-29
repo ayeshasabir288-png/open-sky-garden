@@ -6,7 +6,7 @@ describe("City-to-City page metadata and honest itinerary records", () => {
     const head = cityToCityHead("https://example.com/coastal.jpg");
     expect(head.meta).toContainEqual({ name: "robots", content: "noindex, nofollow" });
     expect(head.links).toEqual([
-      { rel: "canonical", href: "https://europeairporttaxi.com/services/city-to-city-transfers/" },
+      { rel: "canonical", href: "https://europeairporttaxi.com/services/city-to-city-taxi/" },
     ]);
     expect(head.meta).toContainEqual({
       property: "og:image",
@@ -44,6 +44,12 @@ describe("City-to-City page metadata and honest itinerary records", () => {
     expect(service.url).toBe(CITY_URL);
     expect(service).not.toHaveProperty("offers");
     expect(service).not.toHaveProperty("areaServed");
-    expect(service.description).toContain("availability require confirmation");
+    expect(service.description).toBe(
+      "Arrange private city-to-city taxi journeys across Europe with premium cars, professional chauffeurs and spacious vehicles for long-distance travel.",
+    );
+    expect(service.name).toBe("City-to-City Taxi");
+    expect(head.meta).toContainEqual({
+      title: "City-to-City Taxi Service | Private European Travel",
+    });
   });
 });

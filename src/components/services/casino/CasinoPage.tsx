@@ -97,7 +97,7 @@ function Welcome() {
       </Reveal>
       <Reveal className="space-y-5 leading-7 text-muted-foreground">
         <h2 className="text-3xl font-bold leading-tight text-navy sm:text-4xl">
-          Private Casino Taxi Transfers for Comfortable Journeys
+          Private Casino Taxis for Comfortable Journeys
         </h2>
         <p>
           Our casino transfer service connects your hotel, airport or private address with the venue
@@ -252,8 +252,8 @@ function Guests() {
         </p>
         <p>
           Use our{" "}
-          <a className={s["link"]} href="/services/family-group-transfers/">
-            Family &amp; Group Transfers
+          <a className={s["link"]} href="/services/family-group-taxi/">
+            Family &amp; Group Taxi
           </a>{" "}
           guide to check seating and luggage considerations. Agree the order of hotel drop-offs with
           the provider before setting out.
@@ -313,8 +313,8 @@ function Places() {
         <p className="mx-auto -mt-4 mb-10 max-w-2xl text-center text-muted-foreground">
           Use these city examples to plan your route. Check local service and vehicle availability
           for your dates. For journeys beyond the city, see{" "}
-          <a className={s["link"]} href="/services/city-to-city-transfers/">
-            city-to-city transfers
+          <a className={s["link"]} href="/services/city-to-city-taxi/">
+            city-to-city taxis
           </a>
           .
         </p>
@@ -375,7 +375,7 @@ function Closing() {
           Your Private Journey, Planned Around You
         </h2>
         <p className="my-6 max-w-md text-lg">
-          Plan your private casino taxi transfer with premium vehicle options, convenient collection
+          Plan your private casino taxi journey with premium vehicle options, convenient collection
           points and pre-arranged return transportation.
         </p>
         <PlanLink />

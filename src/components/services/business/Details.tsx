@@ -1,15 +1,15 @@
 import { comparison } from "./content";
 import styles from "./Business.module.css";
 const types = [
-  "Business chauffeur service",
+  "Business taxi service",
   "Hourly chauffeur hire",
-  "Standard airport transfer",
-  "City-to-city transfer",
+  "Standard airport taxi",
+  "City-to-City Taxi",
 ];
 export function Comparison() {
   return (
     <section className={styles["wrap"]}>
-      <h2 className={styles["title"]}>Executive Chauffeur Service or a Standard Transfer?</h2>
+      <h2 className={styles["title"]}>Which Taxi or Chauffeur Service Fits Your Schedule?</h2>
       <table className={styles["table"]}>
         <thead>
           <tr>
@@ -46,8 +46,8 @@ export function Comparison() {
           airport transfers
         </a>{" "}
         and{" "}
-        <a className={styles["link"]} href="/services/city-to-city-transfers/">
-          city-to-city transfers
+        <a className={styles["link"]} href="/services/city-to-city-taxi/">
+          city-to-city taxis
         </a>
         . Confirm availability, charges and conditions for your itinerary.
       </p>
@@ -63,15 +63,15 @@ import {
 } from "@/components/ui/accordion";
 const questions: [string, string][] = [
   [
-    "What is a business chauffeur service?",
+    "What is a business taxi service?",
     "It is pre-arranged private transport for work journeys. A company or traveller agrees on a driver and vehicle for appointments, guest pickups or events.",
   ],
   [
-    "How much does an executive chauffeur service cost?",
+    "How much does an executive taxi service cost?",
     "The quote depends on the route, timing, number of stops and vehicle. Ask for a total that identifies waiting, parking, tolls and any extra time separately.",
   ],
   [
-    "Can I arrange airport transfers for corporate guests?",
+    "Can I request an airport taxi for a corporate guest?",
     "Yes, you can request a transfer on a guest’s behalf. Provide the flight details and destination, then confirm how the passenger will recognise the driver.",
   ],
   [
@@ -115,7 +115,7 @@ export function Faq() {
   return (
     <section className="mx-auto max-w-4xl px-5 py-20" id="faq">
       <h2 className="mb-9 text-balance text-center text-3xl font-bold sm:text-4xl">
-        Frequently Asked Questions About Business Chauffeur Services
+        Frequently Asked Questions About Business Taxis
       </h2>
       <Accordion type="single" collapsible className="[&_[role=region][data-state=closed]]:hidden">
         {questions.map(([q, a]) => (

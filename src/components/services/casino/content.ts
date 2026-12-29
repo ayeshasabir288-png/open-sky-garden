@@ -15,7 +15,7 @@ import {
 import skyline from "@/assets/photos/dest-frankfurt.webp.asset.json";
 export const services = [
   {
-    title: "Private Casino Taxi Transfers",
+    title: "Private Casino Taxis",
     image: "direct",
     alt: "Black sedan travelling beside a river and suspension bridge at sunset",
     text: "For a direct ride, give the pickup address and the entrance closest to your destination. If the venue sits inside a hotel complex, specify the building so the driver can check the approach.",
@@ -31,7 +31,7 @@ export const services = [
     link: "Explore private chauffeurs",
   },
   {
-    title: "Hotel to Casino Transfers",
+    title: "Hotel to Casino Taxis",
     image: "hotel",
     alt: "Traveller speaking to a doorman beside a car at a hotel entrance",
     text: "Check whether your hotel uses a separate driveway for private cars. Share the door or street name and confirm whether the return car should take you back to the same entrance.",
@@ -55,7 +55,7 @@ export const services = [
     link: "Plan a group collection",
   },
   {
-    title: "Pre-arranged Casino Return Transfers",
+    title: "Pre-arranged Return Taxis",
     image: "return",
     alt: "Passenger checking the time outside a lit entrance near a black sedan",
     text: "Choose a meeting point you can identify after dark. If the outward drop-off is unavailable for collections, record the alternative address and the correct date for a return after midnight.",

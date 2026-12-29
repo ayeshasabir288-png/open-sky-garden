@@ -990,7 +990,7 @@ export function PremiumAirportPage({ airport: a }: { airport: Airport }) {
                         {airport.code} · {airport.country}
                       </span>
                       <span className="mt-2 block font-display text-xl font-bold text-navy transition-colors group-hover:text-primary sm:text-2xl">
-                        {airport.shortName} Airport transfers
+                        {airport.shortName} Airport taxis
                       </span>
                     </span>
                     <ArrowUpRight className="h-6 w-6 shrink-0 text-primary transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />

@@ -37,8 +37,8 @@ export function Comparison() {
           airport transfers
         </a>{" "}
         and{" "}
-        <a className={styles["link"]} href="/services/city-to-city-transfers/">
-          City-to-City Transfers
+        <a className={styles["link"]} href="/services/city-to-city-taxi/">
+          City-to-City Taxi
         </a>
         .
       </p>

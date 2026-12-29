@@ -85,7 +85,7 @@ export const parisFaqs: Airport["faqs"] = [
   },
   {
     q: "Does the journey planner confirm a booking?",
-    a: "No. Search Transfer shows an on-screen summary with no live prices or availability. It does not send an enquiry, reserve a vehicle or take payment.",
+    a: "No. Selecting Preview Taxi shows an on-screen summary with no live prices or availability. It does not send an enquiry, reserve a vehicle or take payment.",
   },
 ];
 

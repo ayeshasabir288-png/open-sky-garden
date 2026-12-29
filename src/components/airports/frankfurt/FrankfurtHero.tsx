@@ -44,13 +44,13 @@ export function FrankfurtHero() {
           <p
             className={`${styles["description"]} mt-6 max-w-xl text-lg leading-8 text-navy-foreground/90 sm:text-xl`}
           >
-            Plan comfortable private travel from Frankfurt Airport to hotels, city centre
-            destinations, business districts and beyond.
+            Plan a Frankfurt Airport taxi to your hotel, the city centre or a meeting in the banking
+            district. Check your arrival terminal before agreeing where to meet.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild size="lg" className="rounded-full px-7">
               <a href="#book">
-                Plan Your Journey <ArrowRight className="h-4 w-4" />
+                Plan Your Taxi <ArrowRight className="h-4 w-4" />
               </a>
             </Button>
             <Button

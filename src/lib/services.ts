@@ -9,6 +9,17 @@ export const SERVICES_DESCRIPTION =
   "Explore private airport taxis, city-to-city journeys, chauffeur hire, business travel, weddings and special-occasion transportation across Europe.";
 
 export type ServiceRecord = {
+  path?:
+    | "/airports/"
+    | "/services/city-to-city-taxi/"
+    | "/services/hourly-chauffeur/"
+    | "/services/private-chauffeur/"
+    | "/services/business-executive-taxi/"
+    | "/services/family-group-taxi/"
+    | "/services/wedding-taxi-service/"
+    | "/services/night-party-taxi-service/"
+    | "/services/casino-taxi-service/"
+    | "/services/birthday-taxi-service/";
   id: string;
   name: string;
   description: string;
@@ -22,7 +33,8 @@ const airportPhoto = PHOTOS["airport-fra"];
 export const MAIN_SERVICES: ServiceRecord[] = [
   {
     id: "airport-transfers",
-    name: "Airport Transfers",
+    path: "/airports/",
+    name: "Airport Taxi Service",
     description:
       "Plan private airport pickups and departures connecting European airports with hotels, homes, business destinations and surrounding cities.",
     image: { src: airportPhoto.src, alt: airportPhoto.alt },
@@ -31,9 +43,10 @@ export const MAIN_SERVICES: ServiceRecord[] = [
   },
   {
     id: "city-to-city-transfers",
-    name: "City-to-City Transfers",
+    path: "/services/city-to-city-taxi/",
+    name: "City-to-City Taxi",
     description:
-      "Enjoy private door-to-door journeys between European cities, with transportation suited to your schedule and travel requirements.",
+      "Arrange a private taxi between cities. Share both addresses, your preferred departure and any stops along the way.",
     image: {
       src: coastalRoad,
       alt: "Illustrative black sedan travelling along a scenic European coastal road",
@@ -42,6 +55,7 @@ export const MAIN_SERVICES: ServiceRecord[] = [
   },
   {
     id: "hourly-chauffeur",
+    path: "/services/hourly-chauffeur/",
     name: "Hourly Chauffeur Service",
     description:
       "Arrange flexible private chauffeur transportation for meetings, sightseeing, shopping and personalised itineraries.",
@@ -50,7 +64,8 @@ export const MAIN_SERVICES: ServiceRecord[] = [
   },
   {
     id: "private-chauffeur",
-    name: "Private Chauffeur Services",
+    path: "/services/private-chauffeur/",
+    name: "Private Chauffeur Service",
     description:
       "Discover personalised chauffeur-driven transportation for business, leisure and everyday private journeys.",
     image: GENERATED_SERVICE_IMAGES.private,
@@ -58,17 +73,19 @@ export const MAIN_SERVICES: ServiceRecord[] = [
   },
   {
     id: "business-travel",
-    name: "Business & Executive Travel",
+    path: "/services/business-executive-taxi/",
+    name: "Business & Executive Taxi",
     description:
-      "Plan professional transportation for corporate meetings, conferences, exhibitions, executive appointments and business journeys.",
+      "Coordinate executive airport taxis, hotel pickups and business journeys between meetings, conferences and roadshows.",
     image: GENERATED_SERVICE_IMAGES.business,
     illustrative: true,
   },
   {
     id: "group-transportation",
-    name: "Family & Group Transportation",
+    path: "/services/family-group-taxi/",
+    name: "Family & Group Taxi",
     description:
-      "Choose spacious private vehicles for family holidays, group journeys, airport pickups and shared travel itineraries.",
+      "Compare minivans and minibuses for family holidays and group airport pickups. Check child seats, pushchairs and cases together.",
     image: {
       src: familyResort,
       alt: "Illustrative family with luggage beside a premium van at a European resort",
@@ -79,7 +96,7 @@ export const MAIN_SERVICES: ServiceRecord[] = [
     id: "long-distance-taxi",
     name: "Long-Distance Taxi Services",
     description:
-      "Explore comfortable private transportation for extended journeys, regional destinations and cross-border travel across Europe.",
+      "Planning a longer ride to a rural address or a remote resort? Include access details, rest breaks and any return pickup in your request.",
     image: GENERATED_SERVICE_IMAGES.longDistance,
     illustrative: true,
   },
@@ -88,7 +105,8 @@ export const MAIN_SERVICES: ServiceRecord[] = [
 export const OCCASION_SERVICES: ServiceRecord[] = [
   {
     id: "night-party-transportation",
-    name: "Night Party & Nightlife Transportation",
+    path: "/services/night-party-taxi-service/",
+    name: "Night Party Taxi Service",
     description:
       "Arrange private transportation for evening events, parties, nightlife destinations and return journeys.",
     image: GENERATED_SERVICE_IMAGES.nightlife,
@@ -96,7 +114,8 @@ export const OCCASION_SERVICES: ServiceRecord[] = [
   },
   {
     id: "wedding-chauffeur",
-    name: "Wedding Chauffeur Services",
+    path: "/services/wedding-taxi-service/",
+    name: "Wedding Taxi Service",
     description:
       "Plan elegant private transportation for wedding couples, family members and guests, with vehicle options suited to the occasion.",
     image: GENERATED_SERVICE_IMAGES.wedding,
@@ -104,7 +123,8 @@ export const OCCASION_SERVICES: ServiceRecord[] = [
   },
   {
     id: "casino-transportation",
-    name: "Casino Transportation",
+    path: "/services/casino-taxi-service/",
+    name: "Casino Taxi Service",
     description:
       "Arrange comfortable private transportation to and from casino venues, entertainment destinations and evening events.",
     image: GENERATED_SERVICE_IMAGES.casino,
@@ -112,7 +132,8 @@ export const OCCASION_SERVICES: ServiceRecord[] = [
   },
   {
     id: "birthday-transportation",
-    name: "Birthday & Celebration Transportation",
+    path: "/services/birthday-taxi-service/",
+    name: "Birthday Taxi Service",
     description:
       "Make birthdays, anniversaries and special celebrations more convenient with private transportation for individuals, families and groups.",
     image: GENERATED_SERVICE_IMAGES.birthday,
@@ -125,7 +146,7 @@ export const ALL_SERVICES = [...MAIN_SERVICES, ...OCCASION_SERVICES];
 export const SERVICE_FAQS = [
   {
     q: "What transportation services does Europe Airport Taxi offer?",
-    a: "The service range includes airport transfers, city-to-city and long-distance journeys, hourly and private chauffeur options, business travel, family and group transportation, and transport for weddings, evenings and other celebrations. Availability must be confirmed for each journey.",
+    a: "You can plan an airport taxi, a ride between cities or a private chauffeur by the hour. For business trips, family holidays and celebrations, compare vehicles and confirm each pickup with the provider.",
   },
   {
     q: "Can I arrange private airport transportation?",
@@ -238,9 +259,14 @@ export function servicesHead(image: string) {
                   "@type": "Service",
                   name: service.name,
                   description: service.description,
-                  url: SERVICES_URL + "#" + service.id,
-                  provider: { "@type": "Organization", name: "Europe Airport Taxi" },
-                  areaServed: { "@type": "Place", name: "Europe" },
+                  url: service.path
+                    ? new URL(service.path, SERVICES_URL).href
+                    : SERVICES_URL + "#" + service.id,
+                  provider: {
+                    "@type": "Organization",
+                    "@id": "https://europeairporttaxi.com/#organization",
+                    name: "Europe Airport Taxi",
+                  },
                 },
               })),
             },

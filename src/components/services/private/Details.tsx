@@ -99,7 +99,7 @@ export function Faq() {
   return (
     <section className="mx-auto max-w-4xl px-5 py-20" id="faq">
       <h2 className="mb-9 text-balance text-center text-3xl font-bold sm:text-4xl">
-        Frequently Asked Questions About Private Chauffeur Services
+        Frequently Asked Questions About Private Chauffeur Service
       </h2>
       <Accordion type="single" collapsible className="[&_[role=region][data-state=closed]]:hidden">
         {questions.map(([q, a]) => (
