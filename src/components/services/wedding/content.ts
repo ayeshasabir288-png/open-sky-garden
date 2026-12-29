@@ -44,8 +44,8 @@ export const services = [
     image: "chapel",
     alt: "Newlyweds descending stone chapel steps towards a waiting car",
     text: "While guests head to the reception, you might want a quiet stop for portraits. Check how long the car can stay and agree when to leave for the wedding breakfast.",
-    href: "/services/hourly-chauffeur/",
-    link: "Consider hourly hire",
+    href: "/services/hourly-taxi-service/",
+    link: "Consider hourly taxi hire",
   },
   {
     title: "Destination Wedding Transfers",

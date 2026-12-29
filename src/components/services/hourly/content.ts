@@ -15,40 +15,40 @@ import frankfurt from "@/assets/photos/dest-frankfurt.webp.asset.json";
 
 export const occasions = [
   [
-    "Business Meetings and Roadshows",
-    "For business roadshows, list each office entrance and the time you need to be inside. Leave room for conference registration and traffic between meetings.",
+    "Hourly Taxi for Business Meetings",
+    "Work back from the first appointment. Include time at reception and tell the driver which office entrance to use for the next pickup.",
     "business",
     "Business traveller approaching a chauffeur outside a glass office building",
   ],
   [
-    "Shopping and Luxury Experiences",
-    "Choose a meeting point near the boutiques and plan when to collect your purchases. Allow space in the boot for bags as well as luggage.",
-    "shopping",
-    "Shopper carrying bags towards an open car door on a boutique street",
-  ],
-  [
-    "Private Sightseeing",
-    "Build a city tour around timed museum tickets. Decide which viewpoints deserve a longer visit and which you would be happy to pass on the way.",
+    "Sightseeing Taxi Hire",
+    "Start with the attraction that has a timed ticket. You might walk from a museum to a riverside café and arrange to rejoin the car there.",
     "sights",
     "Two passengers looking out at the Colosseum from the back seat",
   ],
   [
-    "Corporate Events",
-    "For executive transportation to exhibitions or conferences, match each guest’s arrival to the correct hall. Agree on a collection point away from the main exit crowds.",
+    "Shopping and Leisure Taxi Service",
+    "Plan a collection near the last shop on each street. Leave room in the boot for purchases and agree whether you can return to the car between visits.",
+    "shopping",
+    "Shopper carrying bags towards an open car door on a boutique street",
+  ],
+  [
+    "Half-Day and Full-Day Taxi Hire",
+    "For a morning exhibition, give the hall number and lunch drop-off. If you need a return after an afternoon session, compare a longer hire with a separate ride.",
     "corporate",
     "Delegates walking towards a chauffeur and van at a conference centre",
   ],
   [
-    "Weddings and Special Occasions",
-    "Work back from the ceremony time. Coordinate hotel pickups, a stop for photographs and the arrival of your party at the reception.",
-    "wedding",
-    "Wedding couple beside a dark executive car at a stone entrance",
-  ],
-  [
-    "Family and Group Travel",
-    "Count everyone travelling, including children. Note suitcases, pushchairs and child-seat requests before choosing a vehicle for a day with several stops.",
+    "Multiple-Stop Taxi Journeys",
+    "List who gets in at each hotel, how many bags they bring and where they leave. Choose a vehicle for the busiest part of the route.",
     "family",
     "Family with suitcases meeting a chauffeur beside a passenger van",
+  ],
+  [
+    "Hourly Taxi for Special Occasions",
+    "For a wedding, allow time for photographs between the ceremony and reception. Decide whether the car should wait or return at an agreed time.",
+    "wedding",
+    "Wedding couple beside a dark executive car at a stone entrance",
   ],
 ];
 
@@ -121,7 +121,7 @@ export const cities: [string, string, string, string, string][] = [
 export const benefits = [
   {
     icon: CalendarClock,
-    title: "Flexible Journey Planning",
+    title: "Flexible Taxi Service",
     text: "Start with fixed appointments and leave a buffer around the stops that can move.",
   },
   {
@@ -166,7 +166,7 @@ export const comparison = [
   ],
   [
     "Waiting arrangements",
-    "Agree time at each visit",
+    "Check whether waits count towards the hire",
     "Check airport pickup terms",
     "Discuss any planned breaks",
   ],
@@ -178,7 +178,7 @@ export const comparison = [
   ],
   [
     "Pricing structure",
-    "Ask for a quote by duration and itinerary",
+    "Check the time charge and any mileage limit",
     "Request a fare for the airport route",
     "Request a quote for the route and stops",
   ],
@@ -202,8 +202,8 @@ export const steps = [
   },
   {
     icon: ClipboardCheck,
-    title: "Confirm Your Arrangements",
-    text: "Contact the provider separately to agree on availability, waiting, charges and booking terms.",
+    title: "Confirm Your Hourly Taxi Booking",
+    text: "Ask for written confirmation of the hours, route, vehicle, price and terms for extra time.",
   },
   {
     title: "Travel in Comfort",

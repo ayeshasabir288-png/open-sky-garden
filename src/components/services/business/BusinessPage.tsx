@@ -198,8 +198,8 @@ function Roadshow() {
           This illustrative itinerary is not a confirmed package. Choose one person to approve
           changes and allow time between meetings for traffic and building access.
         </p>
-        <a className={s["link"]} href="/services/hourly-chauffeur/">
-          Explore hourly arrangements <ArrowUpRight size={16} className="inline" aria-hidden />
+        <a className={s["link"]} href="/services/hourly-taxi-service/">
+          Explore hourly taxi hire <ArrowUpRight size={16} className="inline" aria-hidden />
         </a>
       </div>
       <ol className={s["agenda"]}>

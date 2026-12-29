@@ -33,8 +33,8 @@ export const services = [
     image: "roadshow",
     alt: "Passenger reviewing a route on a tablet between appointments",
     text: "For corporate roadshow transportation, list each address and the time needed on site. Agree where the driver can wait and who can approve a change of plan.",
-    href: "/services/hourly-chauffeur/",
-    link: "Compare hourly hire",
+    href: "/services/hourly-taxi-service/",
+    link: "Compare hourly taxi hire",
   },
   {
     title: "Conference Taxi Service",

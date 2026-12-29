@@ -41,7 +41,7 @@ import styles from "./ServicesPage.module.css";
 const SERVICE_ICONS: Record<string, LucideIcon> = {
   "airport-transfers": Plane,
   "city-to-city-transfers": Route,
-  "hourly-chauffeur": Clock3,
+  "hourly-taxi-service": Clock3,
   "private-chauffeur": CarFront,
   "business-travel": Briefcase,
   "group-transportation": UsersRound,

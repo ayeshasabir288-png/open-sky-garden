@@ -1,10 +1,15 @@
 import { comparison } from "./content";
 import styles from "./Hourly.module.css";
-const types = ["Hourly chauffeur hire", "Airport transfer", "City-to-city transfer"];
+const types = ["Hourly taxi hire", "Airport taxi", "City-to-City Taxi"];
 export function Comparison() {
   return (
     <section className={styles["wrap"]}>
-      <h2 className={styles["title"]}>Hourly Chauffeur Hire or a Private Transfer?</h2>
+      <h2 className={styles["title"]}>Hourly Taxi Hire vs Point-to-Point Taxi</h2>
+      <p className="mx-auto mb-8 max-w-3xl text-center leading-7">
+        If you only need a ride from arrivals to your hotel, request a point-to-point fare. If you
+        need the driver again after check-in, lunch and a client visit, compare the total for
+        separate rides with one hourly quote.
+      </p>
       <table className={styles["table"]}>
         <thead>
           <tr>
@@ -34,7 +39,7 @@ export function Comparison() {
       <p className="mt-6 text-center">
         Confirm actual charges and service conditions before booking. For a single journey, compare{" "}
         <a className={styles["link"]} href="/airports/">
-          airport transfers
+          Airport Taxi Service
         </a>{" "}
         and{" "}
         <a className={styles["link"]} href="/services/city-to-city-taxi/">

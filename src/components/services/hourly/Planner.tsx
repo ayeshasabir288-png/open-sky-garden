@@ -14,7 +14,7 @@ export function Planner({ vehicle, choose }: { vehicle: string; choose: (value: 
       <div className="rounded-3xl border bg-white p-5 shadow-xl shadow-navy/10 sm:p-9">
         <h2 className="flex items-center gap-3 text-2xl font-bold">
           <Clock3 className="shrink-0 text-primary" aria-hidden />
-          Plan Your Chauffeur Hire
+          Plan Your Hourly Taxi
         </h2>
         <form
           className={styles["form"]}
@@ -79,8 +79,8 @@ export function Planner({ vehicle, choose }: { vehicle: string; choose: (value: 
             <textarea rows={1} name="Stops" placeholder="Visits and finish point" />
           </label>
           <p className="self-center text-sm leading-6 text-muted-foreground sm:col-span-2 lg:col-span-3">
-            Preview only. This planner does not confirm reservations, send enquiries or collect
-            payments. Confirm the route, timing, vehicle and charges separately.
+            Preview only. This planner does not send enquiries, check availability, quote prices,
+            take payments or confirm bookings. Confirm your itinerary separately.
           </p>
           <button className={styles["button"]}>
             Preview itinerary <ArrowRight size={18} aria-hidden />

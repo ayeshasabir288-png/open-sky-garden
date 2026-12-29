@@ -2,7 +2,7 @@ import { comparison } from "./content";
 import styles from "./Business.module.css";
 const types = [
   "Business taxi service",
-  "Hourly chauffeur hire",
+  "Hourly taxi hire",
   "Standard airport taxi",
   "City-to-City Taxi",
 ];
@@ -38,7 +38,7 @@ export function Comparison() {
       </table>
       <p className="mt-6 text-center text-muted-foreground">
         Compare{" "}
-        <a className={styles["link"]} href="/services/hourly-chauffeur/">
+        <a className={styles["link"]} href="/services/hourly-taxi-service/">
           hourly hire
         </a>
         ,{" "}

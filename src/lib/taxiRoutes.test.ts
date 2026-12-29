@@ -5,7 +5,7 @@ describe("Taxi service navigation", () => {
   it.each([
     ["airport-transfers", "Airport Taxi Service", "/airports/"],
     ["city-to-city-transfers", "City-to-City Taxi", "/services/city-to-city-taxi/"],
-    ["hourly-chauffeur", "Hourly Chauffeur Service", "/services/hourly-chauffeur/"],
+    ["hourly-taxi-service", "Hourly Taxi Service", "/services/hourly-taxi-service/"],
     ["private-chauffeur", "Private Chauffeur Service", "/services/private-chauffeur/"],
     ["business-travel", "Business & Executive Taxi", "/services/business-executive-taxi/"],
     ["group-transportation", "Family & Group Taxi", "/services/family-group-taxi/"],
@@ -20,18 +20,23 @@ describe("Taxi service navigation", () => {
   ])("connects %s to its dedicated page", (id, name, path) => {
     expect(ALL_SERVICES.find((s) => s.id === id)).toMatchObject({ name, path });
   });
-  it.each(["city-to-city", "business-executive", "family-group"])(
+  it.each([
+    ["city-to-city-transfers", "city-to-city-taxi"],
+    ["business-executive-transfers", "business-executive-taxi"],
+    ["family-group-transfers", "family-group-taxi"],
+    ["hourly-chauffeur", "hourly-taxi-service"],
+  ])(
     "redirects both %s legacy paths to a single canonical destination",
-    async (slug) => {
+    async (slug, destination) => {
       for (const slash of ["", "/"]) {
         const search = "?via=A%2FB&via=New+Town&blank=";
         const response = await server.fetch(
-          new Request("https://example.org/services/" + slug + "-transfers" + slash + search),
+          new Request("https://example.org/services/" + slug + slash + search),
           {},
           {},
         );
         expect(response.status).toBe(308);
-        expect(response.headers.get("location")).toBe("/services/" + slug + "-taxi/" + search);
+        expect(response.headers.get("location")).toBe("/services/" + destination + "/" + search);
         expect(response.headers.get("x-robots-tag")).toBe("noindex, nofollow");
       }
     },

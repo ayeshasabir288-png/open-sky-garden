@@ -2,14 +2,28 @@ import { describe, expect, it } from "vitest";
 import { existsSync } from "node:fs";
 import { hourlyHead, hero } from "./hourly";
 import { cities, occasions } from "@/components/services/hourly/content";
-describe("Hourly chauffeur service", () => {
+describe("Hourly Taxi Service", () => {
   const { meta, links, scripts } = hourlyHead();
   const graph = JSON.parse(scripts[0]!.children)["@graph"];
   const node = (type: string) =>
     graph.find((item: Record<string, string>) => item["@type"] === type);
   it("keeps social cards and schema aligned with the canonical page", () => {
     const page = node("WebPage");
-    expect(page.url).toBe("https://europeairporttaxi.com/services/hourly-chauffeur/");
+    expect(page.name).toBe("Hourly Taxi Service | Private Taxi Hire by the Hour");
+    expect(page.description).toBe(
+      "Arrange a private hourly taxi service across Europe for business meetings, sightseeing, shopping and flexible journeys with professional chauffeurs.",
+    );
+    expect(node("Service")).toMatchObject({
+      name: "Hourly Taxi Service",
+      serviceType: "Private Hourly Taxi and Driver Hire",
+      url: page.url,
+    });
+    expect(node("BreadcrumbList").itemListElement.at(-1)).toMatchObject({
+      name: "Hourly Taxi Service",
+      item: page.url,
+    });
+    expect(page.primaryImageOfPage["@id"]).toBe(page.url + "#primaryimage");
+    expect(page.url).toBe("https://europeairporttaxi.com/services/hourly-taxi-service/");
     expect(links).toContainEqual({ rel: "canonical", href: page.url });
     expect(meta).toContainEqual({ title: page.name });
     expect(meta).toContainEqual({ name: "description", content: page.description });

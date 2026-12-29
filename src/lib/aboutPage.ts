@@ -16,7 +16,7 @@ export const ABOUT_GROUPS = [
   },
   {
     title: "Chauffeur & Business Travel",
-    ids: ["hourly-chauffeur", "private-chauffeur", "business-travel"],
+    ids: ["hourly-taxi-service", "private-chauffeur", "business-travel"],
     image: GENERATED_SERVICE_IMAGES.hourly,
     text: "Consider private transportation around appointments, business destinations and a personalised schedule.",
   },
