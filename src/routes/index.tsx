@@ -15,19 +15,22 @@ import { HowItWorks } from "@/components/home/HowItWorks";
 import { Faq, FAQS, FinalCta, SiteFooter } from "@/components/home/Closing";
 
 const SITE = "https://europeairporttaxi.com/";
-const TITLE = "Airport Taxi Transfers Across Europe | Europe Airport Taxi";
+const TITLE = "Private Airport Taxis Across Europe | Europe Airport Taxi";
 const DESC =
-  "Arrange airport taxi transfers between European airports, hotels and cities. Explore destinations and plan your journey.";
+  "Plan a private airport taxi to your hotel, home or next city. Compare cars and minivans, find airport pickup guidance and explore chauffeur services.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: TITLE },
+      { name: "robots", content: "noindex, nofollow" },
       { name: "description", content: DESC },
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESC },
       { property: "og:url", content: SITE },
       { property: "og:type", content: "website" },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESC },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: SITE }],
@@ -37,14 +40,36 @@ export const Route = createFileRoute("/")({
         children: JSON.stringify({
           "@context": "https://schema.org",
           "@graph": [
-            { "@type": "Organization", name: "Europe Airport Taxi", url: SITE },
-            { "@type": "WebSite", name: "Europe Airport Taxi", url: SITE },
+            {
+              "@type": "Organization",
+              "@id": SITE + "#organization",
+              name: "Europe Airport Taxi",
+              url: SITE,
+            },
+            {
+              "@type": "WebPage",
+              "@id": SITE + "#page",
+              name: TITLE,
+              description: DESC,
+              url: SITE,
+              isPartOf: { "@id": SITE + "#website" },
+              mainEntity: { "@id": SITE + "#service" },
+            },
+            {
+              "@type": "WebSite",
+              "@id": SITE + "#website",
+              publisher: { "@id": SITE + "#organization" },
+              name: "Europe Airport Taxi",
+              url: SITE,
+            },
             {
               "@type": "Service",
-              serviceType: "Airport taxi and private transfers",
-              name: "Airport Taxi Transfers Across Europe",
-              provider: { "@type": "Organization", name: "Europe Airport Taxi", url: SITE },
-              areaServed: { "@type": "Place", name: "Europe" },
+              "@id": SITE + "#service",
+              serviceType: "Private airport taxi",
+              url: SITE,
+              description: DESC,
+              name: "Airport Taxi Service",
+              provider: { "@id": SITE + "#organization" },
             },
             {
               "@type": "FAQPage",
@@ -66,7 +91,11 @@ function Index() {
   return (
     <>
       <SiteHeader />
-      <main id="main-content" tabIndex={-1}>
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="max-[381px]:[&_.fleet-scroller+div]:flex-wrap max-[381px]:[&_.fleet-scroller+div]:justify-center"
+      >
         <Hero />
         <Intro />
         <Services />

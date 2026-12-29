@@ -20,10 +20,10 @@ import { Route as AirportsSlugRouteImport } from './routes/airports.$slug'
 import { Route as CountriesIndexRouteImport } from './routes/countries.index'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesBirthdayTaxiServiceRouteImport } from './routes/services.birthday-taxi-service'
-import { Route as ServicesBusinessExecutiveTransfersRouteImport } from './routes/services.business-executive-transfers'
+import { Route as ServicesBusinessExecutiveTaxiRouteImport } from './routes/services.business-executive-taxi'
 import { Route as ServicesCasinoTaxiServiceRouteImport } from './routes/services.casino-taxi-service'
-import { Route as ServicesCityToCityTransfersRouteImport } from './routes/services.city-to-city-transfers'
-import { Route as ServicesFamilyGroupTransfersRouteImport } from './routes/services.family-group-transfers'
+import { Route as ServicesCityToCityTaxiRouteImport } from './routes/services.city-to-city-taxi'
+import { Route as ServicesFamilyGroupTaxiRouteImport } from './routes/services.family-group-taxi'
 import { Route as ServicesHourlyChauffeurRouteImport } from './routes/services.hourly-chauffeur'
 import { Route as ServicesNightPartyTaxiServiceRouteImport } from './routes/services.night-party-taxi-service'
 import { Route as ServicesPrivateChauffeurRouteImport } from './routes/services.private-chauffeur'
@@ -85,10 +85,10 @@ const ServicesBirthdayTaxiServiceRoute =
     path: '/services/birthday-taxi-service',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ServicesBusinessExecutiveTransfersRoute =
-  ServicesBusinessExecutiveTransfersRouteImport.update({
-    id: '/services/business-executive-transfers',
-    path: '/services/business-executive-transfers',
+const ServicesBusinessExecutiveTaxiRoute =
+  ServicesBusinessExecutiveTaxiRouteImport.update({
+    id: '/services/business-executive-taxi',
+    path: '/services/business-executive-taxi',
     getParentRoute: () => rootRouteImport,
   } as any)
 const ServicesCasinoTaxiServiceRoute =
@@ -97,18 +97,16 @@ const ServicesCasinoTaxiServiceRoute =
     path: '/services/casino-taxi-service',
     getParentRoute: () => rootRouteImport,
   } as any)
-const ServicesCityToCityTransfersRoute =
-  ServicesCityToCityTransfersRouteImport.update({
-    id: '/services/city-to-city-transfers',
-    path: '/services/city-to-city-transfers',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ServicesFamilyGroupTransfersRoute =
-  ServicesFamilyGroupTransfersRouteImport.update({
-    id: '/services/family-group-transfers',
-    path: '/services/family-group-transfers',
-    getParentRoute: () => rootRouteImport,
-  } as any)
+const ServicesCityToCityTaxiRoute = ServicesCityToCityTaxiRouteImport.update({
+  id: '/services/city-to-city-taxi',
+  path: '/services/city-to-city-taxi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesFamilyGroupTaxiRoute = ServicesFamilyGroupTaxiRouteImport.update({
+  id: '/services/family-group-taxi',
+  path: '/services/family-group-taxi',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesHourlyChauffeurRoute = ServicesHourlyChauffeurRouteImport.update({
   id: '/services/hourly-chauffeur',
   path: '/services/hourly-chauffeur',
@@ -142,10 +140,10 @@ export interface FileRoutesByFullPath {
   '/photo-credits': typeof PhotoCreditsRoute
   '/airports/$slug': typeof AirportsSlugRoute
   '/services/birthday-taxi-service': typeof ServicesBirthdayTaxiServiceRoute
-  '/services/business-executive-transfers': typeof ServicesBusinessExecutiveTransfersRoute
+  '/services/business-executive-taxi': typeof ServicesBusinessExecutiveTaxiRoute
   '/services/casino-taxi-service': typeof ServicesCasinoTaxiServiceRoute
-  '/services/city-to-city-transfers': typeof ServicesCityToCityTransfersRoute
-  '/services/family-group-transfers': typeof ServicesFamilyGroupTransfersRoute
+  '/services/city-to-city-taxi': typeof ServicesCityToCityTaxiRoute
+  '/services/family-group-taxi': typeof ServicesFamilyGroupTaxiRoute
   '/services/hourly-chauffeur': typeof ServicesHourlyChauffeurRoute
   '/services/night-party-taxi-service': typeof ServicesNightPartyTaxiServiceRoute
   '/services/private-chauffeur': typeof ServicesPrivateChauffeurRoute
@@ -163,10 +161,10 @@ export interface FileRoutesByTo {
   '/photo-credits': typeof PhotoCreditsRoute
   '/airports/$slug': typeof AirportsSlugRoute
   '/services/birthday-taxi-service': typeof ServicesBirthdayTaxiServiceRoute
-  '/services/business-executive-transfers': typeof ServicesBusinessExecutiveTransfersRoute
+  '/services/business-executive-taxi': typeof ServicesBusinessExecutiveTaxiRoute
   '/services/casino-taxi-service': typeof ServicesCasinoTaxiServiceRoute
-  '/services/city-to-city-transfers': typeof ServicesCityToCityTransfersRoute
-  '/services/family-group-transfers': typeof ServicesFamilyGroupTransfersRoute
+  '/services/city-to-city-taxi': typeof ServicesCityToCityTaxiRoute
+  '/services/family-group-taxi': typeof ServicesFamilyGroupTaxiRoute
   '/services/hourly-chauffeur': typeof ServicesHourlyChauffeurRoute
   '/services/night-party-taxi-service': typeof ServicesNightPartyTaxiServiceRoute
   '/services/private-chauffeur': typeof ServicesPrivateChauffeurRoute
@@ -185,10 +183,10 @@ export interface FileRoutesById {
   '/photo-credits': typeof PhotoCreditsRoute
   '/airports/$slug': typeof AirportsSlugRoute
   '/services/birthday-taxi-service': typeof ServicesBirthdayTaxiServiceRoute
-  '/services/business-executive-transfers': typeof ServicesBusinessExecutiveTransfersRoute
+  '/services/business-executive-taxi': typeof ServicesBusinessExecutiveTaxiRoute
   '/services/casino-taxi-service': typeof ServicesCasinoTaxiServiceRoute
-  '/services/city-to-city-transfers': typeof ServicesCityToCityTransfersRoute
-  '/services/family-group-transfers': typeof ServicesFamilyGroupTransfersRoute
+  '/services/city-to-city-taxi': typeof ServicesCityToCityTaxiRoute
+  '/services/family-group-taxi': typeof ServicesFamilyGroupTaxiRoute
   '/services/hourly-chauffeur': typeof ServicesHourlyChauffeurRoute
   '/services/night-party-taxi-service': typeof ServicesNightPartyTaxiServiceRoute
   '/services/private-chauffeur': typeof ServicesPrivateChauffeurRoute
@@ -208,10 +206,10 @@ export interface FileRouteTypes {
     | '/photo-credits'
     | '/airports/$slug'
     | '/services/birthday-taxi-service'
-    | '/services/business-executive-transfers'
+    | '/services/business-executive-taxi'
     | '/services/casino-taxi-service'
-    | '/services/city-to-city-transfers'
-    | '/services/family-group-transfers'
+    | '/services/city-to-city-taxi'
+    | '/services/family-group-taxi'
     | '/services/hourly-chauffeur'
     | '/services/night-party-taxi-service'
     | '/services/private-chauffeur'
@@ -229,10 +227,10 @@ export interface FileRouteTypes {
     | '/photo-credits'
     | '/airports/$slug'
     | '/services/birthday-taxi-service'
-    | '/services/business-executive-transfers'
+    | '/services/business-executive-taxi'
     | '/services/casino-taxi-service'
-    | '/services/city-to-city-transfers'
-    | '/services/family-group-transfers'
+    | '/services/city-to-city-taxi'
+    | '/services/family-group-taxi'
     | '/services/hourly-chauffeur'
     | '/services/night-party-taxi-service'
     | '/services/private-chauffeur'
@@ -250,10 +248,10 @@ export interface FileRouteTypes {
     | '/photo-credits'
     | '/airports/$slug'
     | '/services/birthday-taxi-service'
-    | '/services/business-executive-transfers'
+    | '/services/business-executive-taxi'
     | '/services/casino-taxi-service'
-    | '/services/city-to-city-transfers'
-    | '/services/family-group-transfers'
+    | '/services/city-to-city-taxi'
+    | '/services/family-group-taxi'
     | '/services/hourly-chauffeur'
     | '/services/night-party-taxi-service'
     | '/services/private-chauffeur'
@@ -272,10 +270,10 @@ export interface RootRouteChildren {
   PhotoCreditsRoute: typeof PhotoCreditsRoute
   AirportsSlugRoute: typeof AirportsSlugRoute
   ServicesBirthdayTaxiServiceRoute: typeof ServicesBirthdayTaxiServiceRoute
-  ServicesBusinessExecutiveTransfersRoute: typeof ServicesBusinessExecutiveTransfersRoute
+  ServicesBusinessExecutiveTaxiRoute: typeof ServicesBusinessExecutiveTaxiRoute
   ServicesCasinoTaxiServiceRoute: typeof ServicesCasinoTaxiServiceRoute
-  ServicesCityToCityTransfersRoute: typeof ServicesCityToCityTransfersRoute
-  ServicesFamilyGroupTransfersRoute: typeof ServicesFamilyGroupTransfersRoute
+  ServicesCityToCityTaxiRoute: typeof ServicesCityToCityTaxiRoute
+  ServicesFamilyGroupTaxiRoute: typeof ServicesFamilyGroupTaxiRoute
   ServicesHourlyChauffeurRoute: typeof ServicesHourlyChauffeurRoute
   ServicesNightPartyTaxiServiceRoute: typeof ServicesNightPartyTaxiServiceRoute
   ServicesPrivateChauffeurRoute: typeof ServicesPrivateChauffeurRoute
@@ -364,11 +362,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesBirthdayTaxiServiceRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/services/business-executive-transfers': {
-      id: '/services/business-executive-transfers'
-      path: '/services/business-executive-transfers'
-      fullPath: '/services/business-executive-transfers'
-      preLoaderRoute: typeof ServicesBusinessExecutiveTransfersRouteImport
+    '/services/business-executive-taxi': {
+      id: '/services/business-executive-taxi'
+      path: '/services/business-executive-taxi'
+      fullPath: '/services/business-executive-taxi'
+      preLoaderRoute: typeof ServicesBusinessExecutiveTaxiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/casino-taxi-service': {
@@ -378,18 +376,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesCasinoTaxiServiceRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/services/city-to-city-transfers': {
-      id: '/services/city-to-city-transfers'
-      path: '/services/city-to-city-transfers'
-      fullPath: '/services/city-to-city-transfers'
-      preLoaderRoute: typeof ServicesCityToCityTransfersRouteImport
+    '/services/city-to-city-taxi': {
+      id: '/services/city-to-city-taxi'
+      path: '/services/city-to-city-taxi'
+      fullPath: '/services/city-to-city-taxi'
+      preLoaderRoute: typeof ServicesCityToCityTaxiRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/services/family-group-transfers': {
-      id: '/services/family-group-transfers'
-      path: '/services/family-group-transfers'
-      fullPath: '/services/family-group-transfers'
-      preLoaderRoute: typeof ServicesFamilyGroupTransfersRouteImport
+    '/services/family-group-taxi': {
+      id: '/services/family-group-taxi'
+      path: '/services/family-group-taxi'
+      fullPath: '/services/family-group-taxi'
+      preLoaderRoute: typeof ServicesFamilyGroupTaxiRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/hourly-chauffeur': {
@@ -432,11 +430,10 @@ const rootRouteChildren: RootRouteChildren = {
   PhotoCreditsRoute: PhotoCreditsRoute,
   AirportsSlugRoute: AirportsSlugRoute,
   ServicesBirthdayTaxiServiceRoute: ServicesBirthdayTaxiServiceRoute,
-  ServicesBusinessExecutiveTransfersRoute:
-    ServicesBusinessExecutiveTransfersRoute,
+  ServicesBusinessExecutiveTaxiRoute: ServicesBusinessExecutiveTaxiRoute,
   ServicesCasinoTaxiServiceRoute: ServicesCasinoTaxiServiceRoute,
-  ServicesCityToCityTransfersRoute: ServicesCityToCityTransfersRoute,
-  ServicesFamilyGroupTransfersRoute: ServicesFamilyGroupTransfersRoute,
+  ServicesCityToCityTaxiRoute: ServicesCityToCityTaxiRoute,
+  ServicesFamilyGroupTaxiRoute: ServicesFamilyGroupTaxiRoute,
   ServicesHourlyChauffeurRoute: ServicesHourlyChauffeurRoute,
   ServicesNightPartyTaxiServiceRoute: ServicesNightPartyTaxiServiceRoute,
   ServicesPrivateChauffeurRoute: ServicesPrivateChauffeurRoute,

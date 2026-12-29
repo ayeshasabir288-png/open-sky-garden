@@ -12,26 +12,26 @@ const SLIDES = [
   {
     img: slideAirport,
     alt: "Black luxury sedan driving past a modern European airport terminal at sunset",
-    label: "Airport transfers",
-    eyebrow: "24/7 private transfers across Europe",
+    label: "Airport Taxi Service",
+    eyebrow: "Private airport taxis across Europe",
     title: (
       <>
         <span className="text-primary-bright">Europe Airport Taxi</span> – Travel in Comfort & Style
       </>
     ),
-    text: "Book private airport transfers, city-to-city journeys and professional chauffeur services across Europe. Available 24/7 for leisure, family and business travel.",
+    text: "Plan an airport taxi to your hotel or home, compare vehicles for a journey between cities or arrange a private chauffeur for the day.",
   },
   {
     img: slideRiver,
     alt: "Aerial view of a black sedan on a winding road above a turquoise river, stone bridge and historic hillside town at sunset",
-    label: "City-to-city transfers",
-    eyebrow: "Private door-to-door transfers",
+    label: "City-to-City Taxi",
+    eyebrow: "Private door-to-door travel",
     title: (
       <>
         Travel Between <span className="text-primary-bright">European Cities</span> in Comfort
       </>
     ),
-    text: "Enjoy private city-to-city transfers between hotels, airports and European destinations. Travel on your schedule with a vehicle suited to your journey.",
+    text: "Plan a private taxi between hotels, airports and European destinations. Travel on your schedule with a vehicle suited to your journey.",
   },
   {
     img: slideParis,
@@ -48,7 +48,7 @@ const SLIDES = [
   {
     img: slideMarina,
     alt: "Black luxury sedan parked on a waterfront promenade beside yachts in a European marina at sunset",
-    label: "Business and VIP transfers",
+    label: "Business & Executive Taxi",
     eyebrow: "Professional executive transportation",
     title: (
       <>
@@ -60,14 +60,14 @@ const SLIDES = [
   {
     img: slideFamily,
     alt: "Family arriving at a Mediterranean coastal resort while a chauffeur unloads suitcases from a black executive van",
-    label: "Group and family transfers",
+    label: "Family & Group Taxi",
     eyebrow: "Comfortable journeys together",
     title: (
       <>
         <span className="text-primary-bright">Travel Together</span> in Comfort
       </>
     ),
-    text: "Arrange private transfers for families, friends and groups, with spacious vehicle options suited to your passengers, luggage and travel requirements.",
+    text: "Arrange private taxis for families, friends and groups, with spacious vehicle options suited to your passengers, luggage and travel requirements.",
   },
 ];
 const INTERVAL = 5000;
@@ -114,7 +114,7 @@ export function Hero() {
   return (
     <section
       id="top"
-      aria-label="Featured transfer journeys"
+      aria-label="Featured taxi journeys"
       aria-roledescription="carousel"
       className="relative isolate overflow-hidden"
     >
@@ -239,7 +239,7 @@ export function Hero() {
             </div>
             <p className="inline-flex items-center gap-2 rounded-full border border-navy-foreground/25 bg-overlay/55 px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-navy-foreground backdrop-blur">
               <Clock aria-hidden="true" className="h-4 w-4 text-primary-bright" />
-              24/7 Service
+              Advance Planning
             </p>
           </div>
         </div>

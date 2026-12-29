@@ -415,40 +415,40 @@ function Comparison() {
 }
 const occasions = [
   {
-    title: "Airport transfers",
+    title: "Airport Taxi Service",
     text: "Sedans for individuals and couples; MPVs for families; minibuses for larger groups.",
     photo: GENERATED_SERVICE_IMAGES.private,
     to: "/airports/",
   },
   {
-    title: "City-to-city transfers",
+    title: "City-to-City Taxi",
     text: "Consider passenger comfort and all luggage for your address-to-address itinerary.",
     photo: GENERATED_SERVICE_IMAGES.longDistance,
-    to: "/services/city-to-city-transfers/",
+    to: "/services/city-to-city-taxi/",
   },
   {
-    title: "Hourly chauffeur services",
+    title: "Hourly Chauffeur Service",
     text: "Compare Executive Sedan and Luxury VIP for a private schedule of appointments.",
     photo: GENERATED_SERVICE_IMAGES.hourly,
-    to: "/services/",
+    to: "/services/hourly-chauffeur/",
   },
   {
-    title: "Business and executive travel",
+    title: "Business & Executive Taxi",
     text: "Executive Sedan for smaller parties; MPV or minibus categories for delegations.",
     photo: GENERATED_SERVICE_IMAGES.business,
-    to: "/services/",
+    to: "/services/business-executive-taxi/",
   },
   {
-    title: "Family and group transportation",
+    title: "Family & Group Taxi",
     text: "Compare MPV and minibus seating with your passenger numbers and luggage dimensions.",
     photo: GENERATED_SERVICE_IMAGES.birthday,
-    to: "/services/",
+    to: "/services/family-group-taxi/",
   },
   {
-    title: "Weddings and special occasions",
+    title: "Wedding Taxi Service",
     text: "Luxury VIP for a premium private journey; group categories for guests travelling together.",
     photo: GENERATED_SERVICE_IMAGES.wedding,
-    to: "/services/",
+    to: "/services/wedding-taxi-service/",
   },
 ] as const;
 function Occasions() {
@@ -476,9 +476,7 @@ function Occasions() {
                   loading="lazy"
                   className="aspect-[16/10] w-full object-cover"
                 />
-                <p className="absolute bottom-3 left-3 rounded-full bg-navy/85 px-3 py-1 text-xs text-navy-foreground">
-                  Illustrative image
-                </p>
+                <p className="sr-only">Illustrative image</p>
               </div>
               <div className="flex flex-1 flex-col p-6">
                 <h3 className="text-xl font-bold">{o.title}</h3>
@@ -648,9 +646,7 @@ function Closing() {
             Contact Us
           </a>
         </div>
-        <p className="mt-7 text-xs text-navy-foreground/75">
-          Illustrative image — not a photograph of actual fleet operations.
-        </p>
+        <p className="sr-only">Illustrative image — not a photograph of actual fleet operations.</p>
         <Link
           to="/photo-credits/"
           className="mt-3 inline-flex min-h-11 items-center text-sm underline"

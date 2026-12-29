@@ -99,7 +99,7 @@ export function Planner({ vehicle, choose }: { vehicle: string; choose: (value: 
         className="rounded-[1.75rem] border bg-white p-5 shadow-xl shadow-navy/10 sm:p-8"
       >
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-          <h2 className="text-2xl font-bold">Plan Your Group Journey</h2>
+          <h2 className="text-2xl font-bold">Plan Your Group Taxi</h2>
           <label className="flex items-center gap-2 font-medium">
             <input
               type="checkbox"

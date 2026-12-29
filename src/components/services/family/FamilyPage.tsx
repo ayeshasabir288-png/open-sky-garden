@@ -33,7 +33,7 @@ function Scene({ image, alt, wide = false }: { image: string; alt: string; wide?
 function PlanLink() {
   return (
     <a className={s["button"]} href="#book">
-      Plan Your Group Journey <ArrowRight size={17} aria-hidden />
+      Plan Your Group Taxi <ArrowRight size={17} aria-hidden />
     </a>
   );
 }
@@ -54,11 +54,11 @@ function Hero() {
           TRAVEL TOGETHER. ARRIVE IN COMFORT.
         </p>
         <h1 className="mt-5 max-w-[16ch] text-[clamp(2.1rem,4.35vw,4.3rem)] font-bold leading-[1.06] tracking-tight text-balance">
-          Private Family &amp; Group Transfers Across Europe
+          Private Family &amp; Group Taxi Service Across Europe
         </h1>
         <p className="mt-6 max-w-lg text-base leading-relaxed text-white/95 sm:text-lg">
-          Plan private transportation for families, friends and larger groups, with spacious vehicle
-          options for airport transfers, holidays and special occasions.
+          Plan a private family taxi from the airport or compare minivans and minibuses for a group
+          holiday, a day out or a special occasion.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <PlanLink />
@@ -79,12 +79,12 @@ function Welcome() {
     <section className={s["wrap"] + " grid items-center gap-10 lg:grid-cols-2 lg:gap-16"}>
       <Reveal className="space-y-5 leading-7 text-muted-foreground">
         <h2 className="text-3xl font-bold leading-tight tracking-tight text-navy sm:text-4xl">
-          Comfortable Private Transportation for Families and Groups
+          How a Family and Group Taxi Works
         </h2>
         <p>
-          Private family and group transfers bring your party from one agreed pickup point to your
-          hotel, holiday home or next destination. You arrange the ride for the people travelling
-          with you.
+          A family and group taxi takes your party from an agreed meeting point to your
+          accommodation or venue. For a group airport taxi, decide whether to meet after baggage
+          reclaim or collect people separately if their flights arrive hours apart.
         </p>
         <p>
           Four passengers with cabin bags and four passengers with two child seats, a double
@@ -123,7 +123,7 @@ function Occasions() {
   return (
     <section className="bg-[#edf9f6]">
       <div className={s["wrap"]}>
-        <h2 className={s["title"]}>Private Group Transfers for Every Occasion</h2>
+        <h2 className={s["title"]}>Family and Group Taxi Options</h2>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {services.map(({ title, image, alt, text, href, link }, i) => (
             <Reveal
@@ -174,12 +174,12 @@ function Children() {
         </Reveal>
         <Reveal>
           <h2 className="mb-7 text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
-            Planning Airport Transfers with Children
+            Planning an Airport Taxi with Children
           </h2>
           {[
             [
               "Describe each child’s needs",
-              "For airport transfers with child seats, provide each child’s age, height and weight. Ask which infant car seat, child seat or booster would suit each traveller and the proposed vehicle.",
+              "To request a taxi with child seats, provide each child’s age, height and weight. Ask which infant car seat, child seat or booster would suit each traveller and the proposed vehicle.",
             ],
             [
               "Check the whole seating plan",
@@ -269,7 +269,7 @@ function Places() {
 function Benefits() {
   return (
     <section className={s["wrap"]}>
-      <h2 className={s["title"]}>Why Choose Our Family and Group Transfers?</h2>
+      <h2 className={s["title"]}>Why Choose Our Group Taxi Service?</h2>
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {benefits.map(({ title, text, icon: Icon }) => (
           <Reveal key={title} className="rounded-3xl border bg-white p-7 shadow-sm">
@@ -281,8 +281,8 @@ function Benefits() {
       </div>
       <p className="mt-8 text-center">
         Planning a trip with colleagues? See{" "}
-        <a href="/services/business-executive-transfers/" className={s["link"]}>
-          business and executive transfers
+        <a href="/services/business-executive-taxi/" className={s["link"]}>
+          business and executive taxis
         </a>
         .
       </p>
@@ -302,7 +302,7 @@ function Closing() {
       <div className="absolute inset-0 -z-10 bg-navy/75 lg:bg-linear-to-r lg:from-navy lg:via-navy/95 lg:to-transparent lg:bg-transparent" />
       <div className={s["wrap"]}>
         <h2 className="max-w-lg text-4xl font-bold tracking-tight sm:text-5xl">
-          Better Journeys Begin Together
+          Plan Your Family Taxi Journey
         </h2>
         <p className="my-6 max-w-md text-lg">
           Plan your next family holiday, group airport transfer or private journey with vehicle
@@ -311,7 +311,7 @@ function Closing() {
         <PlanLink />
       </div>
       <a
-        href="/photo-credits/#family-group-transfers-title"
+        href="/photo-credits/#family-group-taxi-title"
         className="absolute right-4 bottom-3 rounded-full bg-navy/75 px-3 py-2 text-xs text-white underline underline-offset-4"
       >
         Photo credits

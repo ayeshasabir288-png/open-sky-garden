@@ -105,7 +105,7 @@ const FAQS = [
       "No. Each link opens the guide for the named airport. The directory does not claim airport coverage throughout the rest of that country.",
   },
   {
-    question: "Can I book an airport transfer on this website?",
+    question: "Can I book an airport taxi on this website?",
     answer:
       "Online booking is not connected. The current form displays a demo journey summary; it does not send an enquiry, reserve a driver, confirm availability or take payment.",
   },
@@ -153,16 +153,14 @@ export function CountriesDirectory() {
               aria-hidden="true"
               className="absolute inset-0 z-10 bg-gradient-to-r from-[#062b2f]/90 via-[#07383c]/65 to-[#062b2f]/30"
             />
-            <figcaption className="absolute right-4 bottom-3 z-20 text-right text-[11px] leading-4 text-navy-foreground/80 drop-shadow-sm sm:right-6">
-              AI-generated travel illustration.
-            </figcaption>
+            <figcaption className="sr-only">AI-generated travel illustration.</figcaption>
           </figure>
           <div className="mx-auto flex min-h-[34rem] max-w-6xl flex-col justify-center px-4 pt-24 pb-12 sm:px-6 md:min-h-[38rem] md:pb-16">
             <p className="mb-4 flex items-center gap-2 text-sm font-bold uppercase tracking-[0.16em] text-primary-bright">
               <Plane aria-hidden="true" className="h-4 w-4" /> Plan your arrival across Europe
             </p>
             <h1 className="max-w-3xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl md:text-6xl">
-              European Airport Transfer Guides by Country
+              European Airport Taxi Guides by Country
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-7 text-navy-foreground/90 sm:text-lg sm:leading-8">
               Find your arrival airport, explore onward transport options and plan the next part of
@@ -191,7 +189,7 @@ export function CountriesDirectory() {
                   id="countries-title"
                   className="mt-3 max-w-2xl font-display text-3xl font-extrabold leading-tight text-navy sm:text-4xl"
                 >
-                  Explore Airport Transfers by Country
+                  Explore Airport Taxis by Country
                 </h2>
                 <p className="mt-3 max-w-2xl leading-7 text-muted-foreground">
                   Explore airport arrival guides for Germany, the Netherlands, France, Spain, Italy
@@ -563,9 +561,7 @@ export function CountriesDirectory() {
                 decoding="async"
                 className="absolute inset-0 h-full w-full object-cover"
               />
-              <figcaption className="absolute right-4 bottom-4 rounded-full bg-overlay/75 px-3 py-1.5 text-xs font-medium text-navy-foreground backdrop-blur-sm">
-                European journey illustration
-              </figcaption>
+              <figcaption className="sr-only">European journey illustration</figcaption>
             </figure>
           </div>
         </section>

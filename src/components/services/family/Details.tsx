@@ -56,7 +56,7 @@ import {
 } from "@/components/ui/accordion";
 const questions: [string, string][] = [
   [
-    "What are private family and group transfers?",
+    "What does a family taxi service include?",
     "These are journeys arranged for your own party. You agree on the pickup, destination and vehicle requirements together, without sharing the ride with unrelated passengers.",
   ],
   [
@@ -64,7 +64,7 @@ const questions: [string, string][] = [
     "Start with the Premium MPV for up to seven passengers. If you need more seats, compare the Premium Minibus. Check the layout against child seats and bags even when the headcount fits.",
   ],
   [
-    "How much does a private group transfer cost?",
+    "What affects the cost of a large group taxi?",
     "Ask for a quote for your dates, route, party size, vehicle and luggage. Check what the total includes, especially seat requests, extra stops and a return trip.",
   ],
   [
@@ -81,10 +81,10 @@ const questions: [string, string][] = [
   ],
   [
     "Can I arrange transportation for a larger group?",
-    "You can request a minibus airport transfer for a party of 8–16. For larger groups or a bulky load, ask about separate vehicles. The preview accepts up to 16 passengers.",
+    "You can request a minibus taxi from the airport for a party of 8–16. For larger groups or a bulky load, ask about separate vehicles. The preview accepts up to 16 passengers.",
   ],
   [
-    "Can I book a family airport transfer?",
+    "Can I request a family airport taxi?",
     "You can request a transfer by providing the airport, flight details and destination. Confirm the terminal meeting point, child seats and luggage arrangements directly with the provider.",
   ],
   [
@@ -108,7 +108,7 @@ export function Faq() {
   return (
     <section className="mx-auto max-w-4xl px-5 py-20" id="faq">
       <h2 className="mb-9 text-balance text-center text-3xl font-bold sm:text-4xl">
-        Frequently Asked Questions About Family and Group Transfers
+        Frequently Asked Questions About Family and Group Taxis
       </h2>
       <Accordion type="single" collapsible className="[&_[role=region][data-state=closed]]:hidden">
         {questions.map(([q, a]) => (

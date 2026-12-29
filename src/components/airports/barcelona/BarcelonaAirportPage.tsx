@@ -118,7 +118,7 @@ function Actions() {
   return (
     <div className={s["actions"]}>
       <a href="#book">
-        Plan Your Journey <ArrowRight size={17} />
+        Plan Your Taxi <ArrowRight size={17} />
       </a>
       <a href="#fleet">Explore Our Fleet</a>
     </div>
@@ -146,8 +146,8 @@ export function BarcelonaAirportPage({ airport }: { airport: Airport }) {
               <p className={s["kicker"]}>Arrive in Barcelona. Travel in comfort.</p>
               <h1>Barcelona Airport Taxi &amp; Chauffeur Service</h1>
               <p className={s["lead"]}>
-                Plan comfortable private transportation from Barcelona-El Prat Airport (BCN) to your
-                hotel, business destination or onward journey along the Mediterranean coast.
+                Plan your Barcelona Airport taxi from El Prat (BCN) to a city hotel or coastal
+                resort. Include the terminal and the full address of your accommodation.
               </p>
               <Actions />
             </div>
@@ -175,7 +175,7 @@ export function BarcelonaAirportPage({ airport }: { airport: Airport }) {
               loading="lazy"
             />
             <div>
-              <p className={s["kicker"]}>Private transfers</p>
+              <p className={s["kicker"]}>Private airport taxis</p>
               <h2>Private Airport Taxi Services in Barcelona</h2>
               <p>
                 Planning a Barcelona airport to hotel transfer? Give the street entrance as well as
@@ -186,8 +186,8 @@ export function BarcelonaAirportPage({ airport }: { airport: Airport }) {
                 <a href="/">Europe Airport Taxi</a> helps you compare{" "}
                 <a href="/services/">private chauffeur services</a> for city stays, conferences and
                 family holidays. For a longer journey across Catalonia, use our{" "}
-                <a href="/services/city-to-city-transfers/">city-to-city transfer guide</a> to plan
-                stops and luggage space.
+                <a href="/services/city-to-city-taxi/">city-to-city taxi guide</a> to plan stops and
+                luggage space.
               </p>
               <ul>
                 {[
@@ -268,8 +268,8 @@ export function BarcelonaAirportPage({ airport }: { airport: Airport }) {
                     />
                     <h3>{title}</h3>
                     <p>{text}</p>
-                    <a href="#book" aria-label={"Plan Your Journey to " + title}>
-                      Plan Your Journey <ArrowRight size={16} />
+                    <a href="#book" aria-label={"Plan Your Taxi to " + title}>
+                      Plan Your Taxi <ArrowRight size={16} />
                     </a>
                   </article>
                 </Reveal>
@@ -452,7 +452,7 @@ export function BarcelonaAirportPage({ airport }: { airport: Airport }) {
               className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-6 py-4 font-bold text-navy"
               href="#book"
             >
-              Plan Your Journey <ArrowRight size={17} />
+              Plan Your Taxi <ArrowRight size={17} />
             </a>
           </div>
         </section>

@@ -1,6 +1,6 @@
 const SITE = "https://europeairporttaxi.com";
 const PATH = "/countries/";
-const TITLE = "European Airport Transfer Guides by Country | Europe Airport Taxi";
+const TITLE = "European Airport Taxi Guides by Country | Europe Airport Taxi";
 const DESCRIPTION =
   "Explore six country-specific airport guides with arrival information, transport comparisons and official links for planning your onward journey.";
 
@@ -8,7 +8,10 @@ export function countriesHead() {
   return {
     meta: [
       { title: TITLE },
+      { name: "robots", content: "noindex, nofollow" },
       { name: "description", content: DESCRIPTION },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESCRIPTION },
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:url", content: SITE + PATH },

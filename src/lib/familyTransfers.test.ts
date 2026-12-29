@@ -10,11 +10,11 @@ describe("Family and group transfers", () => {
     graph.find((item: Record<string, string>) => item["@type"] === type);
   it("keeps social cards and schema aligned with the canonical page", () => {
     const page = node("WebPage");
-    expect(page.name).toBe("Family & Group Transfers Europe | Private Minivans");
+    expect(page.name).toBe("Family & Group Taxi Service | Private Minivans");
     expect(page.description).toBe(
-      "Plan private family and group transfers across Europe with spacious minivans and minibuses for airport journeys, holidays and special occasions.",
+      "Plan private family and group taxi journeys across Europe with spacious minivans and minibuses for airport pickups, holidays and special occasions.",
     );
-    expect(page.url).toBe("https://europeairporttaxi.com/services/family-group-transfers/");
+    expect(page.url).toBe("https://europeairporttaxi.com/services/family-group-taxi/");
     expect(links).toContainEqual({ rel: "canonical", href: page.url });
     expect(meta).toContainEqual({ title: page.name });
     expect(meta).toContainEqual({ name: "description", content: page.description });
@@ -33,8 +33,7 @@ describe("Family and group transfers", () => {
     expect(scripts[0]!.children).not.toMatch(/24\/7|offers|aggregateRating|openingHours/i);
   });
   it("links all city licences and central AI disclosures", () => {
-    const entries =
-      PHOTO_CREDIT_GROUPS.find((g) => g.id === "family-group-transfers")?.entries ?? [];
+    const entries = PHOTO_CREDIT_GROUPS.find((g) => g.id === "family-group-taxi")?.entries ?? [];
     expect(entries.filter((e) => e.licenseUrl)).toHaveLength(6);
     expect(entries.filter((e) => e.credit.includes("AI"))).toHaveLength(3);
   });

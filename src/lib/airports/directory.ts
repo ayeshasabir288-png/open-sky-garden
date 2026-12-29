@@ -2,9 +2,9 @@ import { AIRPORTS } from "./index";
 import { PHOTOS } from "@/components/home/photos";
 import type { Photo } from "@/components/home/photos";
 
-export const DIRECTORY_TITLE = "Airport Taxi Europe | 24/7 Private Airport Pickup";
+export const DIRECTORY_TITLE = "Airport Taxi Service | European Airport Guides";
 export const DIRECTORY_DESCRIPTION =
-  "Explore major European airports and 24/7 private taxi services. Find airport pickup options, comfortable vehicles and onward travel with Europe Airport Taxi.";
+  "Find your airport taxi pickup point, compare vehicles and plan onward travel with guides to Frankfurt, Paris, Amsterdam, Barcelona, Rome and London.";
 export const DIRECTORY_URL = "https://europeairporttaxi.com/airports/";
 export const DIRECTORY_COUNTRIES = [...new Set(AIRPORTS.map((a) => a.country))].map((name) => ({
   name,
@@ -64,7 +64,7 @@ export const DIRECTORY_FAQS = [
   },
   {
     q: "Are airport taxi services available 24 hours a day?",
-    a: "Europe Airport Taxi describes its intended service as 24/7, subject to local vehicle availability. Overnight pickup, specific routes and operating arrangements must be confirmed before travel. This website cannot verify a live vehicle schedule. The 24/7 claim must be verified before production launch; a directory listing is not confirmation that a driver is available.",
+    a: "Pickup arrangements vary by airport and route. Share your local arrival date and time in advance and confirm vehicle availability, especially for a flight landing after midnight.",
   },
   {
     q: "What is the difference between standard pickup and Meet & Greet?",

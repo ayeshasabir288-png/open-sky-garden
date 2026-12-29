@@ -17,13 +17,13 @@ type FaqLink = { text: string; label: string } & (
  */
 export const FAQS: { q: string; a: string; links?: FaqLink[] }[] = [
   {
-    q: "How do I arrange a private airport transfer?",
+    q: "How do I arrange a private airport taxi?",
     a: "Enter your pickup location, destination, travel date, time and passenger count in our journey planner. Online booking confirmation is not yet available.",
     links: [{ text: "journey planner", hash: "book", label: "Go to the journey planner form" }],
   },
   {
     q: "Does Europe Airport Taxi operate 24/7?",
-    a: "Our transfer service is designed for day and night travel, subject to local vehicle availability and advance booking requirements.",
+    a: "Ask about your specific pickup time before making plans. Early and late journeys depend on the route, advance booking and local vehicle availability.",
   },
   {
     q: "Which European countries do you cover?",
@@ -34,7 +34,7 @@ export const FAQS: { q: string; a: string; links?: FaqLink[] }[] = [
     ],
   },
   {
-    q: "How is my airport transfer price calculated?",
+    q: "How is my airport taxi fare calculated?",
     a: "Our planned pricing system will calculate fares based on distance, travel time, vehicle category and applicable local charges.",
   },
   {
@@ -68,7 +68,7 @@ export const FAQS: { q: string; a: string; links?: FaqLink[] }[] = [
     ],
   },
   {
-    q: "Can I arrange a return or city-to-city transfer?",
+    q: "Can I arrange a return or city-to-city taxi?",
     a: "Yes. We offer private city-to-city and return journey options, subject to route and vehicle availability.",
   },
   {
@@ -252,13 +252,13 @@ export function FinalCta() {
             Your Next Journey Starts Here
           </h2>
           <p className="mx-auto mt-5 max-w-lg text-primary-foreground/85">
-            Plan your airport transfer in a few simple steps.
+            Plan your airport taxi in a few simple steps.
           </p>
           <a
             href="#book"
             className="mt-9 inline-flex items-center gap-2 rounded-full bg-card px-7 py-4 font-semibold text-primary shadow-float transition-transform hover:-translate-y-0.5"
           >
-            Plan Your Transfer <ArrowRight className="h-4 w-4" />
+            Plan Your Taxi <ArrowRight className="h-4 w-4" />
           </a>
         </div>
       </Reveal>
@@ -333,7 +333,7 @@ export function SiteFooter({ homepage = true }: { homepage?: boolean }) {
                   params={{ slug: a.slug }}
                   className="hover:text-primary-bright"
                 >
-                  {a.shortName} ({a.code}) transfers
+                  {a.shortName} ({a.code}) taxis
                 </Link>
               </li>
             ))}

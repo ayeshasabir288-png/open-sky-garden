@@ -242,8 +242,8 @@ function Guests() {
           </a>
           . Allow time to collect luggage and check in. For families, confirm child-seat requests
           and pushchair space using the{" "}
-          <a className={s["link"]} href="/services/family-group-transfers/">
-            Family &amp; Group Transfers
+          <a className={s["link"]} href="/services/family-group-taxi/">
+            Family &amp; Group Taxi
           </a>{" "}
           guide.
         </p>

@@ -69,7 +69,7 @@ const CITIES = [
 ];
 
 const INTRO_BENEFITS = [
-  { icon: Clock, label: "24/7 Transfer Service" },
+  { icon: Clock, label: "Advance Taxi Planning" },
   { icon: DoorOpen, label: "Private Door-to-Door Travel" },
   { icon: CarFront, label: "Standard to Luxury Vehicles" },
   { icon: CalendarCheck, label: "Flexible Booking Options" },
@@ -85,7 +85,7 @@ export function Intro() {
             id="intro-title"
             className="mt-4 text-[2rem] font-extrabold leading-[1.12] text-navy sm:text-4xl md:text-5xl"
           >
-            Private Transfers Across Europe, <span className="text-primary">Made Simple</span>
+            Private Taxis Across Europe, <span className="text-primary">Made Simple</span>
           </h2>
           <p className="mt-5 text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
             Europe Airport Taxi connects you to airports, cities, hotels and business destinations
@@ -112,7 +112,7 @@ export function Intro() {
             href="#book"
             className="group mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-7 py-3 text-[15px] font-semibold text-primary-foreground shadow-soft transition-colors duration-200 hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
           >
-            Plan Your Transfer
+            Plan Your Taxi
             <ArrowRight
               className="h-4 w-4 transition-transform duration-200 motion-safe:group-hover:translate-x-1"
               aria-hidden
@@ -170,12 +170,12 @@ export function Intro() {
 const BENEFITS = [
   {
     icon: Clock,
-    title: "24/7 Transfer Service",
-    text: "Travel day or night with round-the-clock airport transfers and private transportation, subject to local vehicle availability.",
+    title: "Advance Taxi Planning",
+    text: "For an early flight or late arrival, request your airport taxi in advance and confirm local availability.",
   },
   {
     icon: MapPin,
-    title: "Door-to-Door Transfers",
+    title: "Door-to-Door Taxi Journeys",
     text: "Travel directly between airports, hotels, homes and business destinations with private transportation arranged around your journey.",
   },
   {
@@ -490,7 +490,7 @@ export function Airports() {
               id="airports-title"
               className="mt-4 text-[1.75rem] font-extrabold leading-[1.12] text-navy sm:text-4xl md:text-5xl"
             >
-              Private Transfers from
+              Private Taxis from
               <span className="block text-primary">Major European Airports</span>
             </h2>
             <p className="mt-5 leading-7 text-muted-foreground">
@@ -536,10 +536,10 @@ export function Airports() {
                       <Link
                         to="/airports/$slug/"
                         params={{ slug: a.slug }}
-                        aria-label={`Explore Airport Transfers: ${a.name} (${a.code}) guide`}
+                        aria-label={`Explore Airport Taxis: ${a.name} (${a.code}) guide`}
                         className="mt-auto inline-flex w-fit items-center gap-1.5 pt-6 text-sm font-semibold text-primary after:absolute after:inset-0 after:rounded-3xl focus-visible:outline-hidden focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-navy"
                       >
-                        Explore Airport Transfers
+                        Explore Airport Taxis
                         <ArrowRight
                           className="h-4 w-4 transition-transform duration-300 motion-safe:group-hover:translate-x-1"
                           aria-hidden
@@ -619,7 +619,7 @@ function PopularRoutes() {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal className="mx-auto flex max-w-[47rem] flex-col items-center text-center">
-          <Eyebrow>Popular transfer routes</Eyebrow>
+          <Eyebrow>Popular taxi routes</Eyebrow>
           <h2
             id="routes-title"
             className="mt-4 text-[2rem] font-extrabold leading-[1.12] text-navy sm:text-4xl md:text-5xl"
@@ -681,10 +681,10 @@ function PopularRoutes() {
                       {/* One link per card; its ::after stretches over the card so the whole card is clickable. */}
                       <a
                         href="#book"
-                        aria-label={`Plan Transfer: ${r.pickup} (${r.code}) to ${r.destination}`}
+                        aria-label={`Plan a Taxi: ${r.pickup} (${r.code}) to ${r.destination}`}
                         className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-primary after:absolute after:inset-0 after:rounded-3xl focus-visible:outline-hidden focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-navy"
                       >
-                        Plan Transfer
+                        Plan a Taxi
                         <ArrowRight
                           className="h-4 w-4 transition-transform duration-300 motion-safe:group-hover:translate-x-1"
                           aria-hidden
@@ -792,27 +792,27 @@ export function Fleet() {
 const DESTINATION_COUNTRIES = [
   {
     name: "Germany",
-    text: "Airport & City Transfers",
+    text: "Airport & City Taxis",
     photo: PHOTOS["dest-germany"],
   },
   {
     name: "France",
-    text: "Airport & City Transfers",
+    text: "Airport & City Taxis",
     photo: PHOTOS["dest-france"],
   },
   {
     name: "Spain",
-    text: "Airport & Resort Transfers",
+    text: "Airport & Resort Taxis",
     photo: PHOTOS["dest-spain"],
   },
   {
     name: "Italy",
-    text: "Airport & City Transfers",
+    text: "Airport & City Taxis",
     photo: PHOTOS["dest-italy"],
   },
   {
     name: "Netherlands",
-    text: "Airport & City Transfers",
+    text: "Airport & City Taxis",
     photo: PHOTOS["dest-netherlands"],
   },
   {
@@ -929,7 +929,7 @@ function PhotoCredit({ photo }: { photo: Photo }) {
 const BUSINESS = [
   {
     icon: BriefcaseBusiness,
-    title: "Corporate Transfers",
+    title: "Business Taxis",
     text: "Private transportation for employees, executives and visiting clients.",
   },
   {
@@ -1018,33 +1018,33 @@ export function BusinessTravel() {
 const SERVICES = [
   {
     icon: Plane,
-    title: "Airport Transfers",
+    title: "Airport Taxi Service",
     text: "Private airport pickups and drop-offs connecting airports, hotels, homes and business destinations.",
-    link: true,
+    link: "/airports/" as const,
   },
   {
     icon: Route,
-    title: "City-to-City Transfers",
-    text: "Comfortable door-to-door journeys between European cities, without unnecessary stops.",
-    link: false,
+    title: "City-to-City Taxi",
+    text: "Plan a private taxi between two cities, with stops agreed before you travel.",
+    link: "/services/city-to-city-taxi/" as const,
   },
   {
     icon: Clock,
     title: "Hourly Chauffeur Service",
     text: "Flexible private chauffeur hire for meetings, sightseeing and personalised itineraries.",
-    link: false,
+    link: "/services/hourly-chauffeur/" as const,
   },
   {
     icon: Briefcase,
-    title: "Business & VIP Transfers",
-    text: "Professional executive and luxury transportation for corporate travellers and special occasions.",
-    link: false,
+    title: "Business & Executive Taxi",
+    text: "Coordinate airport pickups, hotel departures and meetings for guests and colleagues.",
+    link: "/services/business-executive-taxi/" as const,
   },
   {
     icon: Users,
-    title: "Group & Family Transfers",
-    text: "Spacious private vehicles for families, friends and groups travelling together.",
-    link: false,
+    title: "Family & Group Taxi",
+    text: "Compare seats and luggage space for families, friends and groups travelling together.",
+    link: "/services/family-group-taxi/" as const,
   },
 ];
 
@@ -1066,7 +1066,7 @@ export function Services() {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal className="mx-auto flex max-w-[50rem] flex-col items-center text-center">
-          <Eyebrow>Our transfer services</Eyebrow>
+          <Eyebrow>Our taxi services</Eyebrow>
           <h2
             id="services-title"
             className="mt-4 text-[2rem] font-extrabold leading-[1.12] text-navy sm:text-4xl md:text-5xl"
@@ -1075,8 +1075,8 @@ export function Services() {
             <span className="text-primary lg:block">Across Europe</span>
           </h2>
           <p className="mt-5 text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
-            From airport pickups to business journeys and family holidays, Europe Airport Taxi
-            offers private transportation tailored to your travel needs, 24 hours a day.
+            From airport pickups to business journeys and family holidays, Europe Airport Taxi helps
+            you plan the route, vehicle and pickup time for your party.
           </p>
         </Reveal>
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-6">
@@ -1091,8 +1091,8 @@ export function Services() {
                   <p className="mt-2 text-[15px] leading-6 text-muted-foreground">{sv.text}</p>
                   {sv.link && (
                     <Link
-                      to="/airports/"
-                      aria-label={`Explore Service: ${sv.title} — airport guides`}
+                      to={sv.link}
+                      aria-label={`Explore ${sv.title}`}
                       className="group/link mt-auto inline-flex min-h-11 items-center gap-1.5 self-start pt-4 text-sm font-semibold text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
                     >
                       Explore Service

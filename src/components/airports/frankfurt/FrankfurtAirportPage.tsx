@@ -267,7 +267,7 @@ function ExperiencePanel({
         className="absolute inset-0 -z-10 bg-gradient-to-t from-overlay via-overlay/65 to-overlay/10"
       />
       <p className="text-xs font-bold uppercase tracking-widest text-primary-bright">
-        Illustrative airport experience
+        Frankfurt airport taxi planning
       </p>
       <h3 className="mt-3 font-display text-3xl font-extrabold">{title}</h3>
       <p className="mt-4 max-w-lg text-base leading-7 text-navy-foreground/90">{text}</p>
@@ -915,7 +915,7 @@ export function FrankfurtAirportPage({ airport: a }: { airport: Airport }) {
                       {airport.code} · {airport.country}
                     </span>
                     <span className="mt-2 block font-display font-bold">
-                      {airport.shortName} Airport transfers
+                      {airport.shortName} Airport taxis
                     </span>
                   </span>
                   <ArrowUpRight aria-hidden className="h-5 w-5 shrink-0 text-primary" />

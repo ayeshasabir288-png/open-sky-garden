@@ -12,7 +12,10 @@ export const Route = createFileRoute("/photo-credits")({
   head: () => ({
     meta: [
       { title: TITLE },
+      { name: "robots", content: "noindex, nofollow" },
       { name: "description", content: DESCRIPTION },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESCRIPTION },
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESCRIPTION },
       { property: "og:url", content: PAGE_URL },

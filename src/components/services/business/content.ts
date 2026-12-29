@@ -15,10 +15,10 @@ import {
 import skyline from "@/assets/photos/dest-frankfurt.webp.asset.json";
 export const services = [
   {
-    title: "Corporate Airport Transfers",
+    title: "Executive Airport Taxi",
     image: "airport",
     alt: "Business traveller with cabin luggage walking through an airport terminal",
-    text: "For executive airport transfers, share the flight number and agreed meeting point with your guest. Decide whether to stop at the hotel or take luggage straight to the first appointment.",
+    text: "For an airport pickup, share the flight number and agreed meeting point with your guest. Decide whether to stop at the hotel or take luggage straight to the first appointment.",
     href: "/airports/",
     link: "Explore airport guides",
   },
@@ -37,19 +37,19 @@ export const services = [
     link: "Compare hourly hire",
   },
   {
-    title: "Conferences and Exhibitions",
+    title: "Conference Taxi Service",
     image: "conference",
     alt: "Conference delegates walking through a glass exhibition centre",
     text: "Plan conference transportation around registration, speaker rehearsals and the last session. Give each delegate the hall entrance and a separate collection point for the return.",
   },
   {
-    title: "Executive and VIP Transportation",
+    title: "Executive and VIP Taxi Service",
     image: "vip",
     alt: "Senior executive travelling in the rear of a private vehicle",
     text: "Ask your guest about seating preferences and agree on a discreet meeting point. Confirm any specific vehicle requirements before sharing the final travel plan.",
   },
   {
-    title: "Corporate Group Transportation",
+    title: "Corporate Taxi Service for Teams",
     image: "group",
     alt: "Visiting delegation with suitcases meeting a chauffeur beside an executive van",
     text: "Count the team, checked bags and exhibition materials together. Compare an MPV with a minibus and check whether staggered arrivals would be better served by separate vehicles.",

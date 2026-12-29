@@ -172,7 +172,7 @@ export function BookingForm({ onSearch }: { onSearch?: (v: BookingInput) => void
               type="submit"
               className="flex h-full min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-gradient-teal px-6 font-semibold text-primary-foreground shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-float focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring lg:rounded-[1.25rem]"
             >
-              <Search className="h-4 w-4" /> Search Transfer
+              <Search className="h-4 w-4" /> Preview Taxi
             </button>
           </div>
         </div>
@@ -257,7 +257,7 @@ export function BookingForm({ onSearch }: { onSearch?: (v: BookingInput) => void
           className="mt-3 animate-rise rounded-2xl border border-primary/30 bg-card/95 p-4 text-sm text-navy shadow-soft backdrop-blur"
         >
           <p className="flex items-center gap-2 font-semibold text-primary">
-            <Info className="h-4 w-4" /> Search preview (demo)
+            <Info className="h-4 w-4" /> Taxi journey preview
           </p>
           <p className="mt-1">
             {preview.pickup} → {preview.dropoff} · {preview.date} at {preview.time} ·{" "}

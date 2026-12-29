@@ -122,6 +122,6 @@ export const amsterdamFaqs = [
   },
   {
     q: "Does the journey planner confirm my booking?",
-    a: "No. Search Transfer displays a preview only. It does not send an enquiry, collect payment or reserve a vehicle. You need a separate confirmation from your chosen provider before travelling.",
+    a: "No. Preview Taxi lets you check the Schiphol pickup details you entered. It does not send an enquiry, collect payment or reserve a vehicle. You need a separate confirmation from your chosen provider before travelling.",
   },
 ];

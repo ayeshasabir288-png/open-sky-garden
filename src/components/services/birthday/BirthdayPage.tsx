@@ -119,7 +119,7 @@ function Occasions() {
   return (
     <section className="bg-[#fff6f1]">
       <div className={s["wrap"]}>
-        <h2 className={s["title"]}>Birthday Taxi Transfers for Every Special Occasion</h2>
+        <h2 className={s["title"]}>Birthday Taxis for Every Special Occasion</h2>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {services.map(({ title, image, alt, text, href, link }, i) => (
             <Reveal key={title} delay={(i % 3) * 55} className={s["occasion"] ?? ""}>
@@ -252,8 +252,8 @@ function Guests() {
         <p>
           Requirements vary by jurisdiction. Confirm the appropriate restraints for each child and
           vehicle, who supplies and fits them, availability and any charges. See{" "}
-          <a className={s["link"]} href="/services/family-group-transfers/">
-            Family &amp; Group Transfers
+          <a className={s["link"]} href="/services/family-group-taxi/">
+            Family &amp; Group Taxi
           </a>{" "}
           for more planning help.
         </p>
@@ -318,8 +318,8 @@ function Places() {
         <p className="mx-auto -mt-4 mb-10 max-w-2xl text-center text-muted-foreground">
           Use these city examples to plan your route. Check local service and vehicle availability
           for your dates. For journeys beyond the city, see{" "}
-          <a className={s["link"]} href="/services/city-to-city-transfers/">
-            city-to-city transfers
+          <a className={s["link"]} href="/services/city-to-city-taxi/">
+            city-to-city taxis
           </a>
           .
         </p>

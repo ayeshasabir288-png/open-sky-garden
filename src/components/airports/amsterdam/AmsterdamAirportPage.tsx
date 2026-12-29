@@ -111,7 +111,7 @@ function Actions() {
   return (
     <div className={s["actions"]}>
       <a href="#book">
-        Plan Your Journey <ArrowRight size={17} />
+        Plan Your Taxi <ArrowRight size={17} />
       </a>
       <a href="#fleet">Explore Our Fleet</a>
     </div>
@@ -139,8 +139,8 @@ export function AmsterdamAirportPage({ airport }: { airport: Airport }) {
               <p className={s["kicker"]}>Arrive in Amsterdam. Travel in comfort.</p>
               <h1>Amsterdam Airport Taxi &amp; Chauffeur Service</h1>
               <p className={s["lead"]}>
-                Plan comfortable private transportation from Amsterdam Schiphol Airport (AMS) to
-                your hotel, business destination or onward journey across the Netherlands.
+                For an Amsterdam Schiphol Airport taxi, share your flight number and hotel address.
+                Check which entrance your driver can reach if you’re staying beside a canal.
               </p>
               <Actions />
             </div>
@@ -168,7 +168,7 @@ export function AmsterdamAirportPage({ airport }: { airport: Airport }) {
               loading="lazy"
             />
             <div>
-              <p className={s["kicker"]}>Private transfers</p>
+              <p className={s["kicker"]}>Private airport taxis</p>
               <h2>Private Airport Taxi Services in Amsterdam</h2>
               <p>
                 For a private ride from Schiphol to your hotel, start with the address where you
@@ -177,9 +177,9 @@ export function AmsterdamAirportPage({ airport }: { airport: Airport }) {
               </p>
               <p>
                 <a href="/">Europe Airport Taxi</a> helps you compare{" "}
-                <a href="/services/">chauffeur and transfer services</a> for your party. Travelling
+                <a href="/services/">taxi and chauffeur services</a> for your party. Travelling
                 beyond the capital? Use our{" "}
-                <a href="/services/city-to-city-transfers/">city-to-city guide</a> to plan a direct
+                <a href="/services/city-to-city-taxi/">city-to-city taxi guide</a> to plan a direct
                 journey across the Netherlands.
               </p>
               <ul>
@@ -265,8 +265,8 @@ export function AmsterdamAirportPage({ airport }: { airport: Airport }) {
                     />
                     <h3>{title}</h3>
                     <p>{text}</p>
-                    <a href="#book" aria-label={"Plan Your Journey to " + title}>
-                      Plan Your Journey <ArrowRight size={16} />
+                    <a href="#book" aria-label={"Plan Your Taxi to " + title}>
+                      Plan Your Taxi <ArrowRight size={16} />
                     </a>
                   </article>
                 </Reveal>
@@ -444,7 +444,7 @@ export function AmsterdamAirportPage({ airport }: { airport: Airport }) {
               className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-6 py-4 font-bold text-navy"
               href="#book"
             >
-              Plan Your Journey <ArrowRight size={17} />
+              Plan Your Taxi <ArrowRight size={17} />
             </a>
           </div>
         </section>

@@ -2,10 +2,10 @@ import coastalRoad from "@/assets/hero-slide-coastal-road.jpg";
 import { PHOTOS } from "@/components/home/photos";
 import { DESTINATION_PHOTOS } from "@/lib/airports/destinations";
 
-export const CITY_URL = "https://europeairporttaxi.com/services/city-to-city-transfers/";
-export const CITY_TITLE = "City-to-City Transfers in Europe | Private Taxi Service";
+export const CITY_URL = "https://europeairporttaxi.com/services/city-to-city-taxi/";
+export const CITY_TITLE = "City-to-City Taxi Service | Private European Travel";
 export const CITY_DESCRIPTION =
-  "Explore private city-to-city transfers across Europe. Travel between cities in comfort with premium vehicles and personalised door-to-door transportation.";
+  "Arrange private city-to-city taxi journeys across Europe with premium cars, professional chauffeurs and spacious vehicles for long-distance travel.";
 export const CITY_HERO = coastalRoad;
 
 /** Owner-suggested examples, not confirmed private-transfer routes. Sources are comparison planners, not availability evidence. */
@@ -69,11 +69,11 @@ export const CITY_ROUTES = [
 
 export const CITY_FAQS = [
   {
-    q: "What is a private city-to-city transfer?",
+    q: "What is a city-to-city taxi service?",
     a: "It is a private vehicle journey between addresses in different cities, rather than a shared scheduled service. The pickup, destination, passenger needs and vehicle category shape the itinerary; availability must be confirmed for the specific journey.",
   },
   {
-    q: "How can I arrange transportation between European cities?",
+    q: "How do I arrange a taxi between cities?",
     a: "Start with your pickup and drop-off addresses, date, time and passenger count in the journey planner. This website currently creates an on-screen demo summary only. It does not send an enquiry, reserve a vehicle, confirm availability or take payment.",
   },
   {
@@ -85,7 +85,7 @@ export const CITY_FAQS = [
     a: "Hotel-to-hotel travel can be included in your intended itinerary. Enter both hotel addresses, not just their names, and confirm the pickup location and vehicle availability separately.",
   },
   {
-    q: "Are city-to-city transfers suitable for business travellers?",
+    q: "Can I use an intercity taxi service for work?",
     a: "Private journeys can be planned between offices, hotels, conferences and exhibitions. Allow for the timing of your appointments. The website does not offer connected corporate accounts, automatic invoicing or guaranteed arrival times.",
   },
   {
@@ -105,7 +105,7 @@ export const CITY_FAQS = [
     a: "Cross-border travel can be considered as an itinerary, but the examples on this page are not confirmed routes. Provider permissions, local requirements, road conditions and vehicle availability need checking for each journey.",
   },
   {
-    q: "How is the price of a city-to-city transfer calculated?",
+    q: "How is the price of a long-distance taxi calculated?",
     a: "No live prices or fixed fares are available on this website. Request a journey-specific quote from the provider and check what is included, such as your addresses, vehicle, stops and any additional charges. No pricing formula or policy is confirmed here.",
   },
   {
@@ -150,10 +150,36 @@ export function cityToCityHead(image: string) {
           "@context": "https://schema.org",
           "@graph": [
             {
+              "@type": "Organization",
+              "@id": "https://europeairporttaxi.com/#organization",
+              name: "Europe Airport Taxi",
+              url: "https://europeairporttaxi.com/",
+            },
+            {
+              "@type": "WebSite",
+              "@id": "https://europeairporttaxi.com/#website",
+              url: "https://europeairporttaxi.com/",
+              name: "Europe Airport Taxi",
+              publisher: { "@id": "https://europeairporttaxi.com/#organization" },
+            },
+            ...(image
+              ? [
+                  {
+                    "@type": "ImageObject",
+                    "@id": CITY_URL + "#primaryimage",
+                    contentUrl: image,
+                    url: image,
+                    caption: "Illustrative private vehicle on a European coastal road",
+                  },
+                ]
+              : []),
+            {
               "@type": "WebPage",
               "@id": CITY_URL + "#page",
               url: CITY_URL,
               name: CITY_TITLE,
+              isPartOf: { "@id": "https://europeairporttaxi.com/#website" },
+              ...(image ? { primaryImageOfPage: { "@id": CITY_URL + "#primaryimage" } } : {}),
               description: CITY_DESCRIPTION,
               inLanguage: "en-GB",
               breadcrumb: { "@id": CITY_URL + "#breadcrumb" },
@@ -163,15 +189,10 @@ export function cityToCityHead(image: string) {
               "@type": "Service",
               "@id": CITY_URL + "#service",
               url: CITY_URL,
-              name: "Private City-to-City Transfers",
-              serviceType: "Private intercity transportation",
-              description:
-                "Private city-to-city journey planning. Route and vehicle availability require confirmation; the website provides a demo itinerary only.",
-              provider: {
-                "@type": "Organization",
-                name: "Europe Airport Taxi",
-                url: "https://europeairporttaxi.com/",
-              },
+              name: "City-to-City Taxi",
+              serviceType: "Private intercity taxi service",
+              description: CITY_DESCRIPTION,
+              provider: { "@id": "https://europeairporttaxi.com/#organization" },
             },
             {
               "@type": "BreadcrumbList",
@@ -192,7 +213,7 @@ export function cityToCityHead(image: string) {
                 {
                   "@type": "ListItem",
                   position: 3,
-                  name: "City-to-City Transfers",
+                  name: "City-to-City Taxi",
                   item: CITY_URL,
                 },
               ],

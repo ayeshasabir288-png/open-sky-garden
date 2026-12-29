@@ -43,8 +43,8 @@ const support = [
     Icon: CarFront,
     title: "Existing Journey Enquiries",
     text: "For an arrangement made elsewhere, contact the provider named in your confirmation. This website cannot access or amend bookings; explore intercity planning guidance here.",
-    to: "/services/city-to-city-transfers/",
-    link: "Explore City-to-City Travel",
+    to: "/services/city-to-city-taxi/",
+    link: "Explore City-to-City Taxi",
   },
 ] as const;
 function Plan() {

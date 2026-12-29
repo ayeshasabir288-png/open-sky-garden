@@ -111,7 +111,7 @@ export function HowItWorks({ heading, steps = STEPS }: { heading?: string; steps
           >
             {heading ?? (
               <>
-                Book Your Private Transfer in <span className="text-primary">4 Simple Steps</span>
+                Plan Your Private Taxi in <span className="text-primary">4 Simple Steps</span>
               </>
             )}
           </h2>
@@ -172,7 +172,7 @@ export function HowItWorks({ heading, steps = STEPS }: { heading?: string; steps
             href="#book"
             className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-primary px-7 py-3 text-[15px] font-semibold text-primary-foreground shadow-soft transition-colors duration-200 hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
           >
-            Plan Your Transfer
+            Plan Your Taxi
             <ArrowRight
               className="h-4 w-4 transition-transform duration-200 motion-safe:group-hover:translate-x-1"
               aria-hidden

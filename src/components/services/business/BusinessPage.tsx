@@ -33,7 +33,7 @@ function Photo({ name, alt, wide = false }: { name: string; alt: string; wide?: 
 function Plan() {
   return (
     <a className={s["button"]} href="#book">
-      Plan Your Business Journey <ArrowRight size={17} aria-hidden />
+      Plan Your Business Taxi <ArrowRight size={17} aria-hidden />
     </a>
   );
 }
@@ -54,12 +54,12 @@ function Hero() {
           PROFESSIONAL TRAVEL. EXECUTIVE COMFORT.
         </p>
         <h1 className="mt-5 max-w-[17ch] text-[clamp(2.15rem,4.1vw,4.1rem)] font-bold leading-[1.06] tracking-tight">
-          Business &amp; Executive Chauffeur Service{" "}
-          <span className="whitespace-nowrap">in Europe</span>
+          Business &amp; Executive Taxi Service{" "}
+          <span className="whitespace-nowrap">Across Europe</span>
         </h1>
         <p className="mt-6 max-w-lg text-base leading-relaxed text-white/90 sm:text-lg">
-          Plan professional chauffeur-driven transportation for business meetings, corporate events,
-          executive guests and international business travel with premium vehicle options.
+          Plan an executive airport taxi for a visiting client, a hotel pickup before a meeting or a
+          day of travel between conference venues.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Plan />
@@ -86,17 +86,17 @@ function Introduction() {
       </Reveal>
       <Reveal className="space-y-5 leading-7 text-muted-foreground">
         <h2 className="text-3xl font-bold leading-tight tracking-tight text-navy sm:text-4xl">
-          Professional Chauffeur Services for Business Travellers
+          Business Taxi Service for Meetings and Events
         </h2>
         <p>
-          A business chauffeur service gives travellers a private vehicle and driver for a planned
-          work journey. Start with the point your guest needs to reach, whether that’s a visitor
-          desk, an exhibition hall or a boardroom across town.
+          A business taxi service gives your guest a private ride to a specific appointment. Give
+          the driver the visitor entrance and a contact at reception, especially if the company
+          address covers several buildings.
         </p>
         <p>
-          For corporate airport transfers, coordinate the flight, hotel and first meeting in one
-          itinerary. For a visiting team, include the conference schedule, office pickups and any
-          equipment travelling with them.
+          For a roadshow, work back from the first presentation. Allow time for baggage collection,
+          a hotel stop and registration. Tell the provider which meetings have fixed start times and
+          who can approve a change of route.
         </p>
         <p>
           Ask{" "}
@@ -118,7 +118,7 @@ function Occasions() {
   return (
     <section className="bg-[#effaf8]">
       <div className={s["wrap"]}>
-        <h2 className={s["title"]}>Executive Transportation for Every Business Requirement</h2>
+        <h2 className={s["title"]}>Executive Taxis for Business Travel</h2>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {services.map(({ title, image, alt, text, href, link }, i) => (
             <Reveal
@@ -278,7 +278,7 @@ function Destinations() {
       <h2 className={s["title"]}>Plan Executive Travel Across Europe&apos;s Business Centres</h2>
       <p className="mx-auto -mt-4 mb-10 max-w-2xl text-center text-muted-foreground">
         Use these six business districts and venues as planning examples. Local service and vehicle
-        availability require confirmation. The links cover airport transfers.
+        availability require confirmation. The guides explain airport taxi pickups.
       </p>
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {cities.map(({ city, slug, alt, src, text }) => (
@@ -300,7 +300,7 @@ function Destinations() {
                 href={"/airports/" + slug + "-airport-transfer/"}
                 className="inline-flex items-center gap-1 text-sm font-bold text-primary"
               >
-                {city} airport transfer <ArrowUpRight aria-hidden size={16} />
+                {city} airport taxi <ArrowUpRight aria-hidden size={16} />
               </a>
             </div>
           </Reveal>
@@ -313,7 +313,7 @@ function Benefits() {
   return (
     <section className="bg-[#effaf8]">
       <div className={s["wrap"]}>
-        <h2 className={s["title"]}>Why Choose Our Business Chauffeur Service?</h2>
+        <h2 className={s["title"]}>Why Choose Our Executive Taxi Service?</h2>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {benefits.map(({ title, text, icon: Icon }) => (
             <Reveal key={title} className="rounded-3xl border bg-white p-7">
@@ -340,7 +340,7 @@ function Closing() {
       <div className="absolute inset-0 -z-10 bg-navy/80 lg:bg-linear-to-r lg:from-navy lg:via-navy/95 lg:to-transparent lg:bg-transparent" />
       <div className={s["wrap"]}>
         <h2 className="max-w-lg text-4xl font-bold tracking-tight sm:text-5xl">
-          Your Business Journey Starts Here
+          Plan Your Next Business Taxi Journey
         </h2>
         <p className="my-6 max-w-md text-lg">
           Plan executive transportation around your meetings, corporate events and international
@@ -349,7 +349,7 @@ function Closing() {
         <Plan />
       </div>
       <a
-        href="/photo-credits/#business-executive-transfers-title"
+        href="/photo-credits/#business-executive-taxi-title"
         className="absolute right-4 bottom-3 rounded-full bg-navy/75 px-3 py-2 text-xs text-white underline underline-offset-4"
       >
         Photo credits
